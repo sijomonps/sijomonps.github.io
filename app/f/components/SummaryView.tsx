@@ -7,26 +7,47 @@ import {
   formatCompactINR,
   calculateCandlestickData,
   calculateMonthlyTableSummaries,
+  calculateAgeAnalytics,
 } from '@/lib/financeUtils';
 import {
   FiActivity,
   FiCalendar,
   FiChevronLeft,
   FiChevronRight,
+  FiTrendingUp,
+  FiBarChart2,
 } from 'react-icons/fi';
 
 interface SummaryViewProps {
   metrics?: FinanceMetrics;
   transactions: Transaction[];
+  dob?: string | null;
 }
 
 const BREAKDOWN_PAGE_SIZE = 6;
 
 export default function SummaryView({
+  metrics,
   transactions,
+  dob,
 }: SummaryViewProps) {
   // Chart range controls: '6M' | '1Y' | 'ALL'
   const [range, setRange] = useState<ChartRange>('6M');
+
+  // Compute age analytics if DOB is available
+  const ageAnalytics = useMemo(() => {
+    return calculateAgeAnalytics(transactions, dob);
+  }, [transactions, dob]);
+
+  // Total lifetime earned (fallback to metrics.totalEarned or calculate from transactions)
+  const lifetimeEarned = useMemo(() => {
+    if (typeof metrics?.totalEarned === 'number') {
+      return metrics.totalEarned;
+    }
+    return transactions
+      .filter((t) => t.type === 'income')
+      .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+  }, [metrics, transactions]);
 
   // Compute candlestick data based on actual transactions
   const candles = useMemo(() => {
@@ -128,7 +149,70 @@ export default function SummaryView({
 
   return (
     <div className="space-y-6 sm:space-y-8">
-      {/* 1. Candlestick Financial Chart Card */}
+      {/* 1. Summary Header: Title and subtle dynamic AGE badge */}
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <h1 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-zinc-300">
+            Financial Summary
+          </h1>
+          <p className="text-[11px] text-zinc-500 mt-0.5">
+            Lifetime earnings, age milestones, and balance history
+          </p>
+        </div>
+
+        {ageAnalytics && (
+          <span className="inline-flex items-center rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-mono font-semibold text-zinc-200 shrink-0">
+            AGE {ageAnalytics.currentAge}
+          </span>
+        )}
+      </div>
+
+      {/* 2. Key Financial Milestones: Lifetime Earned and Current Age Earned */}
+      <div
+        className={`grid gap-2.5 sm:gap-4 ${
+          ageAnalytics
+            ? 'grid-cols-1 min-[480px]:grid-cols-2'
+            : 'grid-cols-1'
+        }`}
+      >
+        {/* Metric 1: Lifetime Earned */}
+        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/60 p-3.5 sm:p-5 backdrop-blur-md">
+          <div className="flex items-center justify-between text-[11px] sm:text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-1.5 sm:mb-2">
+            <span className="truncate">Lifetime Earned</span>
+            <div className="inline-flex items-center text-emerald-400 shrink-0">
+              <FiTrendingUp className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            </div>
+          </div>
+          <div className="text-lg min-[360px]:text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-foreground font-mono tabular-nums truncate">
+            {formatINR(lifetimeEarned)}
+          </div>
+          <p className="mt-1 text-[10px] sm:text-[11px] text-zinc-500 line-clamp-1">
+            All-time cumulative income
+          </p>
+        </div>
+
+        {/* Metric 2: Earned At Current Age */}
+        {ageAnalytics && (
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/60 p-3.5 sm:p-5 backdrop-blur-md">
+            <div className="flex items-center justify-between text-[11px] sm:text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-1.5 sm:mb-2">
+              <span className="truncate">
+                Earned at Age {ageAnalytics.currentAge}
+              </span>
+              <span className="text-[10px] font-mono uppercase tracking-wide px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 font-semibold shrink-0">
+                Age {ageAnalytics.currentAge}
+              </span>
+            </div>
+            <div className="text-lg min-[360px]:text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-cyan-400 font-mono tabular-nums truncate">
+              {formatINR(ageAnalytics.earnedAtCurrentAge)}
+            </div>
+            <p className="mt-1 text-[10px] sm:text-[11px] text-zinc-500 line-clamp-1">
+              Current age income
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* 3. Candlestick Financial Chart Card */}
       <div className="rounded-2xl border border-white/10 bg-zinc-900/70 p-4 sm:p-6 backdrop-blur-md shadow-2xl overflow-hidden">
         {/* Card Header: Title, Range Controls */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
@@ -547,7 +631,88 @@ export default function SummaryView({
         )}
       </div>
 
-      {/* 2. Additional Monthly Summary Breakdown Table */}
+      {/* 4. Earnings by Age: Minimal Horizontal Bar Visualization */}
+      {ageAnalytics && (
+        <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-4 sm:p-6 backdrop-blur-md">
+          <div className="mb-4 sm:mb-5">
+            <div className="flex items-center gap-2">
+              <FiBarChart2 className="h-4 w-4 text-emerald-400 shrink-0" />
+              <h2 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-zinc-300">
+                Earnings by Age
+              </h2>
+            </div>
+            <p className="text-[11px] sm:text-xs text-zinc-400 mt-0.5">
+              Your income journey, year by year
+            </p>
+          </div>
+
+          {ageAnalytics.groups.length === 0 || ageAnalytics.lifetimeEarned === 0 ? (
+            <div className="py-8 sm:py-10 text-center px-4">
+              <p className="text-xs sm:text-sm font-medium text-zinc-300">
+                No income recorded yet
+              </p>
+              <p className="mt-1 text-[11px] sm:text-xs text-zinc-500 max-w-sm mx-auto">
+                Income transactions will be organized here by your age on each transaction date.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {ageAnalytics.groups.map((group) => (
+                <div key={group.age} className="space-y-1.5">
+                  <div className="flex items-center justify-between text-xs gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="font-semibold text-foreground text-xs sm:text-sm">
+                        {group.label}
+                      </span>
+                      {group.isCurrentAge && (
+                        <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-semibold">
+                          Current
+                        </span>
+                      )}
+                      {group.isFuture && (
+                        <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-md border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 font-semibold">
+                          Upcoming
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-2 sm:gap-2.5 font-mono">
+                      <span className="text-xs sm:text-sm font-semibold text-foreground tabular-nums">
+                        {formatINR(group.totalEarned)}
+                      </span>
+                      {group.transactionCount > 0 && (
+                        <span className="text-[10px] text-zinc-500 hidden min-[360px]:inline">
+                          ({group.transactionCount}{' '}
+                          {group.transactionCount === 1 ? 'tx' : 'txs'})
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Thin Proportional Progress Bar */}
+                  <div className="h-1.5 sm:h-2 w-full rounded-full bg-white/5 overflow-hidden border border-white/5">
+                    <div
+                      className={`h-full rounded-full transition-all duration-500 ${
+                        group.isCurrentAge
+                          ? 'bg-gradient-to-r from-emerald-500 to-teal-400'
+                          : 'bg-gradient-to-r from-zinc-500 to-zinc-400'
+                      }`}
+                      style={{
+                        width: `${Math.max(
+                          group.totalEarned > 0 ? 2 : 0,
+                          Math.min(100, group.progressPercent)
+                        )}%`,
+                      }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 5. Monthly Summary Breakdown Table */}
       <div className="rounded-2xl border border-white/10 bg-zinc-900/60 overflow-hidden backdrop-blur-md">
         <div className="border-b border-white/10 px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between">
           <div>

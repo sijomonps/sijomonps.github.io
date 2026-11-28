@@ -352,7 +352,14 @@ export default function PersonalAreaPage() {
                 isLoading={isLoadingTransactions}
               />
             ) : (
-              <SummaryView metrics={metrics} transactions={transactions} />
+              <SummaryView
+                metrics={metrics}
+                transactions={transactions}
+                dob={
+                  session?.user?.user_metadata?.dob ||
+                  (process.env.NODE_ENV === 'development' ? '2004-06-24' : undefined)
+                }
+              />
             )}
           </>
         )}

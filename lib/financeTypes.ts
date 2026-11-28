@@ -43,3 +43,23 @@ export interface CandleData {
   isNeutral: boolean;
   transactionCount: number;
 }
+
+export interface AgeEarningsGroup {
+  age: number;
+  label: string; // 'Age 22', 'Age 21', etc.
+  totalEarned: number;
+  transactionCount: number;
+  isCurrentAge: boolean;
+  isFuture?: boolean;
+  progressPercent: number; // 0 - 100 proportional to the highest age group
+}
+
+export interface AgeFinancialAnalytics {
+  currentAge: number;
+  lifetimeEarned: number;
+  earnedAtCurrentAge: number;
+  groups: AgeEarningsGroup[];
+  hasFutureTransactions: boolean;
+  futureEarnings: number;
+}
+

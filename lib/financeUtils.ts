@@ -4,6 +4,8 @@ import {
   FinanceMetrics,
   ChartRange,
   CandleData,
+  AgeEarningsGroup,
+  AgeFinancialAnalytics,
 } from './financeTypes';
 
 /**
@@ -415,4 +417,189 @@ export const calculateMonthlyTableSummaries = (transactions: Transaction[]): Mon
       net: data.income - data.expenses,
     };
   });
+};
+
+/**
+ * Calculate the user's current age dynamically from a 'YYYY-MM-DD' birth date string.
+ * Uses local calendar date components to remain 100% immune to UTC/timezone shifts.
+ */
+export const calculateCurrentAge = (dobString: string): number => {
+  if (!dobString || !/^\d{4}-\d{2}-\d{2}$/.test(dobString)) return 0;
+  const [bYear, bMonth, bDay] = dobString.split('-').map(Number);
+  if (isNaN(bYear) || isNaN(bMonth) || isNaN(bDay)) return 0;
+
+  const now = new Date();
+  const cYear = now.getFullYear();
+  const cMonth = now.getMonth() + 1; // 1 to 12
+  const cDay = now.getDate();
+
+  let age = cYear - bYear;
+  if (cMonth < bMonth || (cMonth === bMonth && cDay < bDay)) {
+    age--;
+  }
+  return Math.max(0, age);
+};
+
+/**
+ * Calculate the exact age at the time a transaction occurred.
+ * Uses the transaction's calendar date components ('YYYY-MM-DD'), NOT creation timestamp.
+ * A transaction on a birthday belongs to the new age.
+ */
+export const getAgeAtTransactionDate = (
+  transactionDate: string,
+  dobString: string
+): number => {
+  if (!transactionDate || !dobString) return 0;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(transactionDate) || !/^\d{4}-\d{2}-\d{2}$/.test(dobString)) {
+    return 0;
+  }
+
+  const [tYear, tMonth, tDay] = transactionDate.split('-').map(Number);
+  const [bYear, bMonth, bDay] = dobString.split('-').map(Number);
+  if (isNaN(tYear) || isNaN(tMonth) || isNaN(tDay) || isNaN(bYear) || isNaN(bMonth) || isNaN(bDay)) {
+    return 0;
+  }
+
+  let age = tYear - bYear;
+  if (tMonth < bMonth || (tMonth === bMonth && tDay < bDay)) {
+    age--;
+  }
+  return Math.max(0, age);
+};
+
+/**
+ * Calculate age-based financial analytics from transactions and private DOB string:
+ * - Calculates current age dynamically.
+ * - Groups income transactions by age on their transaction date.
+ * - Excludes expenses strictly from earnings.
+ * - Handles future-dated transactions explicitly so they do not silently inflate current historical earnings.
+ * - Progress bar percentages are calculated proportionally to the highest earning age group.
+ * - Sum of age earnings strictly reconciles with lifetime income.
+ */
+export const calculateAgeAnalytics = (
+  transactions: Transaction[],
+  dobString?: string | null
+): AgeFinancialAnalytics | null => {
+  if (!dobString || !/^\d{4}-\d{2}-\d{2}$/.test(dobString)) {
+    return null;
+  }
+
+  const currentAge = calculateCurrentAge(dobString);
+  if (currentAge <= 0) return null;
+
+  const todayStr = getTodayLocalDateString();
+
+  // Filter strictly for positive income transactions with valid dates
+  const incomeTxs = transactions.filter(
+    (t) => t.type === 'income' && t.transaction_date && Number(t.amount) > 0
+  );
+
+  let lifetimeEarned = 0;
+  let futureEarnings = 0;
+  let hasFutureTransactions = false;
+
+  // Track historical and future totals per age
+  const ageDataMap: Record<
+    number,
+    {
+      historicalTotal: number;
+      historicalCount: number;
+      futureTotal: number;
+      futureCount: number;
+    }
+  > = {};
+
+  for (const tx of incomeTxs) {
+    const amt = Number(tx.amount) || 0;
+    lifetimeEarned += amt;
+
+    const age = getAgeAtTransactionDate(tx.transaction_date, dobString);
+    if (!ageDataMap[age]) {
+      ageDataMap[age] = {
+        historicalTotal: 0,
+        historicalCount: 0,
+        futureTotal: 0,
+        futureCount: 0,
+      };
+    }
+
+    const isFuture = tx.transaction_date > todayStr;
+    if (isFuture) {
+      hasFutureTransactions = true;
+      futureEarnings += amt;
+      ageDataMap[age].futureTotal += amt;
+      ageDataMap[age].futureCount += 1;
+    } else {
+      ageDataMap[age].historicalTotal += amt;
+      ageDataMap[age].historicalCount += 1;
+    }
+  }
+
+  // Ensure current age entry exists
+  if (!ageDataMap[currentAge]) {
+    ageDataMap[currentAge] = {
+      historicalTotal: 0,
+      historicalCount: 0,
+      futureTotal: 0,
+      futureCount: 0,
+    };
+  }
+
+  // Current age historical earnings (excludes future-dated transactions)
+  const earnedAtCurrentAge = ageDataMap[currentAge].historicalTotal;
+
+  // Determine age range: from earliest recorded income age up to max age
+  const recordedAges = Object.keys(ageDataMap).map(Number);
+  const minAge = Math.min(currentAge, ...recordedAges);
+  const maxAge = Math.max(currentAge, ...recordedAges);
+
+  const rawGroups: Array<{
+    age: number;
+    label: string;
+    totalEarned: number;
+    transactionCount: number;
+    isCurrentAge: boolean;
+    isFuture: boolean;
+  }> = [];
+
+  // Sort descending: newest age first
+  for (let age = maxAge; age >= minAge; age--) {
+    const data = ageDataMap[age] || {
+      historicalTotal: 0,
+      historicalCount: 0,
+      futureTotal: 0,
+      futureCount: 0,
+    };
+
+    const combinedTotal = data.historicalTotal + data.futureTotal;
+    const combinedCount = data.historicalCount + data.futureCount;
+    const isCurrentAge = age === currentAge;
+    const isFuture = age > currentAge || (data.historicalCount === 0 && data.futureCount > 0);
+
+    rawGroups.push({
+      age,
+      label: `Age ${age}`,
+      totalEarned: combinedTotal,
+      transactionCount: combinedCount,
+      isCurrentAge,
+      isFuture,
+    });
+  }
+
+  // Calculate highest age group earnings for proportional progress bars
+  const maxAgeEarned = Math.max(...rawGroups.map((g) => g.totalEarned), 0);
+
+  const groups: AgeEarningsGroup[] = rawGroups.map((g) => ({
+    ...g,
+    progressPercent: maxAgeEarned > 0 ? (g.totalEarned / maxAgeEarned) * 100 : 0,
+  }));
+
+  return {
+    currentAge,
+    lifetimeEarned,
+    earnedAtCurrentAge,
+    groups,
+    hasFutureTransactions,
+    futureEarnings,
+  };
 };
