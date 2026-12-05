@@ -18,24 +18,35 @@ export const projects: Project[] = [
     category: 'FOR A COLLEGE',
     description:
       'Full-stack institutional research management platform streamlining paper submission, review, approval, and administration for 100+ faculty and scholars.',
-    technologies: ['Next.js', 'Node.js', 'Express.js', 'MongoDB', 'Docker'],
+    technologies: ['Next.js', 'Node.js', 'Express.js', 'MongoDB', 'Docker', 'Google Drive API'],
     image: '/projects/marianresearch.webp',
     liveUrl: 'https://research.mariancollege.org/',
   },
   {
-    id: 'gsrt-kerala',
+    id: 'pope-john-paul-institute',
     number: '02',
+    title: 'Pope John Paul II Institute',
+    category: 'FREELANCE',
+    description:
+      'A modern institutional website built to showcase academic programmes, counselling services and institutional information.',
+    technologies: ['Next.js', 'Tailwind CSS'],
+    image: '/projects/pope-john-paul-institute.webp',
+    liveUrl: 'https://www.popejohnpaulinstitute.com/',
+  },
+  {
+    id: 'gsrt-kerala',
+    number: '03',
     title: 'GSRT Kerala',
     category: 'FREELANCE',
     description:
       'A freelance website developed for a non-profit organization.',
-    technologies: ['Next.js', 'Tailwind CSS'],
+    technologies: ['Next.js', 'Tailwind CSS', 'Google Drive API'],
     image: '/projects/gsrt-kerala.webp',
     liveUrl: 'https://www.gsrtckerala.org/',
   },
   {
     id: 'zelenz',
-    number: '03',
+    number: '04',
     title: 'ZELENZ',
     category: 'FREELANCE',
     description:
@@ -46,7 +57,7 @@ export const projects: Project[] = [
   },
   {
     id: 'chezmoi',
-    number: '04',
+    number: '05',
     title: 'CHEZ MOI',
     category: 'FREELANCE',
     description:
@@ -57,7 +68,7 @@ export const projects: Project[] = [
   },
   {
     id: 'mark-gpt',
-    number: '05',
+    number: '06',
     title: 'MARKGPT',
     category: 'CHROME EXTENSION',
     description:
@@ -69,7 +80,7 @@ export const projects: Project[] = [
   },
   {
     id: 'hp-crafts',
-    number: '06',
+    number: '07',
     title: 'HP CRAFTS',
     category: 'FREELANCE',
     description:
@@ -81,7 +92,7 @@ export const projects: Project[] = [
   },
   {
     id: 'tedx-kcmt',
-    number: '07',
+    number: '08',
     title: 'TEDxKCMT',
     category: 'EVENT WEBSITE',
     description:
@@ -93,7 +104,7 @@ export const projects: Project[] = [
   },
   {
     id: 'havens',
-    number: '08',
+    number: '09',
     title: 'Havens',
     category: 'FREELANCE',
     description:
@@ -105,7 +116,7 @@ export const projects: Project[] = [
   },
   {
     id: 'farewell-seniors',
-    number: '09',
+    number: '10',
     title: 'FAREWELL',
     category: 'WEB APPLICATION',
     description:
@@ -117,7 +128,7 @@ export const projects: Project[] = [
   },
   {
     id: 'flappy-aljo',
-    number: '10',
+    number: '11',
     title: 'FLAPPY ALJO',
     category: 'WEB GAME',
     description:
