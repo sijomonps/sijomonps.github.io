@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import Image from 'next/image'
+import { imageVariant } from '../../../lib/portfolioImages.mjs'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FiX } from 'react-icons/fi'
 import { Highlight } from '../../data/highlights'
@@ -76,12 +76,10 @@ export default function HighlightModal({ highlight, onClose }: HighlightModalPro
             className="relative flex items-center justify-center max-w-[88vw] max-h-[85vh]"
           >
             <div className="relative overflow-hidden rounded-2xl border border-white/20 bg-zinc-950/90 shadow-2xl shadow-black/90">
-              <Image
-                src={highlight.image}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={highlight.image.endsWith('.webp') ? highlight.image : imageVariant(highlight.image, 'full')}
                 alt={highlight.name || highlight.title || 'Highlight preview'}
-                width={800}
-                height={800}
-                priority
                 className="block max-w-[85vw] max-h-[80vh] w-auto h-auto object-contain select-none"
               />
             </div>

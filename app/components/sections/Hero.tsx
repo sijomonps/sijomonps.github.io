@@ -4,6 +4,7 @@ import Image from "next/image"
 import { useEffect, useState } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 import FloatingElements from "../common/FloatingElements"
+import EmailButton from "../common/EmailButton"
 
 const nameWords = [
   { word: "SIJOMON", chars: ["S", "I", "J", "O", "M", "O", "N"] },
@@ -52,16 +53,8 @@ export default function Hero() {
       id="home"
       className="relative w-full min-h-screen overflow-hidden flex flex-col justify-between px-4 pt-16 pb-4 sm:px-12 sm:pt-24 sm:pb-8 bg-background"
     >
-      {/* Restored Static Hero Background Image & Luxury Vignette Overlays */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0">
-        <Image
-          src={assetPath('/hero/hero-poster.webp')}
-          alt=""
-          aria-hidden="true"
-          fill
-          className="object-cover object-[50%_35%] pointer-events-none"
-          priority
-        />
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0">
+        <div className="hero-poster absolute inset-0 bg-cover bg-[position:50%_35%]" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/70 to-background" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,rgba(0,0,0,0.65)_100%)]" />
         <div className="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-background to-transparent" />
@@ -229,7 +222,7 @@ export default function Hero() {
                 LinkedIn
               </a>
 
-              <a
+              <EmailButton
                 className="
                   font-sans text-[11px] sm:text-xs tracking-wider uppercase font-medium
                   rounded-full border border-white/20 bg-white/10
@@ -237,7 +230,6 @@ export default function Hero() {
                   hover:bg-white/20 text-foreground
                   h-8 sm:h-9 px-3 sm:px-4
                 "
-                href="mailto:sijomon700@gmail.com"
               >
                 <Image
                   className="dark:invert mr-1.5 sm:mr-2"
@@ -247,7 +239,7 @@ export default function Hero() {
                   height={14}
                 />
                 Email
-              </a>
+              </EmailButton>
 
               <a
                 className="
@@ -277,10 +269,7 @@ export default function Hero() {
               <a className="hover:text-foreground transition-colors" href="tel:+916235719647">
                 +91 62357 19647
               </a>
-              <a className="hover:text-foreground transition-colors" href="mailto:sijomon700@gmail.com">
-                sijomon700@gmail.com
-              </a>
-              <span>Lets Connect</span>
+              <a className="hover:text-foreground transition-colors" href="#contact">Let&apos;s connect</a>
             </div>
           </div>
         </motion.div>

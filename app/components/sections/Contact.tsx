@@ -1,6 +1,7 @@
 'use client'
 
 import AnimatedText from '../common/AnimatedText'
+import EmailButton from '../common/EmailButton'
 import GradientBackground from '../common/GradientBackground'
 import type { IconType } from 'react-icons'
 import { FiGithub, FiInstagram, FiLinkedin, FiMail, FiMapPin, FiPhone } from 'react-icons/fi'
@@ -11,12 +12,9 @@ type ContactItem = {
   Icon: IconType
 }
 
+const contactIconClass = "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/[0.12] text-foreground shadow-md backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white/[0.2] sm:h-12 sm:w-12"
+
 const contactItems: ContactItem[] = [
-  {
-    label: 'Email',
-    href: 'mailto:sijomon700@gmail.com',
-    Icon: FiMail,
-  },
   {
     label: 'Phone',
     href: 'tel:+916235719647',
@@ -69,6 +67,9 @@ export default function Contact() {
 
         <AnimatedText className="relative z-10 mt-10 w-full">
           <div className="mx-auto flex w-full max-w-[13.5rem] flex-wrap items-center justify-center gap-3 sm:max-w-none sm:gap-4">
+            <EmailButton className={contactIconClass} aria-label="Email" title="Email">
+              <FiMail className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+            </EmailButton>
             {contactItems.map((item) => (
               <a
                 key={item.label}
@@ -77,7 +78,7 @@ export default function Contact() {
                 rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                 aria-label={item.label}
                 title={item.label}
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/[0.12] text-foreground shadow-md backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white/[0.2] sm:h-12 sm:w-12"
+                className={contactIconClass}
               >
                 <item.Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
               </a>

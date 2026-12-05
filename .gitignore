@@ -9,6 +9,7 @@
 # next.js
 /.next/
 /out/
+/public/optimized/
 
 # production
 /build

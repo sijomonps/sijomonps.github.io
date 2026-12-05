@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState, useEffect, useCallback } from 'react'
-import Image from 'next/image'
+import ResponsiveImage from '../common/ResponsiveImage'
 import { motion, useReducedMotion, type Variants } from 'framer-motion'
 import { FiArrowUpRight, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 import { projects } from '../../data/project'
@@ -344,12 +344,12 @@ export default function Projects() {
                 className="relative block w-full aspect-[16/10] overflow-hidden border-b border-white/10 bg-zinc-950 group/img focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <motion.div variants={imageVariants} className="relative w-full h-full">
-                  <Image
+                  <ResponsiveImage
                     src={project.image}
                     alt={`${project.title} project preview`}
-                    fill
-                    sizes="(max-width: 640px) 340px, (max-width: 1024px) 420px, 450px"
-                    className="object-cover transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
+                    preset="project"
+                    sizes="(min-width: 1024px) 450px, (min-width: 768px) 420px, (min-width: 640px) 390px, (min-width: 405px) 340px, 84vw"
+                    className="block h-full w-full object-cover transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
                   />
                 </motion.div>
               </a>

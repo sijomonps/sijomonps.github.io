@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
-import Image from 'next/image'
+import ResponsiveImage from '../common/ResponsiveImage'
 import { motion, AnimatePresence, useReducedMotion, type Variants } from 'framer-motion'
 import { FiArrowUpRight } from 'react-icons/fi'
 import GradientBackground from '../common/GradientBackground'
@@ -594,12 +594,12 @@ export default function Experience() {
                       'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease',
                   }}
                 >
-                  <Image
+                  <ResponsiveImage
                     src={item.image}
                     alt={item.name}
-                    fill
+                    preset="thumbnail"
                     sizes={`${dims.nodeSize}px`}
-                    className="object-cover pointer-events-none select-none"
+                    className="block h-full w-full object-cover pointer-events-none select-none"
                   />
                 </button>
               </motion.div>

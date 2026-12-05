@@ -31,6 +31,16 @@ body::before {
   background-position: center top;
 }
 
+.hero-poster {
+  background-image: url('/optimized/hero/hero-poster.webp.mobile.webp');
+}
+
+@media (min-width: 640px) {
+  .hero-poster {
+    background-image: url('/hero/hero-poster.webp');
+  }
+}
+
 /* Hero-specific subtle grid overlay with lower opacity over static photo */
 .hero-grid-overlay {
   background-image:

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
-import Image from 'next/image'
+import ResponsiveImage from '../common/ResponsiveImage'
 import { motion, AnimatePresence, useReducedMotion, type Variants } from 'framer-motion'
 import { FiLinkedin, FiChevronLeft, FiChevronRight, FiChevronUp } from 'react-icons/fi'
 import { FaQuoteLeft } from 'react-icons/fa'
@@ -33,14 +33,13 @@ function Avatar({
       aria-hidden="true"
     >
       {src && !failed ? (
-        <Image
+        <ResponsiveImage
           src={src}
           alt={alt}
-          width={56}
-          height={56}
+          preset="recommendation"
+          sizes="(min-width: 768px) 56px, (min-width: 640px) 52px, 48px"
           onError={() => setFailed(true)}
           className="w-full h-full object-cover object-center select-none pointer-events-none"
-          unoptimized
         />
       ) : (
         <span className="font-display font-bold text-white/90 text-sm tracking-wider select-none">

@@ -1,6 +1,6 @@
 'use client'
 
-import Image from "next/image"
+import ResponsiveImage from "../common/ResponsiveImage"
 import AnimatedText from "../common/AnimatedText"
 
 export default function About() {
@@ -13,13 +13,12 @@ export default function About() {
         <div className="space-y-12">
           <AnimatedText>
             <div className="flex flex-col items-center mb-8">
-              <Image
+              <ResponsiveImage
                 className="rounded-full border border-black/10 dark:border-white/20 shadow-xl mb-6"
                 src={assetPath("/avatar.jpg")}
                 alt="Sijomon P S - Full-Stack Developer"
-                width={120}
-                height={120}
-                priority
+                preset="portrait"
+                sizes="120px"
               />
               <h2 className="font-display text-5xl sm:text-7xl md:text-8xl tracking-wider uppercase font-bold text-center">
                 ABOUT ME

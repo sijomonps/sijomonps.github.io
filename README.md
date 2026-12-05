@@ -30,12 +30,16 @@ https://sijomonps.github.io/
 This project uses **GitHub Actions** for automated static deployment to GitHub Pages:
 
 - `output: "export"` enabled in `next.config.ts`
-- `images.unoptimized: true` enabled
+- `npm run dev` and `npm run build` generate responsive WebP assets in `public/optimized/`
 - Deployment triggers automatically on every push to `main` branch via `.github/workflows/deploy.yml`
 
 ### GitHub Repository Setup (One-time):
 1. Go to repository Settings > Pages on GitHub.
 2. Under **Build and deployment** > **Source**, select **GitHub Actions**.
+
+## Google Analytics
+
+Set the public GA4 web stream's Measurement ID as the `NEXT_PUBLIC_GA_MEASUREMENT_ID` repository variable in **Settings > Secrets and variables > Actions > Variables**. Run the Pages deployment workflow again after saving it. The portfolio reports page views and the `contact_email_click` event. Mark that event as a key event in GA4 if you want to count email clicks as conversions.
 
 ## Contact
 
