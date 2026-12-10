@@ -23,8 +23,35 @@ export const projects: Project[] = [
     liveUrl: 'https://research.mariancollege.org/',
   },
   {
-    id: 'pope-john-paul-institute',
+    id: 'axess',
     number: '02',
+    title: 'Axess',
+    category: 'FREELANCE',
+    description:
+      'A renting platform that helps people discover and book gear for their needs, wherever they are.',
+    technologies: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Node.js',
+      'Express',
+      'PostgreSQL',
+      'Prisma',
+      'SeaweedFS',
+      'AWS EC2',
+      'Docker Compose',
+      'Nginx',
+      'GoDaddy DNS',
+      'pnpm',
+      'GitHub',
+    ],
+    image: '/projects/axess.png',
+    liveUrl: 'https://axessrental.in/',
+  },
+  {
+    id: 'pope-john-paul-institute',
+    number: '03',
     title: 'Pope John Paul II Institute',
     category: 'FREELANCE',
     description:
@@ -35,7 +62,7 @@ export const projects: Project[] = [
   },
   {
     id: 'gsrt-kerala',
-    number: '03',
+    number: '04',
     title: 'GSRT Kerala',
     category: 'FREELANCE',
     description:
@@ -46,7 +73,7 @@ export const projects: Project[] = [
   },
   {
     id: 'zelenz',
-    number: '04',
+    number: '05',
     title: 'ZELENZ',
     category: 'FREELANCE',
     description:
@@ -57,7 +84,7 @@ export const projects: Project[] = [
   },
   {
     id: 'chezmoi',
-    number: '05',
+    number: '06',
     title: 'CHEZ MOI',
     category: 'FREELANCE',
     description:
@@ -68,7 +95,7 @@ export const projects: Project[] = [
   },
   {
     id: 'mark-gpt',
-    number: '06',
+    number: '07',
     title: 'MARKGPT',
     category: 'CHROME EXTENSION',
     description:
@@ -80,7 +107,7 @@ export const projects: Project[] = [
   },
   {
     id: 'hp-crafts',
-    number: '07',
+    number: '08',
     title: 'HP CRAFTS',
     category: 'FREELANCE',
     description:
@@ -92,7 +119,7 @@ export const projects: Project[] = [
   },
   {
     id: 'tedx-kcmt',
-    number: '08',
+    number: '09',
     title: 'TEDxKCMT',
     category: 'EVENT WEBSITE',
     description:
@@ -104,7 +131,7 @@ export const projects: Project[] = [
   },
   {
     id: 'havens',
-    number: '09',
+    number: '10',
     title: 'Havens',
     category: 'FREELANCE',
     description:
@@ -116,7 +143,7 @@ export const projects: Project[] = [
   },
   {
     id: 'farewell-seniors',
-    number: '10',
+    number: '11',
     title: 'FAREWELL',
     category: 'WEB APPLICATION',
     description:
@@ -128,7 +155,7 @@ export const projects: Project[] = [
   },
   {
     id: 'flappy-aljo',
-    number: '11',
+    number: '12',
     title: 'FLAPPY ALJO',
     category: 'WEB GAME',
     description:
