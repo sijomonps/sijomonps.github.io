@@ -249,7 +249,7 @@ export default function Projects() {
             variants={subtitleVariants}
             className="font-sans text-sm sm:text-base text-foreground/60 mt-3 max-w-xl mx-auto tracking-wide text-center"
           >
-            Selected projects, experiments, and products I&apos;ve built.
+            Real client work, built and launched for people to use.
           </motion.p>
         </div>
       </motion.div>

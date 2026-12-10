@@ -25,7 +25,7 @@ async function preparePortfolioImages() {
   await writeImage("/hero/hero-poster.webp", "mobile", { width: 640, height: 720, fit: "cover" });
 
   const groups = [
-    { dir: "projects", preset: imagePresets.project, extensions: /\.webp$/i },
+    { dir: "projects", preset: imagePresets.project, extensions: /\.(?:webp|jpe?g|png)$/i },
     { dir: "recommendations", preset: imagePresets.recommendation, extensions: /\.webp$/i },
     { dir: "higlight", preset: imagePresets.thumbnail, extensions: /\.(?:webp|jpe?g|png)$/i },
   ];
