@@ -56,7 +56,7 @@ export const projects: Project[] = [
     category: 'MARKETPLACE',
     description:
       'An online marketplace connecting shoppers with products from entrepreneurs with disabilities and other sellers.',
-    technologies: [],
+    technologies: ['Next.js App Router', 'TypeScript', 'Cloudflare Pages', 'Supabase Auth'],
     image: '/projects/homline-market.png',
     liveUrl: 'https://market.homline.in/',
   },
