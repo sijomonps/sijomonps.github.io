@@ -50,8 +50,30 @@ export const projects: Project[] = [
     liveUrl: 'https://axessrental.in/',
   },
   {
-    id: 'pope-john-paul-institute',
+    id: 'homline-market',
     number: '03',
+    title: 'HOMline Market',
+    category: 'MARKETPLACE',
+    description:
+      'An online marketplace connecting shoppers with products from entrepreneurs with disabilities and other sellers.',
+    technologies: [],
+    image: '/projects/homline-market.png',
+    liveUrl: 'https://market.homline.in/',
+  },
+  {
+    id: 'jobi-babu-portfolio',
+    number: '04',
+    title: 'Dr. Jobi Babu',
+    category: 'FREELANCE',
+    description:
+      'A personal portfolio showcasing Dr. Jobi Babu’s research, teaching, and community work.',
+    technologies: ['Next.js App Router', 'React', 'TypeScript', 'CSS', 'Responsive Design'],
+    image: '/projects/jobi-babu-portfolio.png',
+    liveUrl: 'https://joby-babu-portfolio-lilac.vercel.app/',
+  },
+  {
+    id: 'pope-john-paul-institute',
+    number: '05',
     title: 'Pope John Paul II Institute',
     category: 'FREELANCE',
     description:
@@ -62,7 +84,7 @@ export const projects: Project[] = [
   },
   {
     id: 'gsrt-kerala',
-    number: '04',
+    number: '06',
     title: 'GSRT Kerala',
     category: 'FREELANCE',
     description:
@@ -73,7 +95,7 @@ export const projects: Project[] = [
   },
   {
     id: 'zelenz',
-    number: '05',
+    number: '07',
     title: 'ZELENZ',
     category: 'FREELANCE',
     description:
@@ -84,7 +106,7 @@ export const projects: Project[] = [
   },
   {
     id: 'chezmoi',
-    number: '06',
+    number: '08',
     title: 'CHEZ MOI',
     category: 'FREELANCE',
     description:
@@ -95,7 +117,7 @@ export const projects: Project[] = [
   },
   {
     id: 'mark-gpt',
-    number: '07',
+    number: '09',
     title: 'MARKGPT',
     category: 'CHROME EXTENSION',
     description:
@@ -107,7 +129,7 @@ export const projects: Project[] = [
   },
   {
     id: 'hp-crafts',
-    number: '08',
+    number: '10',
     title: 'HP CRAFTS',
     category: 'FREELANCE',
     description:
@@ -119,7 +141,7 @@ export const projects: Project[] = [
   },
   {
     id: 'tedx-kcmt',
-    number: '09',
+    number: '11',
     title: 'TEDxKCMT',
     category: 'EVENT WEBSITE',
     description:
@@ -131,7 +153,7 @@ export const projects: Project[] = [
   },
   {
     id: 'havens',
-    number: '10',
+    number: '12',
     title: 'Havens',
     category: 'FREELANCE',
     description:
@@ -143,7 +165,7 @@ export const projects: Project[] = [
   },
   {
     id: 'farewell-seniors',
-    number: '11',
+    number: '13',
     title: 'FAREWELL',
     category: 'WEB APPLICATION',
     description:
@@ -155,7 +177,7 @@ export const projects: Project[] = [
   },
   {
     id: 'flappy-aljo',
-    number: '12',
+    number: '14',
     title: 'FLAPPY ALJO',
     category: 'WEB GAME',
     description:
