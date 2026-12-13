@@ -1,0 +1,212 @@
+.perch {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding-right: clamp(12px, 5vw, 56px);
+  margin-bottom: -3px;
+  pointer-events: none;
+}
+
+.avatarButton {
+  --avatar-width: 86px;
+  --step-size: calc(var(--avatar-width) * 1.2);
+  --stand-time: 440ms;
+  position: relative;
+  display: grid;
+  width: var(--avatar-width);
+  aspect-ratio: 440 / 479;
+  align-items: end;
+  justify-items: center;
+  border-radius: 12px;
+  pointer-events: auto;
+  isolation: isolate;
+  cursor: pointer;
+}
+
+.avatarButton:focus-visible {
+  outline: 2px solid #e1b98e;
+  outline-offset: 5px;
+}
+
+.avatarButton[aria-disabled="true"] {
+  cursor: default;
+}
+
+.clickCue {
+  position: absolute;
+  top: -24px;
+  left: 56%;
+  translate: -50% 0;
+  color: #edcba6;
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+  animation: cue-in 240ms ease-out calc(var(--seat-delay, 550ms) + 180ms) both;
+}
+
+.cueArrow {
+  position: absolute;
+  top: -13px;
+  left: 56%;
+  width: 24px;
+  height: 22px;
+  overflow: visible;
+  fill: none;
+  stroke: #edcba6;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  animation: cue-in 240ms ease-out calc(var(--seat-delay, 550ms) + 180ms) both;
+}
+
+.avatarButton[data-pose="seated"]:is(:hover, :focus-visible) .clickCue {
+  color: #fff;
+}
+
+.avatarButton[data-pose="seated"]:is(:hover, :focus-visible) .cueArrow {
+  stroke: #fff;
+}
+
+.seated {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 5px 10px rgb(0 0 0 / 55%));
+  transform-origin: 50% 100%;
+  animation: beanbag-land 670ms cubic-bezier(0.22, 1, 0.36, 1) var(--seat-delay, 550ms) both;
+  transition: filter 180ms ease;
+}
+
+.avatarButton[data-pose="seated"]:is(:hover, :focus-visible) .seated {
+  filter: drop-shadow(0 4px 12px rgb(225 185 142 / 40%));
+}
+
+.avatarButton[data-pose="leaving"] .seated {
+  animation: lean-forward 160ms ease-in both;
+}
+
+.rise,
+.walk,
+.returnAvatar {
+  pointer-events: none;
+}
+
+.rise,
+.walk {
+  visibility: hidden;
+  position: absolute;
+  bottom: 0;
+  left: calc((var(--avatar-width) - var(--step-size)) / 2);
+  width: var(--step-size);
+  height: var(--step-size);
+}
+
+.rise {
+  background: url("/hero/avatar-rise.webp") 0 0 / 200% 100% no-repeat;
+}
+
+.avatarButton[data-pose="leaving"] .rise {
+  visibility: visible;
+  animation: stand-up var(--stand-time) steps(1, end) both;
+}
+
+.avatarButton[data-pose="leaving"] .walk {
+  animation: walk-away var(--walk-duration, 1.6s) linear var(--stand-time) both;
+}
+
+.avatarButton[data-pose="returning"] .rise {
+  visibility: visible;
+  transform: scaleX(-1);
+  animation: stand-up var(--stand-time) steps(1, end) var(--walk-duration, 1.6s) reverse both;
+}
+
+.avatarButton[data-pose="returning"] .walk {
+  animation: walk-back var(--walk-duration, 1.6s) linear both;
+}
+
+.stride {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url("/hero/avatar-walk.webp") 0 0 / 400% 100% repeat-x;
+}
+
+.avatarButton:is([data-pose="leaving"], [data-pose="returning"]) .stride {
+  animation: step 440ms steps(4, end) infinite;
+}
+
+.avatarButton[data-pose="returning"] .stride {
+  transform: scaleX(-1);
+}
+
+.returnAvatar {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #e1c3a2;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.avatarButton[data-pose="away"]:hover .returnAvatar {
+  color: #fff;
+}
+
+@media (min-width: 640px) {
+  .avatarButton {
+    --avatar-width: 120px;
+  }
+}
+
+@keyframes beanbag-land {
+  0% { opacity: 0; transform: translateY(-14px) rotate(6deg) scale(0.92); }
+  62% { opacity: 1; transform: translateY(1px) rotate(-3deg) scale(1.025, 0.965); }
+  100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+
+@keyframes cue-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lean-forward {
+  0% { transform: rotate(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translateX(4px) rotate(7deg); opacity: 0; }
+}
+
+@keyframes stand-up {
+  0% { opacity: 0; background-position-x: 0; }
+  31% { opacity: 1; background-position-x: 0; }
+  60% { opacity: 1; background-position-x: 100%; }
+  100% { opacity: 0; background-position-x: 100%; }
+}
+
+@keyframes walk-away {
+  from { transform: translateX(0); visibility: hidden; }
+  1% { visibility: visible; }
+  to { transform: translateX(var(--exit-distance)); visibility: visible; }
+}
+
+@keyframes walk-back {
+  from { transform: translateX(var(--exit-distance)); visibility: visible; }
+  99% { visibility: visible; }
+  to { transform: translateX(0); visibility: hidden; }
+}
+
+@keyframes step {
+  to { background-position-x: calc(-4 * var(--step-size)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seated,
+  .clickCue,
+  .cueArrow {
+    animation: none;
+    transition: none;
+  }
+}
