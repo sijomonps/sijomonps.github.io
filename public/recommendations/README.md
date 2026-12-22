@@ -10,4 +10,5 @@ Optimized profile photos for the recommendations:
 ### Specs:
 - Format: WebP (1:1 square aspect ratio)
 - Dimensions: 200x200px – 256x256px
-- If a photo is absent or fails to load, the UI gracefully renders a styled initials avatar badge.
+- Supply a real image at the exact path in `app/data/recommendations.ts`. The component renders that file directly.
+- See the [recommendation guide](../../docs/ui/recommendations.md) for adding a quote and checking its portrait.

@@ -45,6 +45,8 @@ components:
     background: "Use primary or accent colors for the main action"
     radius: "Use the control or pill radius based on the source HTML"
 ---
+
+> **Archived design experiment.** The portfolio uses the [backwaters design](PROJECT_CONTEXT.md). Consult that guide for current UI changes.
 # Telemetry State
 Source: Neuform Featured templates from top creators. Author: Meng To (@mengto). Views: 13; favorites: 9; remixes: 2.
 Tags: footer, navigation, legal, links, charts, animated, webgl, bento.

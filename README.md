@@ -2,6 +2,10 @@
 
 This repository contains my personal portfolio website built with Next.js and Tailwind CSS. It highlights my profile, skills, education, certifications, projects, and contact information.
 
+## Editing the portfolio
+
+Start with the [section map](PROJECT_CONTEXT.md). Each guide includes a desktop and mobile screenshot, the files to edit, and checks for that section. See the [design system](docs/ui/design-system.md) for fonts, spacing, motion and assets.
+
 ## Live Site
 
 https://sijomonps.github.io/
@@ -12,12 +16,14 @@ https://sijomonps.github.io/
 - React
 - TypeScript
 - Tailwind CSS
-- Material UI
+- CSS Modules, Framer Motion and React Icons
 
 ## Local Development
 
+Use Node.js 20.9 or newer.
+
 1. Install dependencies
-	npm install
+	npm ci
 
 2. Run development server
 	npm run dev

@@ -10,7 +10,7 @@
   overflow: hidden;
 }
 
-.scene, .landscape, .sky, .fireflies, .scene::after {
+.scene, .lanterns, .landscape, .sky, .fireflies, .scene::after {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -25,7 +25,7 @@
   background: linear-gradient(180deg, #021334a6, #05142d33 34%, transparent 70%, transparent 84%, #030c21ad 97%, #050914e6);
 }
 
-.sky { z-index: 1; }
+.sky, .lanterns { z-index: 1; }
 .moon {
   position: absolute;
   width: clamp(34px, 3.7vw, 64px);
@@ -120,6 +120,9 @@
 }
 
 .name {
+  position: relative;
+  isolation: isolate;
+  width: max-content;
   display: flex;
   justify-content: center;
   margin: .075em auto .05em;
@@ -137,6 +140,63 @@
     assemble 1.06s var(--delay) both,
     gleam .46s ease-in-out var(--gleam-delay);
 }
+.name b { display: block; font-weight: inherit; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero[data-paused="false"] .name b {
+    transition: transform .42s cubic-bezier(.2,1.7,.4,1), color .3s;
+  }
+  .hero[data-paused="false"] .name span:hover b {
+    transform: translateY(-.07em) rotate(-3deg);
+    color: #ffdb9f;
+  }
+  .hero[data-paused="false"] .name :is(span:hover + span, span:has(+ span:hover)) b {
+    transform: translateY(-.028em);
+  }
+}
+
+/* A single shared curve keeps the comet and both trails in sync as the title scales. */
+.orbit {
+  position: absolute;
+  z-index: -1;
+  width: 133%;
+  height: 134%;
+  top: -17%;
+  left: -16.5%;
+  overflow: visible;
+  pointer-events: none;
+  color: #ffdf9d;
+}
+.orbit use {
+  --tail: 36px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.3;
+  stroke-dasharray: var(--tail) 110;
+  animation: trail 9s 1.05s cubic-bezier(.35,0,.35,1) infinite both;
+}
+.orbit use + use { --tail: 9px; stroke-width: 2.5; color: #fff8db; }
+.orbit g {
+  offset-path: url(#name-orbit);
+  offset-rotate: 0deg;
+  offset-anchor: 0 0;
+  filter: drop-shadow(0 0 7px #ffbc51);
+  animation: comet 9s 1.05s cubic-bezier(.35,0,.35,1) infinite both;
+}
+@supports not (offset-path: url(#name-orbit)) {
+  .orbit { display: none; }
+}
+@keyframes trail {
+  0% { stroke-dashoffset: var(--tail); opacity: 0; }
+  25% { stroke-dashoffset: calc(var(--tail) - 100px); opacity: .9; }
+  32%, 100% { stroke-dashoffset: -100px; opacity: 0; }
+}
+@keyframes comet {
+  0% { offset-distance: 0%; opacity: 0; }
+  25% { offset-distance: 100%; opacity: 1; }
+  28%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
 .role {
   font-size: clamp(16px, 1.35vw, 22px);
   letter-spacing: .005em;
@@ -193,7 +253,7 @@
 .motion { position: relative; margin-left: 20px; font-size: 17px; }
 .motion::before { content: ''; position: absolute; left: -10px; width: 1px; height: 16px; background: #ffffff59; }
 .hero :is(a, button):focus-visible { outline: 2px solid #ffdb9f; outline-offset: 3px; }
-.hero[data-paused='true'] .scene * { animation-play-state: paused; }
+.hero[data-paused='true'] :is(.scene, .orbit) * { animation-play-state: paused; }
 
 @keyframes settle { from { transform: scale(1.055); } }
 @keyframes moonrise { from { opacity: 0; translate: 0 40px; } }
@@ -229,7 +289,7 @@
 @keyframes assemble {
   0% {
     opacity: 0;
-    transform: translate(var(--from-x), var(--from-y)) rotate(var(--angle)) scale(.32);
+    transform: perspective(800px) translate(var(--from-x), var(--from-y)) rotate(var(--angle)) rotateY(72deg) scale(.32);
     animation-timing-function: cubic-bezier(.18, .68, .22, 1);
   }
   38% { opacity: 1; }
@@ -283,14 +343,14 @@
   .corner { bottom: 4px; }
 }
 @media (max-height: 400px) and (orientation: landscape) {
-  .greeting { display: none; }
+  .greeting, .orbit { display: none; }
   .intro { top: 45%; }
   .flock { display: none; }
   .socials > *, .motion { width: 36px; font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scene *, .intro *, .corner { animation: none !important; transition: none !important; }
-  .motion, .shootingStar, .water, .fireflies, .flock { display: none; }
+  .orbit, .lanterns, .motion, .shootingStar, .water, .fireflies, .flock { display: none; }
 }
 
 /* Scroll back to reassemble the name, independently of the page-load entrance. */
@@ -307,6 +367,11 @@
       animation-timeline: auto, --home;
       animation-range: normal, exit 0% exit 25%;
     }
+    .hero[data-paused="false"] .orbit {
+      animation: fadeOrbit linear both;
+      animation-timeline: --home;
+      animation-range: exit 0% exit 16%;
+    }
     .hero[data-paused="false"] .name span {
       animation:
         assemble 1.06s var(--delay) both,
@@ -317,6 +382,7 @@
     }
   }
 }
+@keyframes fadeOrbit { to { opacity: 0; } }
 @keyframes drift { to { transform: translateY(26%) scale(1.16); } }
 @keyframes lift { to { translate: 0 -15svh; opacity: 0; } }
 @keyframes scatter {

@@ -5,6 +5,7 @@ import { useInView } from 'framer-motion'
 import { FaGithub, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa6'
 import { FiArrowDown, FiArrowUpRight, FiMail, FiPause, FiPlay } from 'react-icons/fi'
 import EmailButton from '../common/EmailButton'
+import NightSky from './NightSky'
 import HeroAvatar from './HeroAvatar'
 import styles from './Hero.module.css'
 
@@ -27,7 +28,7 @@ const nameEntrance = [
 ] as const
 
 // Keep the sky identical across server render and hydration.
-function Backwaters() {
+function Backwaters({ paused }: { paused: boolean }) {
   return (
     <div className={styles.scene} aria-hidden="true">
       <picture>
@@ -45,6 +46,7 @@ function Backwaters() {
         <span className={styles.shootingStar} />
         <span className={styles.shootingStar} />
       </div>
+      <NightSky paused={paused} />
       <div className={styles.flock}>
         {[0, 1, 2, 3, 4].map(i => (
           <svg key={i} viewBox="0 0 28 12">
@@ -83,10 +85,21 @@ export default function Hero() {
 
   return (
     <section id="home" ref={sectionRef} className={styles.hero} data-paused={paused || !isInView}>
-      <Backwaters />
+      <Backwaters paused={paused || !isInView} />
       <div className={styles.intro}>
         <p className={styles.greeting}>Hey, I’m</p>
         <h1 className={styles.name} aria-label="Sijomon P S">
+          <svg className={styles.orbit} aria-hidden="true" viewBox="0 0 1000 240" preserveAspectRatio="none">
+            <defs>
+              <path id="name-orbit" pathLength="100" d="M210 66 C-95 123 -19 232 465 197 S1127 37 838 24 Q739 18 652 37" />
+            </defs>
+            <use href="#name-orbit" />
+            <use href="#name-orbit" />
+            <g>
+              <circle r="4" fill="#fff9dc" />
+              <path d="M0 -19 Q2 -2 17 0 Q2 2 0 19 Q-2 2 -17 0 Q-2 -2 0 -19" fill="#ffe8ad" />
+            </g>
+          </svg>
           {nameEntrance.map(([letter, x, y, angle, order], index) => (
             <span key={index} aria-hidden="true" style={{
               '--from-x': x + 'vw',
@@ -95,7 +108,7 @@ export default function Hero() {
               '--delay': 90 + order * 52 + 'ms',
               '--gleam-delay': 1210 + index * 54 + 'ms',
             } as CSSProperties}>
-              {index > 6 && '\u00a0'}{letter}
+              <b>{index > 6 && '\u00a0'}{letter}</b>
             </span>
           ))}
         </h1>
