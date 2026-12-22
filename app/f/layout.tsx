@@ -1,7 +1,9 @@
+import './personal.css';
+import './finance.css';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Personal Area | Sijomon P S',
+  title: 'Personal Area',
   description: 'Private Personal Area — Finance and To-do Management',
   robots: {
     index: false,
@@ -9,14 +11,6 @@ export const metadata: Metadata = {
   },
 };
 
-export default function FinanceLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="min-h-screen bg-background text-foreground antialiased selection:bg-white/20">
-      {children}
-    </div>
-  );
+export default function FinanceLayout({ children }: { children: React.ReactNode }) {
+  return <div className="personal">{children}</div>;
 }

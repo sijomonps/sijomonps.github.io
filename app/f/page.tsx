@@ -4,13 +4,15 @@ import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import { type Session } from '@supabase/supabase-js';
 import {
-  FiArrowLeft,
+  FiArrowUpRight,
   FiLogOut,
-  FiLayout,
-  FiPieChart,
+  FiHome,
+  FiCheckSquare,
+  FiCreditCard,
   FiRefreshCw,
   FiAlertCircle,
 } from 'react-icons/fi';
+import { Brand } from './components/Orbit';
 import { supabase, isSupabaseConfigured } from '@/lib/supabaseClient';
 import { Transaction, TransactionType } from '@/lib/financeTypes';
 import { calculateMetrics } from '@/lib/financeUtils';
@@ -20,7 +22,6 @@ import DashboardView from './components/DashboardView';
 import SummaryView from './components/SummaryView';
 import TodoView from './components/TodoView';
 import TransactionModal from './components/TransactionModal';
-import EditTransactionModal from './components/EditTransactionModal';
 import DeleteConfirmModal from './components/DeleteConfirmModal';
 
 export default function PersonalAreaPage() {
@@ -64,6 +65,8 @@ export default function PersonalAreaPage() {
   }, []);
 
   const navigateToSection = (section: 'home' | 'todo' | 'finance') => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (section === activeSection) return;
     setActiveSection(section);
     if (typeof window !== 'undefined') {
       const url = new URL(window.location.href);
@@ -171,6 +174,12 @@ export default function PersonalAreaPage() {
   // Calculate finance metrics only for the Finance view
   const metrics = useMemo(() => calculateMetrics(transactions), [transactions]);
 
+  useEffect(() => {
+    setEditTarget(null);
+    setDeleteTarget(null);
+    setIsAddModalOpen(false);
+  }, [activeSection]);
+
   // Checking session loading state
   if (isCheckingSession) {
     return (
@@ -182,216 +191,122 @@ export default function PersonalAreaPage() {
 
   // Step 1: Unauthenticated -> show only the clean login screen
   if (!session) {
-    return (
-      <PasswordScreen
-        onSuccess={() => {
-          setActiveSection('home');
-        }}
-      />
-    );
+    return <PasswordScreen />;
   }
 
-  // Authenticated: render navigation bar and the active section
+  const links = [
+    { id: 'home', label: 'Home', icon: FiHome },
+    { id: 'todo', label: 'To-do', icon: FiCheckSquare },
+    { id: 'finance', label: 'Finance', icon: FiCreditCard },
+  ] as const;
+
   return (
-    <div className="min-h-screen pb-16 relative z-10 overflow-x-hidden">
-      {/* Subtle Top Navigation Bar */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-zinc-950/80 backdrop-blur-md">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="h-14 flex items-center justify-between gap-3">
-            {/* Left Control: Back button or Return to Portfolio */}
-            <div className="flex items-center gap-2">
-              {activeSection === 'home' ? (
-                <Link
-                  href="/"
-                  className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-foreground transition py-1"
-                  title="Return to portfolio"
-                >
-                  <FiArrowLeft className="h-3.5 w-3.5" />
-                  <span>Portfolio</span>
-                </Link>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => navigateToSection('home')}
-                  className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-foreground transition py-1"
-                  title="Return to Personal Area"
-                >
-                  <FiArrowLeft className="h-3.5 w-3.5" />
-                  <span>Personal Area</span>
-                </button>
-              )}
-            </div>
-
-            {/* Center: Tabs for Finance section only */}
-            {activeSection === 'finance' && (
-              <nav className="hidden sm:flex items-center rounded-xl border border-white/10 bg-white/[0.03] p-0.5">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('dashboard')}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium transition ${
-                    activeTab === 'dashboard'
-                      ? 'bg-white/10 text-foreground'
-                      : 'text-zinc-400 hover:text-zinc-200'
-                  }`}
-                >
-                  <FiLayout className="h-3 w-3" />
-                  <span>Dashboard</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('summary')}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium transition ${
-                    activeTab === 'summary'
-                      ? 'bg-white/10 text-foreground'
-                      : 'text-zinc-400 hover:text-zinc-200'
-                  }`}
-                >
-                  <FiPieChart className="h-3 w-3" />
-                  <span>Summary</span>
-                </button>
-              </nav>
-            )}
-
-            {/* Right: Refresh (in Finance) & Discreet Logout */}
-            <div className="flex items-center gap-2">
-              {activeSection === 'finance' && (
-                <button
-                  type="button"
-                  onClick={fetchTransactions}
-                  disabled={isLoadingTransactions}
-                  aria-label="Refresh data"
-                  title="Refresh"
-                  className="p-1.5 text-zinc-400 hover:text-foreground rounded-lg transition disabled:opacity-40"
-                >
-                  <FiRefreshCw
-                    className={`h-3.5 w-3.5 ${isLoadingTransactions ? 'animate-spin' : ''}`}
-                  />
-                </button>
-              )}
-
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-zinc-200 transition py-1"
-                title="Log out"
-              >
-                <FiLogOut className="h-3.5 w-3.5" />
-                <span>Logout</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Mobile Tab row for Finance */}
-          {activeSection === 'finance' && (
-            <div className="block sm:hidden pb-2 pt-0.5">
-              <nav className="grid grid-cols-2 rounded-xl border border-white/10 bg-white/[0.03] p-0.5 text-center">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('dashboard')}
-                  className={`py-1.5 text-xs font-medium rounded-lg transition ${
-                    activeTab === 'dashboard'
-                      ? 'bg-white/10 text-foreground'
-                      : 'text-zinc-400 hover:text-zinc-200'
-                  }`}
-                >
-                  Dashboard
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('summary')}
-                  className={`py-1.5 text-xs font-medium rounded-lg transition ${
-                    activeTab === 'summary'
-                      ? 'bg-white/10 text-foreground'
-                      : 'text-zinc-400 hover:text-zinc-200'
-                  }`}
-                >
-                  Summary
-                </button>
-              </nav>
-            </div>
-          )}
+    <div className="workspace">
+      <a className="skip" href="#personal-content">
+        Skip to content
+      </a>
+      <header className="side">
+        <Brand />
+        <nav aria-label="Personal area">
+          {links.map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              aria-current={activeSection === id ? 'page' : undefined}
+              onClick={() => navigateToSection(id)}
+            >
+              <Icon />
+              {label}
+            </button>
+          ))}
+        </nav>
+        <div className="account">
+          <Link href="/" aria-label="Back to portfolio">
+            <FiArrowUpRight />
+            <span>Portfolio</span>
+          </Link>
+          <button onClick={handleLogout} aria-label="Log out">
+            <FiLogOut />
+            <span>Log out</span>
+          </button>
         </div>
       </header>
-
-      {/* Main Content Area */}
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6">
-        {/* Step 2: Selection screen (No financial figures, only To-do and Finance options) */}
-        {activeSection === 'home' && (
-          <PersonalAreaHome onSelectSection={navigateToSection} />
-        )}
-
-        {/* Step 3A: To-do Section */}
+      <main id="personal-content" key={activeSection}>
+        {activeSection === 'home' && <PersonalAreaHome onSelectSection={navigateToSection} />}
         {activeSection === 'todo' && <TodoView session={session} />}
-
-        {/* Step 3B: Finance Section */}
         {activeSection === 'finance' && (
           <>
+            <div className="page-heading">
+              <h1>Finance</h1>
+              <button
+                className="icon-btn refresh"
+                onClick={fetchTransactions}
+                disabled={isLoadingTransactions}
+                aria-label="Refresh data"
+                title="Refresh data"
+              >
+                <FiRefreshCw className={isLoadingTransactions ? 'animate-spin' : ''} />
+              </button>
+              <nav className="switch" aria-label="Finance view">
+                {(['dashboard', 'summary'] as const).map((tab) => (
+                  <button key={tab} aria-pressed={tab === activeTab} onClick={() => setActiveTab(tab)}>
+                    {tab}
+                  </button>
+                ))}
+              </nav>
+            </div>
             {fetchError && (
-              <div className="mb-5 flex items-start justify-between gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-300">
-                <div className="flex items-start gap-2 min-w-0">
-                  <FiAlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-400" />
-                  <span className="leading-snug">{fetchError}</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={fetchTransactions}
-                  className="underline hover:text-rose-200 shrink-0 font-medium"
-                >
-                  Retry
-                </button>
+              <div role="alert">
+                <FiAlertCircle />
+                {fetchError}
+                <button onClick={fetchTransactions}>Retry</button>
               </div>
             )}
-
-            {activeTab === 'dashboard' ? (
-              <DashboardView
-                metrics={metrics}
-                transactions={transactions}
-                onOpenAddModal={handleOpenAddModal}
-                onOpenEditModal={(tx) => setEditTarget(tx)}
-                onRequestDelete={(tx) => setDeleteTarget(tx)}
-                isLoading={isLoadingTransactions}
-              />
+            {!hasFetchedTransactions && !fetchError ? (
+              <div role="status" className="loading">
+                Loading transactions…
+              </div>
             ) : (
-              <SummaryView
-                metrics={metrics}
-                transactions={transactions}
-                dob={
-                  session?.user?.user_metadata?.dob ||
-                  (process.env.NODE_ENV === 'development' ? '2004-06-24' : undefined)
-                }
-              />
+              hasFetchedTransactions &&
+              (activeTab === 'dashboard' ? (
+                <DashboardView
+                  metrics={metrics}
+                  transactions={transactions}
+                  onOpenAddModal={handleOpenAddModal}
+                  onOpenEditModal={setEditTarget}
+                  onRequestDelete={setDeleteTarget}
+                />
+              ) : (
+                <SummaryView
+                  metrics={metrics}
+                  transactions={transactions}
+                  dob={
+                    session.user.user_metadata?.dob ||
+                    (process.env.NODE_ENV === 'development' ? '2004-06-24' : undefined)
+                  }
+                />
+              ))
             )}
           </>
         )}
       </main>
-
-      {/* Modals for Finance management */}
-      <TransactionModal
-        isOpen={isAddModalOpen}
-        type={addModalType}
-        onClose={() => setIsAddModalOpen(false)}
-        onSuccess={() => {
-          fetchTransactions();
-        }}
-      />
-
-      <EditTransactionModal
-        isOpen={Boolean(editTarget)}
-        transaction={editTarget}
-        onClose={() => setEditTarget(null)}
-        onSuccess={() => {
-          fetchTransactions();
-        }}
-      />
-
-      <DeleteConfirmModal
-        isOpen={Boolean(deleteTarget)}
-        transaction={deleteTarget}
-        onClose={() => setDeleteTarget(null)}
-        onDeleted={() => {
-          fetchTransactions();
-        }}
-      />
+      {(isAddModalOpen || editTarget) && (
+        <TransactionModal
+          transaction={editTarget}
+          initialType={editTarget?.type ?? addModalType}
+          onClose={() => {
+            setEditTarget(null);
+            setIsAddModalOpen(false);
+          }}
+          onSuccess={fetchTransactions}
+        />
+      )}
+      {deleteTarget && (
+        <DeleteConfirmModal
+          transaction={deleteTarget}
+          onClose={() => setDeleteTarget(null)}
+          onDeleted={fetchTransactions}
+        />
+      )}
     </div>
   );
 }
