@@ -1,4 +1,7 @@
 import type { Metadata } from 'next'
+import { projects } from './data/project'
+import { absoluteUrl, portfolioImage, site } from './data/site'
+import ImageCache from './components/common/ImageCache'
 import Recommendations from './components/sections/Recommendations'
 import PortfolioAnalytics from './components/common/PortfolioAnalytics'
 import Hero from "./components/sections/Hero"
@@ -10,7 +13,6 @@ import Experience from './components/sections/Experience'
 import Projects from './components/sections/Projects'
 import Contact from './components/sections/Contact'
 import FixedSocialRail from './components/common/FixedSocialRail'
-import SectionJumpToggle from './components/common/SectionJumpToggle'
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -27,19 +29,21 @@ export const metadata: Metadata = {
   },
 };
 
+const person = { "@id": absoluteUrl("#person") }
+const website = { "@id": absoluteUrl("#website") }
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://sijomonps.github.io/#person",
-      name: "Sijomon P S",
-      alternateName: ["Sijomon PS", "Sijomon"],
-      jobTitle: "Full-Stack Developer",
+      ...person,
+      name: site.name,
+      alternateName: ["Sijomon PS", "Sijomon", "sijomonps"],
+      jobTitle: "Freelance Full-Stack Developer",
       description:
         "Full-Stack Developer from Thiruvalla, Kerala, India specializing in web applications, cloud technologies, and DevOps.",
-      url: "https://sijomonps.github.io",
-      image: "https://sijomonps.github.io/optimized/avatar.jpg.social.webp",
+      url: site.url,
+      image: portfolioImage("/avatar.jpg"),
       telephone: "+916235719647",
       address: {
         "@type": "PostalAddress",
@@ -50,6 +54,7 @@ const jsonLd = {
       sameAs: [
         "https://github.com/sijomonps",
         "https://www.linkedin.com/in/sijomonps/",
+        "https://www.instagram.com/zeejo.ae/",
       ],
       knowsAbout: [
         "Full-Stack Development",
@@ -68,31 +73,34 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://sijomonps.github.io/#website",
-      url: "https://sijomonps.github.io",
-      name: "Sijomon P S Portfolio",
-      description:
-        "Official portfolio of Sijomon P S, Full-Stack Developer in Thiruvalla, Kerala.",
-      publisher: {
-        "@id": "https://sijomonps.github.io/#person",
-      },
-      inLanguage: "en-US",
+      ...website,
+      url: site.url,
+      name: site.name,
+      alternateName: ["Sijomon PS", "Sijomon P S Portfolio"],
+      publisher: person,
+      inLanguage: "en-IN",
     },
     {
       "@type": "ProfilePage",
-      "@id": "https://sijomonps.github.io/#webpage",
-      url: "https://sijomonps.github.io",
-      name: "Sijomon P S — Full-Stack Developer in Kerala",
-      isPartOf: {
-        "@id": "https://sijomonps.github.io/#website",
-      },
-      about: {
-        "@id": "https://sijomonps.github.io/#person",
-      },
-      mainEntity: {
-        "@id": "https://sijomonps.github.io/#person",
-      },
-      inLanguage: "en-US",
+      "@id": absoluteUrl("#webpage"),
+      url: site.url,
+      name: site.title,
+      description: site.description,
+      isPartOf: website,
+      mainEntity: person,
+      primaryImageOfPage: portfolioImage("/avatar.jpg"),
+      inLanguage: "en-IN",
+      hasPart: projects.map(project => ({
+        "@type": "CreativeWork",
+        "@id": absoluteUrl('#' + project.id),
+        name: project.title,
+        description: project.description,
+        creator: person,
+        url: project.liveUrl,
+        image: portfolioImage(project.image),
+        keywords: project.technologies,
+        ...(project.githubUrl && { sameAs: project.githubUrl }),
+      })),
     },
   ],
 };
@@ -100,7 +108,8 @@ const jsonLd = {
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <ImageCache />
       <PortfolioAnalytics />
       <Navbar />
       <main className="relative z-10">
@@ -115,7 +124,6 @@ export default function Home() {
         <Contact />
       </main>
       <FixedSocialRail />
-      <SectionJumpToggle />
     </>
   )
 }

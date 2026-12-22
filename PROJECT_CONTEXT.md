@@ -4,7 +4,7 @@ The public site is a single scrolling page. Start with the row that matches the 
 
 | Section in page order | Guide | First place to edit |
 | --- | --- | --- |
-| Header, mobile menu, floating controls | [Navigation](docs/ui/navigation.md) | [Navbar.tsx](app/components/common/Navbar.tsx) |
+| Header, mobile menu, Next and avatar | [Navigation](docs/ui/navigation.md) | [sections.ts](app/data/sections.ts) |
 | Hero · `#home` | [Backwaters, name, lanterns and avatar](docs/ui/hero.md) | [Hero.tsx](app/components/sections/Hero.tsx) |
 | My Works · `#works` | [Project cards and swipe rail](docs/ui/works.md) | [project.ts](app/data/project.ts) |
 | About me · `#about` | [Story and photos](docs/ui/about.md) | [About.tsx](app/components/sections/About.tsx) |
@@ -24,6 +24,6 @@ For example, to change only Axess’s destination, find `id: 'axess'` in the pro
 
 ## Page boundaries
 
-[app/page.tsx](app/page.tsx) composes the sections, analytics and profile JSON-LD. [app/layout.tsx](app/layout.tsx) loads fonts and defines metadata. Keep identity and social changes consistent across these files. The private `/f` area has its own UI. See [README](README.md) for setup and publishing.
+[app/page.tsx](app/page.tsx) composes the sections, analytics and profile JSON-LD. [app/layout.tsx](app/layout.tsx) loads fonts and reads [shared metadata](app/data/site.ts). See [images and search](README.md#images-and-search) for the favicon, link artwork and cache. Keep identity and social changes consistent across these files. The private `/f` area has its own UI. See [README](README.md) for setup and publishing.
 
 The [previous architecture notes](docs/archive/PROJECT_CONTEXT-legacy.md), [Telemetry experiment](telemetry-state-DESIGN.md) and [dated audit](AUDIT_REPORT.md) are historical references. The section guides describe the current public design.

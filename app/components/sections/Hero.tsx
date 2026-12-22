@@ -1,13 +1,24 @@
 'use client'
 
 import { useRef, useState, type CSSProperties } from 'react'
+import localFont from 'next/font/local'
 import { useInView } from 'framer-motion'
 import { FaGithub, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa6'
 import { FiArrowDown, FiArrowUpRight, FiMail, FiPause, FiPlay } from 'react-icons/fi'
 import EmailButton from '../common/EmailButton'
+import BackwaterImage from '../common/BackwaterImage'
 import NightSky from './NightSky'
 import HeroAvatar from './HeroAvatar'
 import styles from './Hero.module.css'
+
+// A hero-only Fraunces subset with a four-point star drawn into the i.
+const wordmark = localFont({
+  src: '../../fonts/SijoBackwaters.woff2',
+  weight: '700',
+  style: 'italic',
+  fallback: ['Georgia', 'serif'],
+  adjustFontFallback: false,
+})
 
 const stars = [
   [27, 19], [20, 23], [88, 42], [57, 13], [69, 21], [6, 49],
@@ -31,11 +42,7 @@ const nameEntrance = [
 function Backwaters({ paused }: { paused: boolean }) {
   return (
     <div className={styles.scene} aria-hidden="true">
-      <picture>
-        <source media="(max-aspect-ratio: 4/5)" srcSet="/hero/backwaters-portrait.webp" />
-        {/* The portrait composition has its own horizon and framing. */}
-        <img className={styles.landscape} src="/hero/backwaters.webp" alt="" fetchPriority="high" />
-      </picture>
+      <BackwaterImage className={styles.landscape} hero />
       <div className={styles.sky}>
         <svg className={styles.moon} viewBox="0 0 60 60">
           <path fill="currentColor" d="M44 4a26 26 0 1 0 12 37A25 25 0 0 1 44 4Z" />
@@ -88,7 +95,7 @@ export default function Hero() {
       <Backwaters paused={paused || !isInView} />
       <div className={styles.intro}>
         <p className={styles.greeting}>Hey, I’m</p>
-        <h1 className={styles.name} aria-label="Sijomon P S">
+        <h1 className={`${styles.name} ${wordmark.className}`} aria-label="Sijomon P S">
           <svg className={styles.orbit} aria-hidden="true" viewBox="0 0 1000 240" preserveAspectRatio="none">
             <defs>
               <path id="name-orbit" pathLength="100" d="M210 66 C-95 123 -19 232 465 197 S1127 37 838 24 Q739 18 652 37" />

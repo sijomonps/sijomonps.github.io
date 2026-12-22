@@ -1,14 +1,16 @@
 import type { MetadataRoute } from 'next'
+import { projects } from './data/project'
+import { absoluteUrl, portfolioImage, site } from './data/site'
 
 export const dynamic = 'force-static'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: 'https://sijomonps.github.io/',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1.0,
-    },
-  ]
+  return [{
+    url: site.url,
+    images: [
+      portfolioImage('/avatar.jpg'),
+      absoluteUrl(site.preview.url),
+      ...projects.map(project => portfolioImage(project.image)),
+    ],
+  }]
 }

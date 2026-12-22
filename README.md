@@ -36,12 +36,20 @@ Use Node.js 20.9 or newer.
 This project uses **GitHub Actions** for automated static deployment to GitHub Pages:
 
 - `output: "export"` enabled in `next.config.ts`
-- `npm run dev` and `npm run build` generate responsive WebP assets in `public/optimized/`
+- `npm run dev` and `npm run build` generate responsive WebP and AVIF assets in `public/optimized/images/`
 - Deployment triggers automatically on every push to `main` branch via `.github/workflows/deploy.yml`
 
 ### GitHub Repository Setup (One-time):
 1. Go to repository Settings > Pages on GitHub.
 2. Under **Build and deployment** > **Source**, select **GitHub Actions**.
+
+## Images and search
+
+- [Image preparation](scripts/prepare-portfolio-images.mjs) creates size variants and an ignored manifest before dev and build. Use the original path in components. A source or encoding change gets a new URL. Bump the recipe version if you change the encoder settings outside the hash.
+- The production [image worker](public/portfolio-images.js) caches up to 120 recently stored, versioned images on supported browsers. Regular browser caching covers first loads and browsers without worker support. HTML, APIs and unrelated files bypass the worker.
+- Edit [site details](app/data/site.ts) for the title, description, canonical host and sharing image. [The homepage](app/page.tsx) links the developer profile to each [project](app/data/project.ts). Keep IDs stable. Only the public homepage belongs in the [sitemap](app/sitemap.ts), alongside the portrait and preview images.
+- Edit [the icon](public/sijo.svg), then run `node scripts/render-icons.mjs` to refresh the ICO and PNG sizes. For the [link preview](public/sijomon-portfolio.jpg), open [the template](docs/ui/preview-card.html) at 1200 × 630 and 1× density. Wait for the font and landscape, then export the viewport as a JPEG at the same path.
+- After a build, check the canonical URL, social image and JSON-LD in `out/index.html`, confirm the sitemap image URLs exist, and verify that `out/f/index.html` retains `noindex`. After deployment, use Google Search Console to inspect the homepage and submit `https://sijomonps.github.io/sitemap.xml` if needed.
 
 ## Google Analytics
 

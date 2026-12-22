@@ -1,10 +1,11 @@
 'use client'
 
 import { useRef } from 'react'
-import Image from 'next/image'
+import ResponsiveImage from '../common/ResponsiveImage'
 import { useInView } from 'framer-motion'
 import { FiArrowDownRight } from 'react-icons/fi'
 import AnimatedText from '../common/AnimatedText'
+import SceneAvatar from '../common/SceneAvatar'
 import styles from './About.module.css'
 
 function PhotoStack() {
@@ -14,15 +15,16 @@ function PhotoStack() {
   return (
     <div className={styles.stack} ref={ref} data-visible={visible}>
       <div className={styles.portrait}>
-        <Image src="/avatar.jpg" width={800} height={800} alt="Sijomon P S" />
+        <ResponsiveImage src="/avatar.jpg" sizes="(max-width: 800px) min(53vw, 248px), min(30vw, 368px)" alt="Sijomon P S" />
         <span aria-hidden="true">Sijomon P S</span>
       </div>
       <div className={styles.edit}>
-        <Image src="/higlight/Editing.webp" width={480} height={640} alt="Editing a video on my laptop" />
+        <ResponsiveImage src="/higlight/Editing.webp" sizes="(max-width: 800px) 28vw, 180px" alt="Editing a video on my laptop" />
       </div>
       <div className={styles.drawing}>
-        <Image src="/higlight/Drawing.webp" width={600} height={800} alt="A pencil portrait I drew" />
+        <ResponsiveImage src="/higlight/Drawing.webp" sizes="(max-width: 800px) 28vw, 180px" alt="A pencil portrait I drew" />
       </div>
+      <SceneAvatar scene="about" className={styles.artist} />
       <svg className={styles.rays} viewBox="0 0 80 80" aria-hidden="true">
         <path pathLength="1" d="M37 65 6 57M49 47 21 17M64 35 61 5" />
       </svg>
@@ -34,11 +36,6 @@ function PhotoStack() {
 }
 
 export default function About() {
-  const storyRef = useRef<HTMLDivElement>(null)
-  const storyVisible = useInView(storyRef)
-  const contactRef = useRef<HTMLAnchorElement>(null)
-  const endVisible = useInView(contactRef, { amount: 'all', margin: '0px 0px -80px 0px' })
-
   return (
     <section id="about" aria-labelledby="about-heading" className={styles.about}>
       <div className={styles.layout}>
@@ -52,7 +49,7 @@ export default function About() {
           </h2>
         </AnimatedText>
         <PhotoStack />
-        <div className={styles.story} ref={storyRef} data-about-reading={storyVisible && !endVisible}>
+        <div className={styles.story}>
           <AnimatedText variant="right">
             <p>I started out <strong>editing videos and drawing portraits.</strong> Both taught me to notice the small details that make a story feel real.</p>
           </AnimatedText>
@@ -63,7 +60,7 @@ export default function About() {
             <p>I’m based in <strong>Thiruvalla, Kerala</strong> and looking for a full-stack role where I can keep exploring cloud infrastructure and DevOps.</p>
           </AnimatedText>
           <AnimatedText>
-            <a href="#contact" ref={contactRef}>
+            <a href="#contact">
               Let’s talk <FiArrowDownRight aria-hidden="true" />
             </a>
           </AnimatedText>

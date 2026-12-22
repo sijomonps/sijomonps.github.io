@@ -1,11 +1,10 @@
 'use client'
 
 import { useLayoutEffect, useRef, type KeyboardEvent } from 'react'
-import Image from 'next/image'
+import ResponsiveImage from '../common/ResponsiveImage'
 import { useReducedMotion } from 'framer-motion'
 import { FiChevronLeft, FiChevronRight, FiX } from 'react-icons/fi'
-import { highlights, photoSource } from '../../data/highlights'
-import { imageVariant } from '../../../lib/portfolioImages.mjs'
+import { highlights } from '../../data/highlights'
 import styles from './Gallery.module.css'
 
 type Props = {
@@ -85,7 +84,7 @@ export default function HighlightModal({ index, onSelect, onClose }: Props) {
           if (swiped.current) step(dx < 0 ? 1 : -1)
         }}
       >
-        <Image key={photo.image} src={photoSource(photo)} alt={photo.name}
+        <ResponsiveImage key={photo.image} src={photo.image} sizes="100vw" alt={photo.name}
           width={photo.width} height={photo.height} loading="eager" draggable={false} />
       </div>
       <div className={styles.navigation}>
@@ -94,7 +93,7 @@ export default function HighlightModal({ index, onSelect, onClose }: Props) {
           {highlights.map((item, i) => (
             <button key={item.image} aria-label={`Photo ${i + 1}: ${item.name}`}
               aria-current={i === index} tabIndex={i === index ? 0 : -1} onClick={() => onSelect(i)}>
-              <Image src={imageVariant(item.image, 96)} alt="" width={48} height={48} draggable={false} />
+              <ResponsiveImage src={item.image} sizes="48px" alt="" width={48} height={48} draggable={false} />
             </button>
           ))}
         </div>

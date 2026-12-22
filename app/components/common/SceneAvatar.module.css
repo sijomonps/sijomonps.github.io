@@ -1,0 +1,170 @@
+.anchor {
+  display: block;
+  aspect-ratio: 1;
+  pointer-events: none;
+  user-select: none;
+  flex: none;
+  color: #ffdb9f;
+}
+.travel, .gesture, .pose {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 98%;
+}
+.pose {
+  background: url('/hero/avatar-flight.webp') 0 0 / 200% 200% no-repeat;
+}
+.works .pose, .about .pose, .gallery .pose { background-image: url('/hero/avatar-actions.webp'); }
+.about .pose, .education .pose { background-position: 0 100%; }
+.skills .pose { background-position: 100% 0; }
+.gallery .pose, .contact .pose { background-position: 100% 100%; }
+.thanks .pose { background: url('/hero/avatar-quotes.webp') 100% 0 / 200% 100% no-repeat; }
+@media (scripting: enabled) {
+  .anchor .pose[data-near="false"] { background-image: none; }
+}
+@supports (background-image: image-set(url("") 1x)) {
+  .anchor .pose[data-near="true"] { background-image: var(--sheet); }
+  @media (max-width: 759px) {
+    .anchor .pose[data-near="true"] { background-image: var(--phone-sheet, var(--sheet)); }
+  }
+}
+
+.anchor .accent {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  overflow: visible;
+}
+.gallery .accent { opacity: 0; fill: white; stroke: none; transform-origin: 43% 33%; }
+.education .accent { stroke-dasharray: .035 .048; stroke-width: 1.6; }
+.contact .accent { stroke: #bedfff; stroke-width: 1; opacity: .72; }
+.skills .accent { stroke: #ffb145; }
+.thanks .accent { stroke: #ff9e8d; }
+.arrow { stroke-width: 1.65; stroke-linejoin: round; }
+@media (max-width: 999px) {
+  .arrow { display: none; }
+}
+@media (max-width: 520px) {
+  .education .accent, .skills .accent { scale: .6 1; transform-origin: left; }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .anchor[data-in-view="false"] .travel { opacity: 0; }
+  .works[data-in-view="true"] .travel { animation: land 1.05s .08s linear both; }
+  .works .pose { background-position: var(--frame, 0%) 0; }
+  .works .accent { opacity: var(--dust, 1); }
+  .works[data-in-view="true"] .arrow { stroke-dasharray: 1; animation: draw .66s .78s backwards; }
+  .works[data-in-view="true"] .gesture { animation: hop .5s ease-out; }
+  .works[data-in-view="true"] .pose { animation: present 1.6s .95s ease-in-out 2; }
+  .about[data-in-view="true"] .travel { animation: perch .85s .32s both; }
+  .about[data-in-view="true"] .pose { animation: sketch 1.35s 1s 3; }
+  .about[data-in-view="true"] .accent path { stroke-dasharray: 1; animation: draw 1.35s 1s 3 backwards; }
+  .gallery[data-in-view="true"] .travel { animation: focus .85s .08s both; }
+  .gallery[data-in-view="true"] .gesture { animation: aim 1.65s .36s 2; }
+  .gallery[data-in-view="true"] .accent { animation: shutter 1.65s .84s 2; }
+  .thanks[data-in-view="true"] .travel { animation: perch .85s .08s both; }
+  .thanks[data-in-view="true"] .gesture { animation: listen 1.85s ease-in-out; }
+  .thanks[data-in-view="true"] .pose { animation: applaud 1.08s step-end backwards; }
+  .thanks[data-in-view="true"] .accent { animation: love .92s 1.08s backwards; }
+  .skills[data-in-view="true"] .travel { animation: launch 1.16s .08s both; }
+  .skills[data-in-view="true"] .gesture { animation: boost .75s, hoverFlight 1.9s 1s 2; }
+  .skills[data-in-view="true"] .accent { animation: burn .38s 12 alternate; }
+  .education[data-in-view="true"] .travel { animation: soar 1.5s .08s both; }
+  .education[data-in-view="true"] .gesture { animation: hoverFlight 2.25s .42s 2; }
+  .education .accent { opacity: var(--trail, 1); }
+  .contact[data-in-view="true"] .travel { animation: glide 1.95s .08s both; }
+  .contact[data-in-view="true"] .pose { animation: bob 1.6s 3; transform-origin: 50% 84%; }
+  .contact[data-in-view="true"] .accent { animation: wake 1.6s 3; }
+
+  @supports (animation-timeline: view()) {
+    .education { view-timeline: --graduation block; }
+    .education[data-in-view="true"] .travel {
+      animation: soar linear both;
+      animation-timeline: --graduation;
+      animation-range: entry 20% cover 56%;
+    }
+  }
+}
+@keyframes land {
+  /* Switch cells at touchdown, keeping the reaction independent of the fall. */
+  0%, 59% { --frame: 100%; --dust: 0; }
+  60%, 100% { --frame: 0%; --dust: 1; }
+  0% { transform: translate(16%, -175%) rotate(16deg); }
+  42% { transform: translate(-3%, -75%) rotate(-8deg); }
+  60% { transform: none; }
+  67% { transform: scale(1.1, .81); }
+  80% { transform: translateY(-10%) scale(.96, 1.04); }
+}
+@keyframes hop { 45% { transform: translateY(-17%) rotate(-8deg); } 76% { transform: scale(1.05,.93); } }
+@keyframes present {
+  25% { transform: rotate(-5deg); }
+  45% { transform: rotate(2deg); }
+  65% { transform: rotate(-2deg); }
+}
+@keyframes sketch {
+  18%, 48% { transform: rotate(-4deg) scaleY(.96); }
+  33%, 65% { transform: rotate(2deg); }
+}
+@keyframes perch {
+  0% { opacity: 0; transform: translate(30%, -38%) rotate(15deg) scale(.66); }
+  67% { transform: rotate(-5deg) scale(1.07); }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes focus {
+  0% { opacity: 0; transform: translateY(12%) rotate(10deg) scale(.45); }
+  65% { transform: scale(1.08); }
+}
+@keyframes aim {
+  27% { transform: rotate(-5deg) scale(1.05); }
+  35% { transform: rotate(-4deg) scale(.97); }
+  65% { transform: rotate(3deg); }
+}
+@keyframes shutter {
+  0%, 34%, 100% { opacity: 0; scale: .1; }
+  7% { opacity: 1; scale: 1.38; filter: drop-shadow(0 0 6px white); }
+}
+@keyframes listen {
+  45% { transform: rotate(-7deg); }
+  58% { transform: scale(1.03, .94); }
+  71% { transform: translateY(-8%) rotate(4deg); }
+  84% { transform: scale(1.03, .96); }
+}
+@keyframes applaud { from { background-position-x: 0%; } }
+@keyframes love {
+  from { opacity: 0; transform: translateY(22%) scale(.6); }
+  54% { transform: translateY(-5%) scale(1.08); }
+}
+@keyframes launch {
+  0% { opacity: 0; transform: translate(-100%, 70%) rotate(20deg) scale(.35); }
+  62% { transform: translate(6%, -14%) rotate(-8deg); }
+}
+@keyframes boost { 45% { transform: translate(6%, -9%) rotate(-8deg); } }
+@keyframes hoverFlight {
+  35% { transform: translate(-2%, -9%) rotate(-5deg); }
+  72% { transform: translate(2%, 2%) rotate(3deg); }
+}
+@keyframes burn { 50% { opacity: .35; translate: -4% 0; } }
+@keyframes soar {
+  0%, 64% { --trail: 0; }
+  65%, 100% { --trail: 1; }
+  0% { opacity: 0; transform: translate(-30vw, -110%) rotate(-25deg) scale(.5); }
+  32% { opacity: 1; transform: translate(-15vw, -80%) rotate(12deg) scale(.84); }
+  74% { transform: translate(-4vw, 15%) rotate(-4deg); }
+  100% { transform: none; }
+}
+@keyframes glide {
+  from { transform: translateX(-85vw); }
+  78% { transform: translateX(5%); }
+}
+@keyframes bob {
+  25% { transform: translate(-2%, -4%) rotate(-3deg); }
+  75% { transform: translateX(2%) rotate(2deg); }
+}
+@keyframes wake { 50% { opacity: .34; transform: translateX(-4%) scaleX(1.18); } }

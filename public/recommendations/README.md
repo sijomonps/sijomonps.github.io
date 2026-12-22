@@ -10,5 +10,5 @@ Optimized profile photos for the recommendations:
 ### Specs:
 - Format: WebP (1:1 square aspect ratio)
 - Dimensions: 200x200px – 256x256px
-- Supply a real image at the exact path in `app/data/recommendations.ts`. The component renders that file directly.
+- Supply a real image at the exact path in `app/data/recommendations.ts`. Restart dev or rebuild to generate responsive portrait sizes.
 - See the [recommendation guide](../../docs/ui/recommendations.md) for adding a quote and checking its portrait.

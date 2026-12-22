@@ -9,4 +9,6 @@
 - The centered flex list uses `--columns` to fit 13 items per row at 1200px and up, 9 at 1024–1199px, 7 at 701–1023px and 5 below that. Icons shrink from 30px to 25px on phones. The list minimum height limits layout shifts when changing filters.
 - The selected index keys the list so switching categories replays the cascade. Each item supplies `--brand` for color and `--i` equal to its index times 0.55 for timing.
 
+The [rocket](avatar-art.md#in-section-artwork) launches beside the title, banks twice and leaves a short flickering exhaust trail. Changing the selected category replays the boost and hover. The mobile heading and rocket share a row above the filters. Keep the exhaust clear of the last letter.
+
 **Check** each filter and All by keyboard and touch. Verify long labels and filter spacing at 320px. Keep the last row centered and check the gap before Education.

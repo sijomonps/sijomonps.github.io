@@ -46,7 +46,7 @@
   left: -4%;
   stroke-width: 3;
 }
-.heading svg, .stack svg {
+.heading svg, .stack > svg {
   fill: none;
   stroke: var(--gold);
   stroke-linecap: round;
@@ -97,9 +97,10 @@
   clip-path: polygon(1% 0,100% 0,98% 24%,100% 40%,98% 56%,100% 71%,99% 100%,0 100%,2% 74%,0 63%,2% 42%,0 23%);
 }
 .drawing::after { height: 11%; width: 46%; left: 27%; top: -5%; rotate: -9deg; }
-.stack svg { position: absolute; stroke-width: 4; }
+.artist { position: absolute; width: 37%; right: -5%; top: 2%; z-index: 1; }
+.stack > svg { position: absolute; stroke-width: 4; }
 .rays { width: 14%; left: -5%; top: 1%; }
-.flourish { width: 25%; right: 1%; top: 17%; rotate: 67deg; }
+.flourish { width: 21%; right: -5%; top: 34%; rotate: 67deg; }
 .story {
   grid-area: 2 / 2;
   display: grid;
@@ -142,7 +143,7 @@
   }
   .stack[data-visible="true"] .edit { --x: 70%; --turn: 26deg; --wait: .13s; }
   .stack[data-visible="true"] .drawing { --x: 15%; --turn: -32deg; --wait: .27s; }
-  .stack[data-visible="true"] path {
+  .stack[data-visible="true"] > svg path {
     stroke-dasharray: 1;
     animation: ink .68s .58s ease-out backwards;
   }

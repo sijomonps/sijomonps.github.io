@@ -1,12 +1,17 @@
 'use client'
 
-import Image from "next/image"
-import { useState, type MouseEvent } from "react"
+import ResponsiveImage from "../common/ResponsiveImage"
+import { useState, type CSSProperties, type MouseEvent } from "react"
+import { imageVariant } from "../../../lib/portfolioImages"
 import { FiRotateCcw } from "react-icons/fi"
-import beanbagAvatar from "../../../public/hero/beanbag-avatar.webp"
 import styles from "./HeroAvatar.module.css"
 
 type Pose = "seated" | "leaving" | "away" | "returning"
+
+const frames = {
+  "--rise": `url("${imageVariant('/hero/avatar-rise.webp')}")`,
+  "--walk": `url("${imageVariant('/hero/avatar-walk.webp')}")`,
+} as CSSProperties
 
 export default function HeroAvatar() {
   const [pose, setPose] = useState<Pose>("seated")
@@ -34,6 +39,7 @@ export default function HeroAvatar() {
       <button
         type="button"
         className={styles.avatarButton}
+        style={frames}
         data-pose={pose}
         aria-label={pose === "away" ? "Bring the avatar back" : "Make the avatar stand and walk away"}
         aria-disabled={inTransit || undefined}
@@ -48,10 +54,10 @@ export default function HeroAvatar() {
           </>
         )}
         {(pose === "seated" || pose === "leaving") && (
-          <Image
-            src={beanbagAvatar}
+          <ResponsiveImage
+            src="/hero/beanbag-avatar.webp" loading="eager"
             alt=""
-            sizes="(min-width: 641px) 120px, 72px"
+            sizes="(min-width: 641px) 156px, 88px"
             className={styles.seated}
           />
         )}

@@ -15,6 +15,8 @@
   text-align: center;
 }
 
+.intro { display: flex; align-items: center; justify-content: center; gap: 1vw; }
+.listener { width: clamp(86px, 10.5vw, 154px); }
 .section h2 {
   font-size: clamp(56px, min(7.5vw, 11svh), 122px);
   line-height: 1;
@@ -120,12 +122,19 @@
 }
 @media (max-width: 700px) {
   .section { padding: 54px 6vw 94px; }
-  .section h2 { font-size: clamp(42px, 12vw, 70px); }
+  .section h2 { font-size: 10.3vw; }
+  .listener { width: 22vw; }
   .feature { font-size: clamp(20px, 5.5vw, 27px); line-height: 1.5; margin-bottom: 20px; }
   .controls { gap: 4px; }
   .controls button:first-child, .controls button:last-child { margin-inline: 0; }
   .portrait { width: clamp(44px, 14.6vw, 62px); padding: 4px; }
   .actions button { font-size: 13px; }
+}
+/* Keep the full-quote action above the section guide on short phones. */
+@media (max-width: 700px) and (max-height: 710px) {
+  .section { padding-top: 28px; }
+  .feature { margin-block: 28px 14px; font-size: clamp(18px, 5.3vw, 22px); }
+  .actions { margin-top: 10px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .portrait circle { stroke-dasharray: 1; animation: progress 12s linear both; }

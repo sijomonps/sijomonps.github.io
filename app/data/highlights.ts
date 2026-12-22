@@ -1,5 +1,3 @@
-import { imageVariant } from '../../lib/portfolioImages.mjs'
-
 export type Highlight = {
   image: string
   name: string
@@ -58,7 +56,3 @@ export const highlights: Highlight[] = photos.map(([filename, name, width, heigh
   width,
   height,
 }))
-
-export function photoSource({ image }: Highlight) {
-  return image.endsWith('.webp') ? image : imageVariant(image, 'full')
-}

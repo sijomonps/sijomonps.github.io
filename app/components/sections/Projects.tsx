@@ -1,12 +1,12 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import Image from 'next/image'
 import { useInView, useReducedMotion } from 'framer-motion'
 import { FiArrowLeft, FiArrowRight, FiArrowUpRight } from 'react-icons/fi'
 import { FaGithub } from 'react-icons/fa6'
 import ResponsiveImage from '../common/ResponsiveImage'
 import { projects, type Project } from '../../data/project'
+import SceneAvatar from '../common/SceneAvatar'
 import styles from './Projects.module.css'
 
 function ProjectCard({ project }: { project: Project }) {
@@ -17,19 +17,13 @@ function ProjectCard({ project }: { project: Project }) {
   const techId = project.id + '-technologies'
 
   return (
-    <article className={styles.card} data-project={project.id}>
+    <article id={project.id} className={styles.card} data-project={project.id}>
       <a className={styles.cover} href={liveUrl} target="_blank" rel="noopener noreferrer"
         aria-label={`View ${title} live`}>
         <div className={styles.window}>
-          {project.id === 'marian-research' ? (
-            <Image src={project.image} alt={`${title} project preview`} width={717} height={524} draggable={false} />
-          ) : (
-            <ResponsiveImage
-              src={project.image} alt={`${title} project preview`} preset="project"
-              sizes="(min-width: 1520px) 368px, (min-width: 1100px) 24vw, (min-width: 760px) 34vw, 74vw"
-              draggable={false}
-            />
-          )}
+          <ResponsiveImage src={project.image} alt={title + ' project preview'}
+            sizes="(min-width: 1520px) 368px, (min-width: 1100px) 24vw, (min-width: 760px) 34vw, 74vw"
+            draggable={false} />
         </div>
       </a>
       <div className={styles.details}>
@@ -70,8 +64,6 @@ export default function Projects() {
   const headingRef = useRef<HTMLDivElement>(null)
   const headingVisible = useInView(headingRef)
   const railVisible = useInView(railRef)
-  const footerRef = useRef<HTMLDivElement>(null)
-  const footerInView = useInView(footerRef, { amount: 'all', margin: '0px 0px -76px 0px' })
   const reduceMotion = useReducedMotion()
   const [position, setPosition] = useState({ first: 0, count: 1 })
 
@@ -123,6 +115,7 @@ export default function Projects() {
       <div className={styles.heading} ref={headingRef} data-visible={headingVisible}>
         <h2 id="works-heading"><span>My</span> Works</h2>
         <p>Real client work, built and launched for people to use.</p>
+        <SceneAvatar scene="works" className={styles.presenter} reaction={first} />
         <div className={styles.controls}>
           <button type="button" aria-label="Previous project" aria-controls="project-rail"
             disabled={first === 0} onClick={() => goTo(first - 1)}>
@@ -138,7 +131,7 @@ export default function Projects() {
         tabIndex={0} ref={railRef} data-visible={railVisible} onScroll={measure} onKeyDown={navigate}>
         {projects.map(project => <ProjectCard project={project} key={project.id} />)}
       </div>
-      <div className={styles.footer} ref={footerRef} data-works-footer-visible={footerInView}>
+      <div className={styles.footer}>
         <div className={styles.position} aria-live="polite" aria-atomic="true">
           <span className="sr-only">Showing projects </span>
           {projects[first].number}{count > 1 && `–${projects[first + count - 1].number}`}

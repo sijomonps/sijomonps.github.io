@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, type CSSProperties } from 'react'
+import SceneAvatar from '../common/SceneAvatar'
 import styles from './Skills.module.css'
 import AnimatedText from "../common/AnimatedText"
 import {
@@ -86,11 +87,14 @@ export default function MySkills() {
   const skills = selected === 0 ? allSkills : skillsByCategory[selected - 1].items
 
   return (
-    <section id="skills" data-avoid-jump aria-labelledby="skills-heading" className={styles.skills}>
+    <section id="skills" aria-labelledby="skills-heading" className={styles.skills}>
       <div className={styles.header}>
-        <AnimatedText variant="title">
-          <h2 id="skills-heading">Technical <span>skills</span></h2>
-        </AnimatedText>
+        <div className={styles.intro}>
+          <AnimatedText variant="title">
+            <h2 id="skills-heading">Technical <span>skills</span></h2>
+          </AnimatedText>
+          <SceneAvatar scene="skills" className={styles.rocket} reaction={selected} />
+        </div>
         <div role="group" aria-label="Filter skills" className={styles.filters}>
           {categories.map((category, index) => (
             <button key={category} aria-pressed={selected === index} aria-controls="skill-list"

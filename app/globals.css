@@ -36,11 +36,9 @@ header[data-section=""] ~ [data-scroll-control] {
   display: none;
 }
 
-/* Keep the jump button clear of the project details and the About story. */
-header[data-section="works"] ~ main:has([data-works-footer-visible="false"]) ~ div[data-scroll-control],
-main:has([data-about-reading="true"]) ~ div[data-scroll-control] {
-  display: none;
-}
+/* Leave room for focused links above the bottom navigator. */
+html { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+body:has(#section-picker[open]) { overflow: hidden; }
 
 @media (max-width: 1099px) {
   header:is([data-section="works"], [data-section="about"]) ~ aside[data-scroll-control] {
@@ -111,7 +109,6 @@ body:has(#recommendations dialog[open]) { overflow: hidden; }
 }
 
 /* The gallery's edge-to-edge photos need the full viewport for swiping. */
-header[data-section="highlights"] ~ aside[data-scroll-control],
-header[data-section="highlights"] ~ main:has([data-gallery-end="false"]) ~ div[data-scroll-control] {
+header[data-section="highlights"] ~ aside[data-scroll-control] {
   display: none;
 }

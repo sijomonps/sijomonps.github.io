@@ -125,12 +125,10 @@
   width: max-content;
   display: flex;
   justify-content: center;
-  margin: .075em auto .05em;
-  font-size: clamp(90px, min(14.2vw, 22svh), 256px);
-  font-weight: 400;
-  line-height: .97;
-  text-transform: uppercase;
-  letter-spacing: -.012em;
+  margin: .04em auto .16em;
+  font-size: min(12vw, 20svh, 228px);
+  line-height: 1;
+  letter-spacing: -.026em;
   text-shadow: 0 6px 28px #000f331a;
 }
 .name span {
@@ -141,6 +139,9 @@
     gleam .46s ease-in-out var(--gleam-delay);
 }
 .name b { display: block; font-weight: inherit; }
+/* The initials share a tighter gap than the space after the given name. */
+.name span:nth-last-child(2) { margin-left: .05em; }
+.name span:last-child { margin-left: -.065em; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .hero[data-paused="false"] .name b {
     transition: transform .42s cubic-bezier(.2,1.7,.4,1), color .3s;
@@ -309,7 +310,8 @@
 
 @media (max-aspect-ratio: 4/5) {
   .intro { top: 36%; }
-  .name { font-size: 19.5vw; margin: .15em auto .14em; }
+  .name { font-size: 17.5vw; margin: .15em auto .3em; }
+  .orbit { width: 118%; left: -9%; }
   .water { top: 81%; left: 34%; }
   .flock { top: 65%; animation-duration: 24s; animation-delay: -11s; }
   .moon { right: 12%; top: 14%; }
@@ -332,7 +334,7 @@
 @media (max-height: 600px) and (orientation: landscape) {
   .hero { min-height: 340px; }
   .intro { top: 43%; }
-  .name { font-size: min(14vw, 19svh); }
+  .name { font-size: min(13vw, 18svh); }
   .greeting { font-size: 25px; }
   .role { font-size: 14px; }
   .moon { right: 13%; }

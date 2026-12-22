@@ -1,109 +1,66 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback } from "react"
+import { sections } from "../../data/sections"
+import SectionJumpToggle from "./SectionJumpToggle"
 import Link from "next/link"
 import { FiArrowUpRight, FiLock, FiMenu, FiX } from "react-icons/fi"
 
-type NavItem = {
-  name: string
-  href: string
-  id: string
-}
-
-const navItems: NavItem[] = [
-  { name: "Works", href: "#works", id: "works" },
-  { name: "About", href: "#about", id: "about" },
-  { name: "Gallery", href: "#highlights", id: "highlights" },
-  { name: "Recommendations", href: "#recommendations", id: "recommendations" },
-  { name: "Skills", href: "#skills", id: "skills" },
-  { name: "Education", href: "#education", id: "education" },
-  { name: "Contact", href: "#contact", id: "contact" },
-]
+const navItems = sections.slice(1)
 
 export default function Navbar() {
   const [atTop, setAtTop] = useState(true)
-  const [activeSection, setActiveSection] = useState<string>("")
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const activeSection = currentIndex === 0 ? "" : sections[currentIndex].id
+  const headerRef = useRef<HTMLElement>(null)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const underlineRef = useRef<HTMLLIElement>(null)
   const navRef = useRef<HTMLUListElement>(null)
   const mobileMenuRef = useRef<HTMLDivElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
-  const NAVBAR_HEIGHT = 64
 
-  // Smooth scroll with fixed navbar offset
-  const scrollToSection = useCallback((href: string) => {
-    const target = document.querySelector(href) as HTMLElement
-    if (target) {
-      const offset = window.innerWidth >= 1024 ? 80 : NAVBAR_HEIGHT
-      const targetPosition = target.getBoundingClientRect().top + window.scrollY - offset
-      window.scrollTo({
-        top: Math.max(targetPosition, 0),
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
-      })
-    }
-  }, [NAVBAR_HEIGHT])
+  const scrollToSection = useCallback((id: string) => {
+    const target = document.getElementById(id)
+    if (!target) return
+    const offset = headerRef.current?.offsetHeight ?? 0
+    const top = target.getBoundingClientRect().top + window.scrollY - offset
+    window.scrollTo({
+      top: Math.max(top, 0),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    })
+  }, [])
 
-  // Track active section via throttled requestAnimationFrame
+  // The header and Next button follow the same reading position, even when
+  // a filter, an expanded project or the gallery changes the document height.
   useEffect(() => {
-    let isTicking = false
-
-    const updateActiveSection = () => {
-      const scrollY = window.scrollY
-      setAtTop(scrollY < 32)
-      const windowHeight = window.innerHeight
-      const scrollHeight = document.documentElement.scrollHeight
-
-      // Bottom of page -> contact is active
-      if (scrollY + windowHeight >= scrollHeight - 60) {
-        setActiveSection("contact")
-        return
+    const elements = sections.map(({ id }) => document.getElementById(id))
+    let frame = 0
+    const measure = () => {
+      frame = 0
+      const probe = (headerRef.current?.offsetHeight ?? 0) + Math.min(100, window.innerHeight * .12)
+      const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+      let index = sections.length - 1
+      if (!bottom) {
+        while (index > 0 && (elements[index]?.getBoundingClientRect().top ?? Infinity) > probe) index--
       }
-
-      // Check if user is still in the hero/top area before works
-      const worksEl = document.getElementById("works")
-      const probePosition = scrollY + NAVBAR_HEIGHT + 100
-
-      if (worksEl) {
-        const worksTop = worksEl.getBoundingClientRect().top + scrollY
-        if (probePosition < worksTop) {
-          setActiveSection("")
-          return
-        }
-      }
-
-      // Find the last section whose top is at or above probePosition
-      let currentSection = ""
-      for (const item of navItems) {
-        const el = document.getElementById(item.id)
-        if (!el) continue
-        const top = el.getBoundingClientRect().top + scrollY
-        if (probePosition >= top) {
-          currentSection = item.id
-        }
-      }
-
-      setActiveSection(currentSection)
+      setAtTop(window.scrollY < 32)
+      setCurrentIndex(index)
     }
-
-    const handleScroll = () => {
-      if (!isTicking) {
-        isTicking = true
-        window.requestAnimationFrame(() => {
-          updateActiveSection()
-          isTicking = false
-        })
-      }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure)
     }
-
-    updateActiveSection()
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    window.addEventListener("resize", handleScroll)
-
+    const observer = new ResizeObserver(schedule)
+    elements.forEach(element => { if (element) observer.observe(element) })
+    measure()
+    window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener("resize", schedule)
     return () => {
-      window.removeEventListener("scroll", handleScroll)
-      window.removeEventListener("resize", handleScroll)
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      window.removeEventListener("scroll", schedule)
+      window.removeEventListener("resize", schedule)
     }
-  }, [NAVBAR_HEIGHT])
+  }, [])
 
   // Update animated underline position
   useEffect(() => {
@@ -173,8 +130,9 @@ export default function Navbar() {
     }
   }, [isMobileMenuOpen])
 
-  return (
+  return (<>
     <header
+      ref={headerRef}
       data-section={activeSection}
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${atTop && !isMobileMenuOpen ? "bg-transparent" : "bg-zinc-950/95 backdrop-blur-md"}`}
     >
@@ -184,7 +142,7 @@ export default function Navbar() {
           onClick={(e) => {
             e.preventDefault()
             setIsMobileMenuOpen(false)
-            scrollToSection("#home")
+            scrollToSection("home")
           }}
           className="text-[32px] lg:text-[38px] leading-none tracking-tight text-white -rotate-6"
           style={{ fontFamily: "var(--font-hand), cursive" }}
@@ -207,7 +165,7 @@ export default function Navbar() {
             {navItems.filter((item) => item.id !== "contact").map((item) => (
               <li key={item.name}>
                 <a
-                  href={item.href}
+                  href={`#${item.id}`}
                   aria-label={`Navigate to ${item.name} section`}
                   className={`
                     font-sans text-[13px] lg:text-sm
@@ -220,8 +178,7 @@ export default function Navbar() {
                   `}
                   onClick={(e) => {
                     e.preventDefault()
-                    setActiveSection(item.id)
-                    scrollToSection(item.href)
+                    scrollToSection(item.id)
                   }}
                 >
                   {item.name}
@@ -286,7 +243,7 @@ export default function Navbar() {
               return (
                 <li key={item.name}>
                   <a
-                    href={item.href}
+                    href={`#${item.id}`}
                     aria-label={`Navigate to ${item.name} section`}
                     className={`
                       flex items-center justify-between px-4 py-3 rounded-xl
@@ -300,8 +257,7 @@ export default function Navbar() {
                     onClick={(e) => {
                       e.preventDefault()
                       setIsMobileMenuOpen(false)
-                      setActiveSection(item.id)
-                      scrollToSection(item.href)
+                      scrollToSection(item.id)
                     }}
                   >
                     <span>{item.name}</span>
@@ -316,5 +272,8 @@ export default function Navbar() {
         </div>
       )}
     </header>
-  )
+    {currentIndex > 0 && !isMobileMenuOpen && (
+      <SectionJumpToggle currentIndex={currentIndex} onJump={scrollToSection} />
+    )}
+  </>)
 }

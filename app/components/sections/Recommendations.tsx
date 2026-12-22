@@ -1,12 +1,13 @@
 'use client'
 
-import Image from 'next/image'
+import ResponsiveImage from '../common/ResponsiveImage'
 import { useRef, useState } from 'react'
 import { useInView } from 'framer-motion'
 import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiPause, FiPlay, FiX } from 'react-icons/fi'
 import { FaLinkedin } from 'react-icons/fa6'
 import { recommendations } from '../../data/recommendations'
 import AnimatedText from '../common/AnimatedText'
+import SceneAvatar from '../common/SceneAvatar'
 import styles from './Recommendations.module.css'
 
 export default function Recommendations() {
@@ -26,15 +27,18 @@ export default function Recommendations() {
   }
 
   return (
-    <section id="recommendations" data-avoid-jump aria-labelledby="recommendations-title" className={styles.section}
+    <section id="recommendations" aria-labelledby="recommendations-title" className={styles.section}
       ref={section} data-visible={visible} data-playing={visible && !paused && !reading}>
-      <AnimatedText variant="title">
-        <h2 id="recommendations-title">What people <span>say
-          <svg viewBox="0 0 160 38" aria-hidden="true">
-            <path pathLength="1" d="M4 31Q64 4 155 8Q88 14 45 31" />
-          </svg>
-        </span></h2>
-      </AnimatedText>
+      <div className={styles.intro}>
+        <AnimatedText variant="title">
+          <h2 id="recommendations-title">What people <span>say
+            <svg viewBox="0 0 160 38" aria-hidden="true">
+              <path pathLength="1" d="M4 31Q64 4 155 8Q88 14 45 31" />
+            </svg>
+          </span></h2>
+        </AnimatedText>
+        <SceneAvatar scene="thanks" className={styles.listener} reaction={active} />
+      </div>
 
       <div className={styles.feature}
         onPointerEnter={e => { if (e.pointerType === 'mouse') setReading(true) }}
@@ -70,7 +74,7 @@ export default function Recommendations() {
         {recommendations.map((person, i) => (
           <button key={person.id} className={styles.portrait} aria-pressed={active === i}
             aria-label={`Recommendation from ${person.name}`} onClick={() => choose(i)}>
-            <Image src={person.avatar} width={72} height={72} alt="" />
+            <ResponsiveImage src={person.avatar} sizes="72px" width={72} height={72} alt="" />
             {active === i && (
               <svg aria-hidden="true" viewBox="0 0 72 72">
                 <circle pathLength="1" cx="36" cy="36" r="35"
@@ -95,7 +99,7 @@ export default function Recommendations() {
         onClick={e => { if (e.target === e.currentTarget) dialog.current?.close() }}>
         <div>
           <button aria-label="Close recommendation" onClick={() => dialog.current?.close()}><FiX /></button>
-          <Image src={current.avatar} width={72} height={72} alt="" />
+          <ResponsiveImage src={current.avatar} sizes="72px" width={72} height={72} alt="" />
           <h3>{current.name}</h3>
           <p>{current.role}<br />{current.institution}</p>
           <blockquote>{current.fullText}</blockquote>

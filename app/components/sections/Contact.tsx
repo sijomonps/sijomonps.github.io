@@ -1,8 +1,10 @@
 'use client'
 
 import type { CSSProperties } from 'react'
+import BackwaterImage from '../common/BackwaterImage'
 import AnimatedText from '../common/AnimatedText'
 import EmailButton from '../common/EmailButton'
+import SceneAvatar from '../common/SceneAvatar'
 import styles from './Contact.module.css'
 import type { IconType } from 'react-icons'
 import { FiGithub, FiInstagram, FiLinkedin, FiMail, FiMapPin, FiPhone } from 'react-icons/fi'
@@ -43,7 +45,11 @@ const contactItems: ContactItem[] = [
 
 export default function Contact() {
   return (
-    <section id="contact" data-avoid-jump aria-labelledby="contact-heading" className={styles.contact}>
+    <section id="contact" aria-labelledby="contact-heading" className={styles.contact}>
+      <div className={styles.scenery} aria-hidden="true">
+        <BackwaterImage className={styles.landscape} />
+      </div>
+      <SceneAvatar scene="contact" className={styles.boat} />
       <AnimatedText variant="title">
         <h2 id="contact-heading"><span>Let’s</span> connect</h2>
       </AnimatedText>

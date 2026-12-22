@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Sijomon P S · Portfolio link preview</title>
+<style>
+  @font-face { font-family: Backwaters; src: url('../../app/fonts/SijoBackwaters.woff2'); }
+  * { margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; }
+  main {
+    position: relative; height: 100%; text-align: center; color: #fffbf0;
+    background: linear-gradient(#02123495, #05142d20 46%, transparent 70%, #020c2a55),
+      url('../../public/hero/backwaters.webp') center / 100% 100%;
+  }
+  h1 { padding-top: 135px; font: 172px/1 Backwaters; letter-spacing: -.026em; }
+  p { margin-top: 35px; font: 500 32px/1.25 Arial, sans-serif; letter-spacing: -.02em; text-shadow: 0 2px 14px #05153a; }
+  span { color: #ffda94; margin: 0 .24em; }
+  svg { position: absolute; inset: 0; width: 100%; }
+  .glow { filter: drop-shadow(0 0 10px #ffd583); }
+</style>
+<main>
+  <svg viewBox="0 0 1200 630" aria-hidden="true" fill="#ffe5a4">
+    <defs>
+      <path id="star" d="M0-17Q2-2 15 0Q2 2 0 17Q-2 2-15 0Q-2-2 0-17Z"/>
+      <g id="light" class="glow">
+        <path fill="#ff9c44" d="M-14-18Q0-24 14-18L10 12Q0 18-10 12Z"/>
+        <path d="M-10 12L-14-11Q0-7 14-11L10 12Q0 18-10 12" opacity=".6"/>
+        <ellipse cy="12" rx="9" ry="3" fill="#fffae0"/>
+        <path fill="#fff8bf" d="M0 0Q9 14 0 19Q-9 14 0 0"/>
+      </g>
+    </defs>
+    <path class="glow" d="M1005 55A29 29 0 1 0 1038 88A32 32 0 0 1 1005 55Z"/>
+    <use href="#star" transform="translate(321 100) scale(.52)"/>
+    <use href="#star" transform="translate(690 66) scale(.3)"/>
+    <use href="#star" transform="translate(797 124) scale(.5)"/>
+    <use href="#star" transform="translate(175 241) scale(.42)"/>
+    <use href="#star" transform="translate(1054 273) scale(.45)"/>
+    <use href="#light" transform="translate(151 304) rotate(-10)"/>
+    <use href="#light" transform="translate(1093 179) rotate(9) scale(.85)"/>
+    <use href="#light" transform="translate(934 395) rotate(5) scale(.5)"/>
+  </svg>
+  <h1>Sijomon P S</h1>
+  <p>Freelance Full-Stack Developer <span>✦</span> Kerala, India</p>
+</main>
+</html>

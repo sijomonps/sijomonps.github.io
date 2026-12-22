@@ -6,19 +6,24 @@
   justify-content: center;
   align-items: center;
   overflow: clip;
-  min-height: 100svh;
-  padding: 100px 6vw 24svh;
+  min-height: calc(100svh - 80px);
+  padding: 72px 6vw max(24svh, 205px);
   text-align: center;
   background: #09090b;
   color: #fffaf1;
 }
-.contact::before {
-  content: '';
+.boat {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(#09090b 0%, #080b15df 30%, #050d22bd 54%, #07112a32 85%, #06091480),
-    url('/hero/backwaters.webp') center bottom / cover;
-  z-index: -1;
+  width: clamp(164px, 16vw, 250px);
+  right: 16%;
+  bottom: 3%;
+}
+.scenery, .scenery::after { position: absolute; inset: 0; }
+.scenery { z-index: -1; }
+.landscape { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+.scenery::after {
+  content: '';
+  background: linear-gradient(#09090b 0%, #080b15df 30%, #050d22bd 54%, #07112a32 85%, #06091480);
 }
 .contact h2 {
   font-size: clamp(68px, 10vw, 166px);
@@ -64,7 +69,7 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .contact { view-timeline: --ending block; }
-    .contact::before {
+    .scenery {
       animation: settle linear both;
       animation-timeline: --ending;
       animation-range: entry 0% entry 100%;
@@ -72,11 +77,15 @@
   }
 }
 @keyframes settle { from { scale: 1.25; opacity: .4; } }
+@media (max-width: 1023px) {
+  .contact { min-height: calc(100svh - 64px); }
+  .boat { right: 5%; }
+}
 @media (max-width: 700px) {
-  .contact { padding-bottom: 26svh; }
-  .contact::before {
-    background: linear-gradient(#09090b 0%, #080b15d9 28%, #050d22ae 54%, #07112a26 82%, #06091480),
-      url('/hero/backwaters-portrait.webp') center bottom / cover;
+  .contact { padding-block: clamp(24px, 12svh - 54px, 72px) max(29svh, clamp(216px, 42vw + 70px, 250px) + env(safe-area-inset-bottom)); }
+  .boat { width: clamp(132px, 41vw, 180px); right: 14%; bottom: max(79px, 66px + env(safe-area-inset-bottom)); }
+  .scenery::after {
+    background: linear-gradient(#09090b 0%, #080b15d9 28%, #050d22ae 54%, #07112a26 82%, #06091480);
   }
   .contact h2 { font-size: 15.6vw; }
   .contact p { max-width: 42ch; font-size: 15px; line-height: 1.65; margin-block: 22px 28px; }

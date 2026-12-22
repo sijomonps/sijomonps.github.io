@@ -1,14 +1,15 @@
 'use client'
 
-import Image from 'next/image'
+import ResponsiveImage from '../common/ResponsiveImage'
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { useInView } from 'framer-motion'
 import {
   FiArrowUpRight, FiGrid, FiMaximize2, FiPause, FiPlay, FiRepeat,
 } from 'react-icons/fi'
-import { highlights, photoSource } from '../../data/highlights'
+import { highlights } from '../../data/highlights'
 import AnimatedText from '../common/AnimatedText'
 import HighlightModal from './HighlightModal'
+import SceneAvatar from '../common/SceneAvatar'
 import styles from './Gallery.module.css'
 
 function useMediaQuery(query: string) {
@@ -35,8 +36,9 @@ function Photo({ index, onOpen }: PhotoProps) {
       onClick={() => onOpen(index)}
       aria-label={`Open photo ${index + 1} of ${highlights.length}: ${photo.name}`}
     >
-      <Image
-        src={photoSource(photo)} alt={photo.name} width={photo.width} height={photo.height}
+      <ResponsiveImage
+        src={photo.image} alt={photo.name} width={photo.width} height={photo.height}
+        sizes={`(max-width: 700px) ${Math.ceil(150 * photo.width / photo.height)}px, ${Math.ceil(240 * photo.width / photo.height)}px`}
         draggable={false}
       />
       <FiMaximize2 aria-hidden="true" />
@@ -126,8 +128,6 @@ function PhotoRow({ row, rows, playing, onPause, onOpen }: RowProps) {
 function Gallery() {
   const wall = useRef<HTMLDivElement>(null)
   const visible = useInView(wall)
-  const footer = useRef<HTMLDivElement>(null)
-  const footerVisible = useInView(footer, { amount: 'all', margin: '0px 0px -72px 0px' })
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
   const rows = useMediaQuery('(max-width: 700px), (max-width: 1100px) and (orientation: portrait)') ? 3 : 2
   const [paused, setPaused] = useState(false)
@@ -149,6 +149,7 @@ function Gallery() {
           </h2>
         </AnimatedText>
         <p>Moments, milestones, and experiences along the way.</p>
+        <SceneAvatar scene="gallery" className={styles.photographer} reaction={Number(grid)} />
         <div className={styles.controls}>
           {!grid && !reduced && (
             <button className={styles.pause} onClick={() => setPaused(!paused)}
@@ -171,7 +172,7 @@ function Gallery() {
         ))}
       </div>
 
-      <div className={styles.footer} ref={footer} data-gallery-end={footerVisible}>
+      <div className={styles.footer}>
         {grid ? <a href="#highlights">Back to top ↑</a> : (
           <span className={styles.hint}>
             <svg viewBox="0 0 60 14" aria-hidden="true">

@@ -7,6 +7,8 @@
   color: var(--paper);
   overflow: clip;
 }
+.intro { display: flex; position: relative; align-items: center; justify-content: space-between; }
+.graduate { width: clamp(108px, 11.6vw, 184px); margin-right: 10%; }
 .section h2 {
   display: flex;
   align-items: center;
@@ -94,6 +96,8 @@
   .section { scroll-margin-top: 64px; }
 }
 @media (max-width: 850px) {
+  .section h2 { font-size: min(12vw, 58px); }
+  .graduate { width: clamp(82px, 24vw, 126px); margin-right: 0; }
   .flight { display: none; }
   .route ol { display: block; }
   .route { margin: 36px 0 0 10px; }

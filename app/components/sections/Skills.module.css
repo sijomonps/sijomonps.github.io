@@ -10,6 +10,8 @@
 }
 .header, .filters, .list { display: flex; align-items: center; }
 .header { gap: 18px; justify-content: space-between; }
+.intro { display: flex; align-items: center; gap: 3.6vw; }
+.rocket { width: clamp(88px, 8.8vw, 140px); }
 .header h2 {
   font-size: clamp(55px, 5.6vw, 90px);
   font-weight: 400;
@@ -73,10 +75,13 @@
 @media (max-width: 1023px) {
   .skills { --columns: 7; --edge: 6vw; scroll-margin-top: 64px; }
   .header { flex-direction: column; align-items: start; gap: 12px; }
+  .intro { width: 100%; justify-content: space-between; }
+  .rocket { width: clamp(74px, 23vw, 116px); }
   .list { margin-top: 12px; }
 }
 @media (max-width: 700px) {
   .skills { --columns: 5; --edge: 5vw; }
+  .header h2 { font-size: min(12vw, 55px); }
   .filters { width: 100%; gap: 4px; justify-content: space-between; }
   .filters button { font-size: clamp(11px, 3.25vw, 14px); }
   .filters button:first-child { min-width: 32px; }
