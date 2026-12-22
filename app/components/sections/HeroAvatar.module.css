@@ -1,15 +1,11 @@
 .perch {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: flex-end;
-  padding-right: clamp(12px, 5vw, 56px);
-  margin-bottom: -3px;
-  pointer-events: none;
+  position: absolute;
+  right: var(--edge);
+  bottom: max(22px, env(safe-area-inset-bottom));
 }
 
 .avatarButton {
-  --avatar-width: 86px;
+  --avatar-width: clamp(64px, 18vw, 76px);
   --step-size: calc(var(--avatar-width) * 1.2);
   --stand-time: 440ms;
   position: relative;
@@ -35,11 +31,13 @@
 
 .clickCue {
   position: absolute;
-  top: -24px;
-  left: 56%;
-  translate: -50% 0;
-  color: #edcba6;
-  font-size: 10px;
+  top: 12%;
+  right: calc(100% + 5px);
+  rotate: -9deg;
+  color: #fff3d4;
+  font-family: var(--font-hand), cursive;
+  text-shadow: 0 1px 5px #020a23;
+  font-size: clamp(17px, 1.6vw, 24px);
   line-height: 1;
   white-space: nowrap;
   animation: cue-in 240ms ease-out calc(var(--seat-delay, 550ms) + 180ms) both;
@@ -47,13 +45,14 @@
 
 .cueArrow {
   position: absolute;
-  top: -13px;
-  left: 56%;
+  top: calc(12% + 1.1em);
+  right: 98%;
   width: 24px;
   height: 22px;
   overflow: visible;
   fill: none;
-  stroke: #edcba6;
+  stroke: #fff3d4;
+  filter: drop-shadow(0 1px 3px #020a23);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -147,8 +146,10 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  color: #e1c3a2;
-  font-size: 11px;
+  color: #fff3d4;
+  text-shadow: 0 1px 4px #020a23;
+  font-size: 13px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -156,10 +157,23 @@
   color: #fff;
 }
 
-@media (min-width: 640px) {
-  .avatarButton {
-    --avatar-width: 120px;
-  }
+@media (min-width: 641px) {
+  .avatarButton { --avatar-width: clamp(96px, 9vw, 136px); }
+  .cueArrow { top: calc(12% + 26px); }
+}
+
+@media (max-width: 640px) {
+  .perch { bottom: max(12px, env(safe-area-inset-bottom)); }
+  .clickCue { top: -22px; right: 62%; }
+  .cueArrow { top: -7px; right: 74%; width: 18px; }
+  .returnAvatar { font-size: 11px; gap: 3px; }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .perch { bottom: 7px; }
+  .avatarButton { --avatar-width: 70px; }
+  .clickCue { top: 10%; }
+  .cueArrow { top: 35%; }
 }
 
 @keyframes beanbag-land {

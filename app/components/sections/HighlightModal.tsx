@@ -1,91 +1,105 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, type KeyboardEvent } from 'react'
+import Image from 'next/image'
+import { useReducedMotion } from 'framer-motion'
+import { FiChevronLeft, FiChevronRight, FiX } from 'react-icons/fi'
+import { highlights, photoSource } from '../../data/highlights'
 import { imageVariant } from '../../../lib/portfolioImages.mjs'
-import { motion, AnimatePresence } from 'framer-motion'
-import { FiX } from 'react-icons/fi'
-import { Highlight } from '../../data/highlights'
+import styles from './Gallery.module.css'
 
-type HighlightModalProps = {
-  highlight: Highlight | null
+type Props = {
+  index: number
+  onSelect: (index: number) => void
   onClose: () => void
 }
 
-export default function HighlightModal({ highlight, onClose }: HighlightModalProps) {
-  const closeButtonRef = useRef<HTMLButtonElement>(null)
+export default function HighlightModal({ index, onSelect, onClose }: Props) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const strip = useRef<HTMLDivElement>(null)
+  const swipeStart = useRef<number | null>(null)
+  const reduced = useReducedMotion()
+  const swiped = useRef(false)
+  const photo = highlights[index]
 
-  useEffect(() => {
-    if (!highlight) return
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose()
-      }
-    }
-
-    const originalOverflow = document.body.style.overflow
+  useLayoutEffect(() => {
+    const viewer = dialog.current!
+    const overflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', handleKeyDown)
-
-    // Focus the close button for accessibility
-    setTimeout(() => {
-      closeButtonRef.current?.focus()
-    }, 50)
-
+    viewer.showModal()
     return () => {
-      document.body.style.overflow = originalOverflow
-      window.removeEventListener('keydown', handleKeyDown)
+      viewer.close()
+      document.body.style.overflow = overflow
     }
-  }, [highlight, onClose])
+  }, [])
+
+  useLayoutEffect(() => {
+    const rail = strip.current!
+    const thumb = rail.children[index] as HTMLButtonElement
+    if (rail.contains(document.activeElement)) thumb.focus({ preventScroll: true })
+    rail.scrollTo({
+      left: thumb.offsetLeft - (rail.clientWidth - thumb.offsetWidth) / 2,
+      behavior: reduced || !rail.scrollLeft ? 'instant' : 'smooth',
+    })
+  }, [index, reduced])
+
+  function step(delta: number) {
+    onSelect((index + delta + highlights.length) % highlights.length)
+  }
+
+  function navigate(event: KeyboardEvent) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return
+    switch (event.key) {
+      case 'ArrowLeft': step(-1); break
+      case 'ArrowRight': step(1); break
+      case 'Home': onSelect(0); break
+      case 'End': onSelect(highlights.length - 1); break
+      default: return
+    }
+    event.preventDefault()
+  }
 
   return (
-    <AnimatePresence>
-      {highlight && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Image preview"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/80 backdrop-blur-sm"
-          onClick={onClose}
-        >
-          {/* Close Button */}
-          <button
-            ref={closeButtonRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Close image preview"
-            className="
-              absolute right-4 top-4 sm:right-6 sm:top-6 z-20
-              inline-flex h-11 w-11 items-center justify-center rounded-full
-              border border-white/20 bg-black/70 text-white/80 backdrop-blur-md
-              transition-all duration-200 hover:scale-110 hover:border-white/50
-              hover:bg-black/90 hover:text-white focus:outline-none
-              focus-visible:ring-2 focus-visible:ring-white active:scale-95
-            "
-          >
-            <FiX className="h-5 w-5" />
-          </button>
-
-          {/* Image-Only Lightbox Preview */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="relative flex items-center justify-center max-w-[88vw] max-h-[85vh]"
-          >
-            <div className="relative overflow-hidden rounded-2xl border border-white/20 bg-zinc-950/90 shadow-2xl shadow-black/90">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={highlight.image.endsWith('.webp') ? highlight.image : imageVariant(highlight.image, 'full')}
-                alt={highlight.name || highlight.title || 'Highlight preview'}
-                className="block max-w-[85vw] max-h-[80vh] w-auto h-auto object-contain select-none"
-              />
-            </div>
-          </motion.div>
+    <dialog className={styles.viewer} ref={dialog} aria-label="Gallery photo viewer"
+      onCancel={onClose} onKeyDown={navigate}
+      onClick={event => { if (event.target === event.currentTarget) onClose() }}>
+      <div className={styles.toolbar}>
+        <p aria-live="polite" aria-atomic="true">
+          {String(index + 1).padStart(2, '0')} <span>/ {highlights.length}</span>
+          <span className="sr-only"> {photo.name}</span>
+        </p>
+        <button aria-label="Close photo viewer" onClick={onClose}><FiX /></button>
+      </div>
+      <div className={styles.stage}
+        onClick={event => { if (!swiped.current && event.target === event.currentTarget) onClose() }}
+        onPointerDown={event => {
+          swiped.current = false
+          swipeStart.current = event.isPrimary ? event.clientX : null
+        }}
+        onPointerCancel={() => { swipeStart.current = null }}
+        onPointerUp={event => {
+          if (swipeStart.current === null) return
+          const dx = event.clientX - swipeStart.current
+          swipeStart.current = null
+          swiped.current = Math.abs(dx) > 46
+          if (swiped.current) step(dx < 0 ? 1 : -1)
+        }}
+      >
+        <Image key={photo.image} src={photoSource(photo)} alt={photo.name}
+          width={photo.width} height={photo.height} loading="eager" draggable={false} />
+      </div>
+      <div className={styles.navigation}>
+        <button aria-label="Previous photo" onClick={() => step(-1)}><FiChevronLeft /></button>
+        <div className={styles.strip} ref={strip}>
+          {highlights.map((item, i) => (
+            <button key={item.image} aria-label={`Photo ${i + 1}: ${item.name}`}
+              aria-current={i === index} tabIndex={i === index ? 0 : -1} onClick={() => onSelect(i)}>
+              <Image src={imageVariant(item.image, 96)} alt="" width={48} height={48} draggable={false} />
+            </button>
+          ))}
         </div>
-      )}
-    </AnimatePresence>
+        <button aria-label="Next photo" onClick={() => step(1)}><FiChevronRight /></button>
+      </div>
+    </dialog>
   )
 }

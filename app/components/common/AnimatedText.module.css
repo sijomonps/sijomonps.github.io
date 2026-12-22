@@ -1,0 +1,36 @@
+@media (prefers-reduced-motion: no-preference) {
+  .reveal[data-reveal] {
+    animation: rise .82s cubic-bezier(.17,.85,.24,1);
+  }
+  .reveal[data-reveal="title"] {
+    animation-name: unfold;
+    transform-origin: center bottom;
+  }
+  .reveal[data-reveal="left"] { --offset: -9%; }
+  .reveal[data-reveal="right"] { --offset: 9%; }
+  .reveal[data-reveal="pop"] { animation-name: pop; }
+
+  .reveal[data-reveal] [data-cascade] > * {
+    animation: spring .62s cubic-bezier(.2,.85,.28,1.24) backwards;
+    animation-delay: calc(100ms + var(--i, 0) * 48ms);
+  }
+}
+
+@keyframes rise {
+  from { opacity: .05; transform: translate(var(--offset, 0%), 64px) scale(.9); }
+}
+
+@keyframes unfold {
+  from { opacity: .1; transform: perspective(700px) rotateX(-74deg) translateY(45%) scale(.82); }
+  68% { opacity: 1; transform: perspective(700px) rotateX(5deg) translateY(-3%) scale(1.02); }
+  to { transform: perspective(700px) rotateX(0deg); }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(.66) translateY(60px); }
+  65% { opacity: 1; transform: scale(1.03); }
+}
+
+@keyframes spring {
+  from { opacity: 0; translate: 0 34px; scale: .55; }
+}

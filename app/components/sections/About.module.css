@@ -1,0 +1,173 @@
+.about {
+  --gold: #ffdb9f;
+  --paper: #fffaf0;
+  --gutter: max(7.5vw, 104px);
+  position: relative;
+  overflow: clip;
+  scroll-margin-top: 80px;
+  background: radial-gradient(ellipse at 26% 50%, #18223399, transparent 50%), var(--background);
+  color: var(--paper);
+  min-height: calc(100svh - 80px);
+  padding: clamp(48px, 8svh, 110px) var(--gutter) clamp(104px, 13svh, 170px);
+  display: grid;
+  align-items: center;
+}
+
+.layout {
+  width: 100%;
+  max-width: 1210px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 46% 46%;
+  justify-content: space-between;
+  grid-template-rows: auto auto;
+  row-gap: clamp(26px, 3.2vw, 48px);
+}
+
+.heading { grid-area: 1 / 2; align-self: end; }
+.heading h2 {
+  font-size: clamp(84px, 8.6vw, 136px);
+  font-weight: 400;
+  line-height: .85;
+  letter-spacing: -.012em;
+}
+.heading span {
+  position: relative;
+  display: inline-block;
+  font: 600 .88em/.85 var(--font-hand), cursive;
+  rotate: -9deg;
+  color: var(--gold);
+  margin-left: -.08em;
+}
+.heading svg {
+  position: absolute;
+  width: 115%;
+  bottom: -.23em;
+  left: -4%;
+  stroke-width: 3;
+}
+.heading svg, .stack svg {
+  fill: none;
+  stroke: var(--gold);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stack {
+  grid-area: 1 / 1 / 3 / 2;
+  position: relative;
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 1 / 1.06;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.stack > div {
+  position: absolute;
+  background: #f6f1e6;
+  box-shadow: 0 20px 42px #0008, 0 3px 8px #0005;
+  border-radius: 3px;
+  padding: 1.35%;
+}
+.stack img { height: 100%; width: 100%; object-fit: cover; }
+.portrait {
+  inset: 7% 18% 11% 6%;
+  rotate: -6deg;
+}
+.stack .portrait { padding: 2.2% 2.2% 12%; }
+.portrait span {
+  color: #242223;
+  position: absolute;
+  bottom: 1.5%;
+  left: 6%;
+  font: 600 7.8cqw/1.14 var(--font-hand), cursive;
+}
+.edit, .drawing { width: 33%; aspect-ratio: .85; }
+.edit { right: 1%; bottom: 20%; rotate: 11deg; }
+.drawing { right: 9%; bottom: 2%; rotate: 5deg; }
+.portrait::after, .drawing::after {
+  content: '';
+  position: absolute;
+  left: 33%;
+  top: -3%;
+  width: 34%;
+  height: 7%;
+  rotate: 3deg;
+  background: #f6dfaec9;
+  clip-path: polygon(1% 0,100% 0,98% 24%,100% 40%,98% 56%,100% 71%,99% 100%,0 100%,2% 74%,0 63%,2% 42%,0 23%);
+}
+.drawing::after { height: 11%; width: 46%; left: 27%; top: -5%; rotate: -9deg; }
+.stack svg { position: absolute; stroke-width: 4; }
+.rays { width: 14%; left: -5%; top: 1%; }
+.flourish { width: 25%; right: 1%; top: 17%; rotate: 67deg; }
+.story {
+  grid-area: 2 / 2;
+  display: grid;
+  align-content: start;
+  gap: clamp(16px, 1.55vw, 26px);
+  max-width: 51ch;
+  font-size: clamp(16px, 1.27vw, 20px);
+  line-height: 1.75;
+  color: #c3c3cb;
+  text-wrap: pretty;
+}
+.story strong { color: var(--paper); font-weight: 600; }
+.story a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .65em;
+  color: var(--gold);
+  font-weight: 600;
+  border-bottom: 1px solid;
+}
+.story a svg { transition: transform .25s; font-size: 1.3em; }
+.story a:hover svg { transform: translate(3px, 3px); }
+
+@media (max-width: 1099px) {
+  .about { --gutter: 6vw; scroll-margin-top: 64px; }
+  .layout { grid-template-columns: 44% 49%; }
+}
+@media (max-width: 800px) {
+  .about { padding-block: 38px 114px; }
+  .layout { max-width: 510px; grid-template-columns: 100%; row-gap: 32px; }
+  .heading, .story, .stack { grid-area: auto; }
+  .heading h2 { font-size: clamp(68px, 18vw, 90px); }
+  .stack { width: 90%; max-width: 365px; margin: 0 auto; }
+  .story { font-size: 16px; line-height: 1.65; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stack[data-visible="true"] > div {
+    animation: land .95s var(--wait, 0s) cubic-bezier(.18,.87,.22,1.08) backwards;
+  }
+  .stack[data-visible="true"] .edit { --x: 70%; --turn: 26deg; --wait: .13s; }
+  .stack[data-visible="true"] .drawing { --x: 15%; --turn: -32deg; --wait: .27s; }
+  .stack[data-visible="true"] path {
+    stroke-dasharray: 1;
+    animation: ink .68s .58s ease-out backwards;
+  }
+  .stack[data-visible="true"] .flourish path { animation-delay: .84s; }
+  @supports (animation-timeline: view()) {
+    .stack { view-timeline: --photos block; }
+    .stack .edit, .stack .drawing { transform-origin: bottom left; }
+    .stack[data-visible="true"] .edit, .stack[data-visible="true"] .drawing {
+      animation-name: land, fan;
+      animation-duration: .95s, auto;
+      animation-timing-function: cubic-bezier(.18,.87,.22,1.08), linear;
+      animation-delay: var(--wait), 0s;
+      animation-timeline: auto, --photos;
+      animation-fill-mode: backwards, both;
+    }
+    .edit { --distance: 28%; }
+    .drawing { --distance: -18%; }
+  }
+}
+@keyframes land {
+  from { opacity: 0; transform: translate(var(--x, -40%), 45%) rotate(var(--turn, -18deg)) scale(.68); }
+}
+@keyframes ink { from { stroke-dashoffset: 1; } }
+@keyframes fan {
+  from { translate: 0 var(--distance); }
+  40%, 60% { translate: 0 0; }
+  to { translate: 0 calc(-1 * var(--distance)); }
+}

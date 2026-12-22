@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react"
 import Link from "next/link"
-import { FiLock, FiMenu, FiX } from "react-icons/fi"
+import { FiArrowUpRight, FiLock, FiMenu, FiX } from "react-icons/fi"
 
 type NavItem = {
   name: string
@@ -16,13 +16,15 @@ const navItems: NavItem[] = [
   { name: "Gallery", href: "#highlights", id: "highlights" },
   { name: "Recommendations", href: "#recommendations", id: "recommendations" },
   { name: "Skills", href: "#skills", id: "skills" },
+  { name: "Education", href: "#education", id: "education" },
   { name: "Contact", href: "#contact", id: "contact" },
 ]
 
 export default function Navbar() {
+  const [atTop, setAtTop] = useState(true)
   const [activeSection, setActiveSection] = useState<string>("")
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const underlineRef = useRef<HTMLDivElement>(null)
+  const underlineRef = useRef<HTMLLIElement>(null)
   const navRef = useRef<HTMLUListElement>(null)
   const mobileMenuRef = useRef<HTMLDivElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
@@ -32,10 +34,11 @@ export default function Navbar() {
   const scrollToSection = useCallback((href: string) => {
     const target = document.querySelector(href) as HTMLElement
     if (target) {
-      const targetPosition = target.getBoundingClientRect().top + window.scrollY - NAVBAR_HEIGHT
+      const offset = window.innerWidth >= 1024 ? 80 : NAVBAR_HEIGHT
+      const targetPosition = target.getBoundingClientRect().top + window.scrollY - offset
       window.scrollTo({
         top: Math.max(targetPosition, 0),
-        behavior: 'smooth'
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
       })
     }
   }, [NAVBAR_HEIGHT])
@@ -46,6 +49,7 @@ export default function Navbar() {
 
     const updateActiveSection = () => {
       const scrollY = window.scrollY
+      setAtTop(scrollY < 32)
       const windowHeight = window.innerHeight
       const scrollHeight = document.documentElement.scrollHeight
 
@@ -104,7 +108,7 @@ export default function Navbar() {
   // Update animated underline position
   useEffect(() => {
     const updateUnderline = () => {
-      if (!activeSection) {
+      if (!activeSection || activeSection === "contact") {
         if (underlineRef.current) {
           underlineRef.current.style.opacity = "0"
         }
@@ -153,7 +157,7 @@ export default function Navbar() {
     }
 
     const handleResize = () => {
-      if (window.innerWidth >= 768) {
+      if (window.innerWidth >= 1024) {
         setIsMobileMenuOpen(false)
       }
     }
@@ -170,9 +174,11 @@ export default function Navbar() {
   }, [isMobileMenuOpen])
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-white/[0.05]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between relative">
-        {/* Mobile branding link (scrolls to top / home) */}
+    <header
+      data-section={activeSection}
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${atTop && !isMobileMenuOpen ? "bg-transparent" : "bg-zinc-950/95 backdrop-blur-md"}`}
+    >
+      <div className="mx-auto px-[clamp(24px,5vw,100px)] h-16 lg:h-20 flex items-center justify-between relative">
         <a
           href="#home"
           onClick={(e) => {
@@ -180,38 +186,36 @@ export default function Navbar() {
             setIsMobileMenuOpen(false)
             scrollToSection("#home")
           }}
-          className="md:hidden font-display text-sm tracking-wider uppercase font-bold text-foreground/80 hover:text-foreground transition-colors"
+          className="text-[32px] lg:text-[38px] leading-none tracking-tight text-white -rotate-6"
+          style={{ fontFamily: "var(--font-hand), cursive" }}
           aria-label="Sijomon P S - Scroll to top"
         >
-          SIJOMON P S
+          Sijo<span className="text-[#ffdb9f]">.</span>
         </a>
 
-        {/* Left balance spacer for desktop to maintain perfect centering of nav items */}
-        <div className="hidden md:block w-8 sm:w-9 shrink-0" aria-hidden="true" />
-
-        {/* Desktop Navigation (>= 768px) */}
-        <nav aria-label="Main Navigation" className="hidden md:flex flex-1 justify-center">
+        {/* Desktop Navigation (>= 1024px) */}
+        <nav aria-label="Main Navigation" className="hidden lg:flex absolute left-1/2 -translate-x-1/2 justify-center">
           <ul
             ref={navRef}
-            className="flex items-center gap-3.5 sm:gap-4 md:gap-4 lg:gap-6 xl:gap-8 relative text-center py-2"
+            className="flex items-center gap-5 lg:gap-6 xl:gap-10 relative text-center py-2"
           >
-            <div
+            <li aria-hidden="true"
               ref={underlineRef}
               className="absolute bottom-0 h-[2px] bg-neutral-50 transition-all duration-300 ease-out opacity-0 pointer-events-none"
             />
 
-            {navItems.map((item) => (
+            {navItems.filter((item) => item.id !== "contact").map((item) => (
               <li key={item.name}>
                 <a
                   href={item.href}
                   aria-label={`Navigate to ${item.name} section`}
                   className={`
-                    font-sans text-[11px] lg:text-xs uppercase tracking-[0.15em]
-                    font-semibold whitespace-nowrap transition-colors py-1
+                    font-sans text-[13px] lg:text-sm
+                    font-medium whitespace-nowrap transition-colors py-1
                     focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40 rounded
                     ${activeSection === item.id
                       ? "text-foreground font-bold"
-                      : "text-foreground/60 hover:text-foreground"
+                      : "text-white/80 hover:text-white"
                     }
                   `}
                   onClick={(e) => {
@@ -229,11 +233,13 @@ export default function Navbar() {
 
         {/* Right controls: Personal Area Icon + Mobile Menu Toggle */}
         <div className="flex items-center gap-2 sm:gap-3">
-          {/* Small subtle private area icon */}
+          <a href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="inline-flex gap-2 items-center justify-center text-xs lg:text-sm font-semibold rounded-full px-4 lg:px-5 h-10 border border-white/40 bg-white/5 hover:bg-white/15 transition-colors">
+            Let’s talk <FiArrowUpRight aria-hidden="true" />
+          </a>
           <Link
             href="/f/"
             aria-label="Personal Area"
-            className="group relative flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/60 text-zinc-400 hover:text-white hover:border-white/25 transition backdrop-blur-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
+            className="group relative flex h-10 w-8 items-center justify-center text-white/70 hover:text-white transition focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
           >
             <FiLock className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             <span
@@ -244,7 +250,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Mobile Menu Toggle Button (< 768px) */}
+          {/* Mobile Menu Toggle Button (< 1024px) */}
           <button
             ref={menuButtonRef}
             type="button"
@@ -252,10 +258,10 @@ export default function Navbar() {
             aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-navigation-menu"
-            className="md:hidden flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/60 text-zinc-400 hover:text-white hover:border-white/25 transition backdrop-blur-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40 cursor-pointer"
+            className="lg:hidden flex h-10 w-9 items-center justify-center text-white transition focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40 cursor-pointer"
           >
             {isMobileMenuOpen ? (
-              <FiX className="h-4 w-4 text-white" />
+              <FiX className="h-5 w-5 text-white" />
             ) : (
               <FiMenu className="h-4 w-4" />
             )}
@@ -263,13 +269,13 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown Panel (< 768px) */}
+      {/* Mobile Menu Dropdown Panel (< 1024px) */}
       {isMobileMenuOpen && (
         <div
           id="mobile-navigation-menu"
           ref={mobileMenuRef}
           className="
-            md:hidden absolute top-full left-0 right-0
+            lg:hidden absolute top-full left-0 right-0 max-h-[calc(100dvh-4rem)] overflow-y-auto
             bg-zinc-950/95 backdrop-blur-xl border-b border-white/10
             shadow-2xl shadow-black/80 px-4 py-3
           "

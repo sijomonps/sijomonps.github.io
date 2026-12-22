@@ -30,6 +30,7 @@ const socialLinks: SocialLink[] = [
 export default function FixedSocialRail() {
   return (
     <aside
+      data-scroll-control
       aria-label="Social links rail"
       className="
         fixed z-40

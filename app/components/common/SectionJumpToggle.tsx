@@ -12,19 +12,18 @@ const sections: SectionItem[] = [
   { id: 'home', name: 'Home' },
   { id: 'works', name: 'Works' },
   { id: 'about', name: 'About' },
-  { id: 'highlights', name: 'Highlights' },
+  { id: 'highlights', name: 'Gallery' },
   { id: 'recommendations', name: 'Recommendations' },
   { id: 'skills', name: 'Skills' },
   { id: 'education', name: 'Education' },
   { id: 'contact', name: 'Contact' },
 ]
 
-
-
 export default function SectionJumpToggle() {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isAtBottom, setIsAtBottom] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [overContent, setOverContent] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
 
   const NAVBAR_OFFSET = 64
@@ -32,6 +31,28 @@ export default function SectionJumpToggle() {
   const nextSection = isAtBottom ? sections[0] : sections[nextIndex]
   const isWrappingToTop = isAtBottom || nextSection.id === 'home'
 
+  // Only show the floating shortcut in clear space between the lower sections.
+  useEffect(() => {
+    let observer: IntersectionObserver
+    const watchFooter = () => {
+      observer?.disconnect()
+      const overlapping = new Set<Element>()
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) overlapping.add(entry.target)
+          else overlapping.delete(entry.target)
+        }
+        setOverContent(overlapping.size > 0)
+      }, { rootMargin: `-${Math.max(0, window.innerHeight - 78)}px 0px 0px 0px` })
+      document.querySelectorAll('[data-avoid-jump] > div').forEach(el => observer.observe(el))
+    }
+    watchFooter()
+    window.addEventListener('resize', watchFooter)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', watchFooter)
+    }
+  }, [])
 
   useEffect(() => {
     let isTicking = false
@@ -79,17 +100,15 @@ export default function SectionJumpToggle() {
     }
   }, [])
 
-
-
   const scrollToSection = (sectionId: string) => {
     const target = document.getElementById(sectionId)
     if (!target) {
       return
     }
-    const targetTop = target.getBoundingClientRect().top + window.scrollY - NAVBAR_OFFSET
+    const targetTop = target.getBoundingClientRect().top + window.scrollY - (window.innerWidth >= 1024 ? 80 : NAVBAR_OFFSET)
     window.scrollTo({
       top: Math.max(targetTop, 0),
-      behavior: 'smooth',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     })
   }
 
@@ -121,13 +140,16 @@ export default function SectionJumpToggle() {
 
     window.addEventListener('pointerdown', handlePointerDown)
     window.addEventListener('keydown', handleEscape)
+    return () => {
+      window.removeEventListener('pointerdown', handlePointerDown)
+      window.removeEventListener('keydown', handleEscape)
+    }
   }, [isMenuOpen])
-
-
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 z-50 flex justify-center px-4"
+      data-scroll-control
+      className={`pointer-events-none fixed inset-x-0 z-50 justify-center px-4 ${overContent && !isMenuOpen ? 'hidden' : 'flex'}`}
       style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
     >
       <div className="pointer-events-auto flex items-center gap-2">
@@ -195,7 +217,7 @@ export default function SectionJumpToggle() {
             {isWrappingToTop ? (
               <FiChevronUp className="h-4 w-4" />
             ) : (
-              <FiChevronDown className="h-4 w-4 animate-bounce" />
+              <FiChevronDown className="h-4 w-4 motion-safe:animate-bounce" />
             )}
           </span>
         </button>

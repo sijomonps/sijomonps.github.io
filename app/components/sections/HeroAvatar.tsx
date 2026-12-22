@@ -42,7 +42,7 @@ export default function HeroAvatar() {
         {pose === "seated" && (
           <>
             <svg className={styles.cueArrow} viewBox="0 0 24 22" aria-hidden="true">
-              <path d="M20 2c0 8-4 13-12 16m0 0 3-5m-3 5 6 1" />
+              <path d="M2 3q2 15 19 14m-5-5 5 5-6 4" />
             </svg>
             <span className={styles.clickCue} aria-hidden="true">Click me</span>
           </>
@@ -51,7 +51,7 @@ export default function HeroAvatar() {
           <Image
             src={beanbagAvatar}
             alt=""
-            sizes="(min-width: 640px) 120px, 86px"
+            sizes="(min-width: 641px) 120px, 72px"
             className={styles.seated}
           />
         )}

@@ -1,0 +1,86 @@
+.contact {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: clip;
+  min-height: 100svh;
+  padding: 100px 6vw 24svh;
+  text-align: center;
+  background: #09090b;
+  color: #fffaf1;
+}
+.contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#09090b 0%, #080b15df 30%, #050d22bd 54%, #07112a32 85%, #06091480),
+    url('/hero/backwaters.webp') center bottom / cover;
+  z-index: -1;
+}
+.contact h2 {
+  font-size: clamp(68px, 10vw, 166px);
+  font-weight: 400;
+  letter-spacing: -.01em;
+  line-height: 1;
+}
+.contact h2 span {
+  display: inline-block;
+  rotate: -8deg;
+  color: #ffdb9f;
+  font: 600 .9em/1 var(--font-hand), cursive;
+}
+.contact p {
+  margin: 24px auto 36px;
+  max-width: 62ch;
+  color: #e2e5ee;
+  font-size: clamp(16px, 1.2vw, 20px);
+  line-height: 1.75;
+  text-wrap: balance;
+}
+.links, .links > * { display: flex; align-items: center; justify-content: center; }
+.links { gap: 12px; }
+.links > * {
+  border-radius: 30px;
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+  color: #fffaf1;
+  border: 1px solid #ffffff73;
+  background: #0a193890;
+  transition: transform .24s, background .24s, color .24s;
+}
+.links button {
+  width: auto;
+  padding-inline: 24px;
+  gap: 10px;
+  font: 650 15px var(--font-body), sans-serif;
+  background: #fffaf1;
+  color: #0a1938;
+}
+.links > :hover { background: #ffdb9f; color: #0a1938; transform: translateY(-3px); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .contact { view-timeline: --ending block; }
+    .contact::before {
+      animation: settle linear both;
+      animation-timeline: --ending;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes settle { from { scale: 1.25; opacity: .4; } }
+@media (max-width: 700px) {
+  .contact { padding-bottom: 26svh; }
+  .contact::before {
+    background: linear-gradient(#09090b 0%, #080b15d9 28%, #050d22ae 54%, #07112a26 82%, #06091480),
+      url('/hero/backwaters-portrait.webp') center bottom / cover;
+  }
+  .contact h2 { font-size: 15.6vw; }
+  .contact p { max-width: 42ch; font-size: 15px; line-height: 1.65; margin-block: 22px 28px; }
+  .links { flex-wrap: wrap; max-width: 285px; gap: 10px; }
+  .links > * { width: 44px; height: 44px; }
+  .links button { width: 100%; margin: 0 8px 6px; }
+}

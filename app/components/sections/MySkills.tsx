@@ -1,5 +1,7 @@
 'use client'
 
+import { useState, type CSSProperties } from 'react'
+import styles from './Skills.module.css'
 import AnimatedText from "../common/AnimatedText"
 import {
   SiHtml5,
@@ -10,7 +12,6 @@ import {
   SiNextdotjs,
   SiTailwindcss,
   SiBootstrap,
-  SiPython,
   SiDjango,
   SiNodedotjs,
   SiExpress,
@@ -28,94 +29,87 @@ import {
 } from 'react-icons/si'
 import { FaAws, FaInfinity } from 'react-icons/fa6'
 import { TbApi } from 'react-icons/tb'
-import { MdDevices } from 'react-icons/md'
 
 const skillsByCategory = [
   {
-    category: 'FRONTEND DEVELOPMENT',
+    category: 'Frontend',
     items: [
-      { name: 'HTML5', icon: SiHtml5 },
-      { name: 'CSS3', icon: SiCss },
-      { name: 'JavaScript', icon: SiJavascript },
-      { name: 'React', icon: SiReact },
-      { name: 'Next.js', icon: SiNextdotjs },
-      { name: 'TypeScript', icon: SiTypescript },
-      { name: 'Tailwind CSS', icon: SiTailwindcss },
-      { name: 'Bootstrap', icon: SiBootstrap }
+      { name: 'HTML5', icon: SiHtml5, color: '#ff7041' },
+      { name: 'CSS3', icon: SiCss, color: '#9382ff' },
+      { name: 'JavaScript', icon: SiJavascript, color: '#f7df1e' },
+      { name: 'React', icon: SiReact, color: '#61dafb' },
+      { name: 'Next.js', icon: SiNextdotjs, color: '#f4f4f5' },
+      { name: 'TypeScript', icon: SiTypescript, color: '#509dec' },
+      { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#38bdf8' },
+      { name: 'Bootstrap', icon: SiBootstrap, color: '#a588ff' },
     ],
   },
   {
-    category: 'BACKEND DEVELOPMENT',
+    category: 'Backend',
     items: [
-      { name: 'Node.js', icon: SiNodedotjs },
-      { name: 'Express.js', icon: SiExpress },
-      { name: 'Django', icon: SiDjango }
+      { name: 'Node.js', icon: SiNodedotjs, color: '#77c656' },
+      { name: 'Express.js', icon: SiExpress, color: '#f4f4f5' },
+      { name: 'Django', icon: SiDjango, color: '#60cc9b' },
     ],
   },
   {
-    category: 'DATABASES',
+    category: 'Databases',
     items: [
-      { name: 'MongoDB', icon: SiMongodb },
-      { name: 'Firebase', icon: SiFirebase },
-      { name: 'MySQL', icon: SiMysql }
+      { name: 'MongoDB', icon: SiMongodb, color: '#59c461' },
+      { name: 'Firebase', icon: SiFirebase, color: '#ffba38' },
+      { name: 'MySQL', icon: SiMysql, color: '#61abdf' },
     ],
   },
   {
-    category: 'CLOUD & DEPLOYMENT',
+    category: 'Cloud & tools',
     items: [
-      { name: 'Docker', icon: SiDocker },
-      { name: 'AWS', icon: FaAws },
-      { name: 'Vercel', icon: SiVercel },
-      { name: 'Render', icon: SiRender },
-      { name: 'Git', icon: SiGit },
-      { name: 'GitHub', icon: SiGithub },
-      { name: 'GitHub Pages', icon: SiGithubpages },      
-      { name: 'GitHub Actions', icon: SiGithubactions },
-      { name: 'REST APIs', icon: TbApi },
-      { name: 'CI/CD', icon: FaInfinity },
-      { name: 'Linux', icon: SiLinux }
+      { name: 'Docker', icon: SiDocker, color: '#3b9cff' },
+      { name: 'AWS', icon: FaAws, color: '#ffb545' },
+      { name: 'Vercel', icon: SiVercel, color: '#f4f4f5' },
+      { name: 'Render', icon: SiRender, color: '#f4f4f5' },
+      { name: 'Git', icon: SiGit, color: '#ff7054' },
+      { name: 'GitHub', icon: SiGithub, color: '#f4f4f5' },
+      { name: 'GitHub Pages', icon: SiGithubpages, color: '#f4f4f5' },
+      { name: 'GitHub Actions', icon: SiGithubactions, color: '#58a6ff' },
+      { name: 'REST APIs', icon: TbApi, color: '#71d8d0' },
+      { name: 'CI/CD', icon: FaInfinity, color: '#f2bc7c' },
+      { name: 'Linux', icon: SiLinux, color: '#f6d246' },
     ],
   },
-  
 ]
 
+const categories = ['All', ...skillsByCategory.map(group => group.category)]
+const allSkills = skillsByCategory.flatMap(group => group.items)
+
 export default function MySkills() {
+  const [selected, setSelected] = useState(0)
+  const skills = selected === 0 ? allSkills : skillsByCategory[selected - 1].items
+
   return (
-    <section id="skills" className="min-h-screen w-full flex items-center justify-center px-6 py-16 sm:px-12 scroll-mt-16 sm:scroll-mt-20">
-      <div className="container mx-auto max-w-6xl">
-        <AnimatedText>
-          <h2 className="font-display text-5xl sm:text-7xl md:text-8xl tracking-wider uppercase font-bold mb-10 sm:mb-14 text-center">
-            TECHNICAL SKILLS
-          </h2>
+    <section id="skills" data-avoid-jump aria-labelledby="skills-heading" className={styles.skills}>
+      <div className={styles.header}>
+        <AnimatedText variant="title">
+          <h2 id="skills-heading">Technical <span>skills</span></h2>
         </AnimatedText>
-
-        <div className="grid gap-6 grid-cols-1 max-w-5xl mx-auto">
-          {skillsByCategory.map((group) => (
-            <AnimatedText key={group.category}>
-              <div className="rounded-2xl border border-black/10 bg-white/50 p-6 sm:p-8 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/20 dark:hover:bg-white/[0.04] flex flex-col md:flex-row md:items-center gap-6 md:gap-12">
-                <h3 className="font-display text-2xl sm:text-3xl tracking-wide uppercase font-bold text-foreground/90 w-full md:w-1/3 shrink-0">
-                  {group.category}
-                </h3>
-
-                <div className="flex flex-wrap gap-3 flex-1">
-                  {group.items.map((item) => {
-                    const Icon = item.icon
-                    return (
-                      <div
-                        key={item.name}
-                        className="flex items-center gap-2 rounded-full border border-black/5 bg-black/5 px-4 py-2 text-sm font-medium transition-colors hover:bg-black/10 hover:border-black/10 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:border-white/20 dark:hover:text-white"
-                      >
-                        <Icon className="h-4 w-4" />
-                        <span>{item.name}</span>
-                      </div>
-                    )
-                  })}
-                </div>
-              </div>
-            </AnimatedText>
+        <div role="group" aria-label="Filter skills" className={styles.filters}>
+          {categories.map((category, index) => (
+            <button key={category} aria-pressed={selected === index} aria-controls="skill-list"
+              onClick={() => setSelected(index)}>
+              {category}
+            </button>
           ))}
         </div>
       </div>
+      <AnimatedText>
+        <ul id="skill-list" className={styles.list} data-cascade key={selected}>
+          {skills.map(({ icon: Icon, name, color }, index) => (
+            <li key={name} style={{ '--i': index * .55, '--brand': color } as CSSProperties}>
+              <Icon aria-hidden="true" />
+              {name}
+            </li>
+          ))}
+        </ul>
+      </AnimatedText>
     </section>
   )
 }

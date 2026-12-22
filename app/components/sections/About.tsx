@@ -1,71 +1,72 @@
 'use client'
 
-import ResponsiveImage from "../common/ResponsiveImage"
-import AnimatedText from "../common/AnimatedText"
+import { useRef } from 'react'
+import Image from 'next/image'
+import { useInView } from 'framer-motion'
+import { FiArrowDownRight } from 'react-icons/fi'
+import AnimatedText from '../common/AnimatedText'
+import styles from './About.module.css'
 
-export default function About() {
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ""
-  const assetPath = (path: string) => `${basePath}${path}`
+function PhotoStack() {
+  const ref = useRef<HTMLDivElement>(null)
+  const visible = useInView(ref)
 
   return (
-    <section id="about" className="relative min-h-screen w-full flex items-center justify-center px-6 py-20 sm:px-12 scroll-mt-16 sm:scroll-mt-20">
-      <div className="relative max-w-3xl w-full">
-        <div className="space-y-12">
-          <AnimatedText>
-            <div className="flex flex-col items-center mb-8">
-              <ResponsiveImage
-                className="rounded-full border border-black/10 dark:border-white/20 shadow-xl mb-6"
-                src={assetPath("/avatar.jpg")}
-                alt="Sijomon P S - Full-Stack Developer"
-                preset="portrait"
-                sizes="120px"
-              />
-              <h2 className="font-display text-5xl sm:text-7xl md:text-8xl tracking-wider uppercase font-bold text-center">
-                ABOUT ME
-              </h2>
-            </div>
+    <div className={styles.stack} ref={ref} data-visible={visible}>
+      <div className={styles.portrait}>
+        <Image src="/avatar.jpg" width={800} height={800} alt="Sijomon P S" />
+        <span aria-hidden="true">Sijomon P S</span>
+      </div>
+      <div className={styles.edit}>
+        <Image src="/higlight/Editing.webp" width={480} height={640} alt="Editing a video on my laptop" />
+      </div>
+      <div className={styles.drawing}>
+        <Image src="/higlight/Drawing.webp" width={600} height={800} alt="A pencil portrait I drew" />
+      </div>
+      <svg className={styles.rays} viewBox="0 0 80 80" aria-hidden="true">
+        <path pathLength="1" d="M37 65 6 57M49 47 21 17M64 35 61 5" />
+      </svg>
+      <svg className={styles.flourish} viewBox="0 0 148 94" aria-hidden="true">
+        <path pathLength="1" d="M5 36C30 77 80 81 87 49C94 15 56 28 75 60C87 79 116 75 140 54M119 54L142 52L135 74" />
+      </svg>
+    </div>
+  )
+}
+
+export default function About() {
+  const storyRef = useRef<HTMLDivElement>(null)
+  const storyVisible = useInView(storyRef)
+  const contactRef = useRef<HTMLAnchorElement>(null)
+  const endVisible = useInView(contactRef, { amount: 'all', margin: '0px 0px -80px 0px' })
+
+  return (
+    <section id="about" aria-labelledby="about-heading" className={styles.about}>
+      <div className={styles.layout}>
+        <AnimatedText variant="title" className={styles.heading}>
+          <h2 id="about-heading">
+            About <span>me
+              <svg viewBox="0 0 110 20" aria-hidden="true">
+                <path d="M3 16Q51 -1 107 6Q63 6 39 16" />
+              </svg>
+            </span>
+          </h2>
+        </AnimatedText>
+        <PhotoStack />
+        <div className={styles.story} ref={storyRef} data-about-reading={storyVisible && !endVisible}>
+          <AnimatedText variant="right">
+            <p>I started out <strong>editing videos and drawing portraits.</strong> Both taught me to notice the small details that make a story feel real.</p>
           </AnimatedText>
-
-          <div className="space-y-8 sm:space-y-10">
-            <AnimatedText>
-              <div className="space-y-3">
-                <h3 className="font-display text-2xl sm:text-3xl tracking-wide uppercase font-bold text-foreground">
-                  Creative Foundation
-                </h3>
-                <ul className="list-disc list-outside ml-5 space-y-2 font-sans text-base sm:text-lg leading-relaxed text-foreground/85 marker:text-foreground/40">
-                  <li>Started with video editing, portrait drawing, and visual storytelling.</li>
-                  <li>Developed creativity, attention to detail, and confidence.</li>
-                </ul>
-              </div>
-            </AnimatedText>
-
-            <AnimatedText>
-              <div className="space-y-3">
-                <h3 className="font-display text-2xl sm:text-3xl tracking-wide uppercase font-bold text-foreground">
-                  Development Journey
-                </h3>
-                <ul className="list-disc list-outside ml-5 space-y-2 font-sans text-base sm:text-lg leading-relaxed text-foreground/85 marker:text-foreground/40">
-                  <li>Started learning web development on my own.</li>
-                  <li>Learned how to deploy simple websites.</li>
-                  <li>Built websites for friends with small businesses.</li>
-                  <li>Now building websites for clients through freelance work.</li>
-                </ul>
-                
-              </div>
-            </AnimatedText>
-
-            <AnimatedText>
-              <div className="space-y-3">
-                <h3 className="font-display text-2xl sm:text-3xl tracking-wide uppercase font-bold text-foreground">
-                  Career Goals
-                </h3>
-                <ul className="list-disc list-outside ml-5 space-y-2 font-sans text-base sm:text-lg leading-relaxed text-foreground/85 marker:text-foreground/40">
-                  <li>Seeking opportunities as a Full-Stack or Web Developer.</li>
-                  <li>Passionate about Web, Cloud, and DevOps technologies.</li>
-                </ul>
-              </div>
-            </AnimatedText>
-          </div>
+          <AnimatedText variant="right">
+            <p>I taught myself to build and publish websites, starting with small businesses run by friends. Today, I work with clients as a <strong>freelance full-stack developer.</strong></p>
+          </AnimatedText>
+          <AnimatedText variant="right">
+            <p>I’m based in <strong>Thiruvalla, Kerala</strong> and looking for a full-stack role where I can keep exploring cloud infrastructure and DevOps.</p>
+          </AnimatedText>
+          <AnimatedText>
+            <a href="#contact" ref={contactRef}>
+              Let’s talk <FiArrowDownRight aria-hidden="true" />
+            </a>
+          </AnimatedText>
         </div>
       </div>
     </section>

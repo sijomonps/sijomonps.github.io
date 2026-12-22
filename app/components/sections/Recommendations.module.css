@@ -1,0 +1,144 @@
+.section {
+  --gold: #ffdb9f;
+  --paper: #fffaf1;
+  position: relative;
+  overflow: clip;
+  scroll-margin-top: 80px;
+  padding: clamp(48px, 8svh, 98px) 8vw clamp(100px, 13svh, 150px);
+  min-height: calc(100svh - 80px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 50%, #191828 0%, #101018 42%, #09090b 73%);
+  color: var(--paper);
+  text-align: center;
+}
+
+.section h2 {
+  font-size: clamp(56px, min(7.5vw, 11svh), 122px);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -.012em;
+}
+.section h2 span {
+  display: inline-block;
+  position: relative;
+  font: 600 1.02em/.85 var(--font-hand), cursive;
+  color: var(--gold);
+  rotate: -8deg;
+}
+.section h2 svg {
+  position: absolute;
+  width: 118%;
+  top: 102%;
+  left: -4%;
+  stroke: currentColor;
+  stroke-width: 4;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.feature {
+  position: relative;
+  margin: clamp(54px, 7.5svh, 92px) auto 26px;
+  width: min(100%, 26em);
+  font: 500 clamp(26px, 2.45vw, 42px)/1.45 var(--font-body), sans-serif;
+  letter-spacing: -.035em;
+  display: grid;
+  touch-action: pan-y pinch-zoom;
+}
+.feature figure {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+}
+.feature figure[aria-hidden="true"] { visibility: hidden; }
+.feature blockquote { text-wrap: balance; }
+.feature figcaption { margin-top: clamp(24px, 4svh, 46px); letter-spacing: normal; }
+.feature strong, .dialog h3 { font: 650 19px/1.4 var(--font-body), sans-serif; letter-spacing: -.025em; display: block; }
+.feature figcaption span { display: block; font-size: 14px; margin-top: 4px; color: #b3b2c1; }
+.controls, .actions, .section button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.controls { gap: clamp(6px, 1vw, 16px); }
+.section button {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  transition: color .2s, background-color .2s, transform .2s;
+}
+.section button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.controls > button:not(.portrait), .dialog button {
+  border: 1px solid #fff4;
+  font-size: 20px;
+}
+.controls button:first-child { margin-right: 14px; }
+.controls button:last-child { margin-left: 14px; }
+.portrait {
+  position: relative;
+  width: clamp(54px, 5vw, 76px);
+  aspect-ratio: 1;
+  padding: 5px;
+}
+.portrait img { width: 100%; border-radius: 50%; transition: opacity .3s, filter .3s, transform .3s; }
+.portrait[aria-pressed="false"] img { filter: grayscale(1); opacity: .62; transform: scale(.88); }
+.portrait:hover img { opacity: 1; filter: none; transform: scale(1); }
+.portrait svg { position: absolute; width: 100%; inset: 0; rotate: -90deg; fill: none; stroke-width: 2; stroke: var(--gold); }
+.portrait[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #ffdb9f7a; }
+.actions { margin-top: 18px; gap: 6px; color: var(--gold); }
+.actions button { border-radius: 0; gap: 7px; font-weight: 600; font-size: 14px; }
+.actions .play { color: #cccbd5; position: relative; }
+.play::before { content: ''; position: absolute; left: 0; width: 1px; height: 15px; background: #ffffff42; }
+.actions button:hover { color: white; }
+.controls button:not(.portrait):hover, .dialog button:hover { background: var(--paper); color: #09090b; }
+.section button:active { transform: scale(.95); }
+.dialog {
+  margin: auto;
+  width: min(92vw, 650px);
+  max-height: 86dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #151519;
+  text-align: left;
+  color: var(--paper);
+  border: 1px solid #fff3;
+  border-radius: 24px;
+}
+.dialog::backdrop { background: #030307d9; backdrop-filter: blur(8px); }
+.dialog > div { padding: clamp(22px, 4vw, 46px); }
+.dialog button { float: right; position: sticky; top: 12px; background: #18181cee; }
+.dialog img { border-radius: 50%; margin-bottom: 14px; }
+.dialog p { font-size: 13px; line-height: 1.6; color: #b9b9c6; margin-top: 4px; }
+.dialog blockquote { font-size: 16px; line-height: 1.75; white-space: pre-line; margin-block: 24px; }
+.dialog p svg { display: inline; margin-right: 3px; }
+@media (max-width: 1023px) {
+  .section { scroll-margin-top: 64px; min-height: calc(100svh - 64px); }
+}
+@media (max-width: 700px) {
+  .section { padding: 54px 6vw 94px; }
+  .section h2 { font-size: clamp(42px, 12vw, 70px); }
+  .feature { font-size: clamp(20px, 5.5vw, 27px); line-height: 1.5; margin-bottom: 20px; }
+  .controls { gap: 4px; }
+  .controls button:first-child, .controls button:last-child { margin-inline: 0; }
+  .portrait { width: clamp(44px, 14.6vw, 62px); padding: 4px; }
+  .actions button { font-size: 13px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait circle { stroke-dasharray: 1; animation: progress 12s linear both; }
+  .section[data-playing="false"] circle { animation-play-state: paused; }
+  .section[data-visible="true"] h2 path { stroke-dasharray: 1; animation: progress .58s .52s ease-out backwards; }
+  .section[data-visible="true"] figure[aria-hidden="false"], .dialog[open] {
+    animation: focus .65s cubic-bezier(.16,.84,.22,1);
+  }
+  .section[data-visible="true"] .controls { animation: focus .8s .16s cubic-bezier(.16,.84,.22,1) backwards; }
+}
+@keyframes progress { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes focus { from { opacity: 0; transform: translateY(32px) scale(.94); filter: blur(5px); } }
+@media (prefers-reduced-motion: reduce) {
+  .actions .play { display: none; }
+  .section * { transition: none; }
+}

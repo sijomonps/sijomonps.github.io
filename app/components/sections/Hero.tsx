@@ -1,176 +1,125 @@
 'use client'
 
-import Image from "next/image"
-import { useReducedMotion } from "framer-motion"
-import type { CSSProperties } from "react"
-import FloatingElements from "../common/FloatingElements"
-import EmailButton from "../common/EmailButton"
-import HeroAvatar from "./HeroAvatar"
-import styles from "./Hero.module.css"
+import { useRef, useState, type CSSProperties } from 'react'
+import { useInView } from 'framer-motion'
+import { FaGithub, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa6'
+import { FiArrowDown, FiArrowUpRight, FiMail, FiPause, FiPlay } from 'react-icons/fi'
+import EmailButton from '../common/EmailButton'
+import HeroAvatar from './HeroAvatar'
+import styles from './Hero.module.css'
 
-const nameWords = ["SIJOMON", "P", "S"]
-const nameWordOffsets = [0, 7, 8]
+const stars = [
+  [27, 19], [20, 23], [88, 42], [57, 13], [69, 21], [6, 49],
+  [96, 31], [41, 16], [7, 37], [60, 16], [10, 16], [92, 19],
+]
+
+// Each letter has its own launch point, rotation and arrival order.
+const nameEntrance = [
+  ['S', -42, -14, -32, 3],
+  ['i', -23, 54, 24, 0],
+  ['j', -18, -48, -16, 5],
+  ['o', -4, 46, 50, 2],
+  ['m', 0, -55, -10, 1],
+  ['o', 19, 55, -46, 4],
+  ['n', 36, -33, 25, 6],
+  ['P', 35, 43, 32, 7],
+  ['S', 52, -7, -28, 8],
+] as const
+
+// Keep the sky identical across server render and hydration.
+function Backwaters() {
+  return (
+    <div className={styles.scene} aria-hidden="true">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcSet="/hero/backwaters-portrait.webp" />
+        {/* The portrait composition has its own horizon and framing. */}
+        <img className={styles.landscape} src="/hero/backwaters.webp" alt="" fetchPriority="high" />
+      </picture>
+      <div className={styles.sky}>
+        <svg className={styles.moon} viewBox="0 0 60 60">
+          <path fill="currentColor" d="M44 4a26 26 0 1 0 12 37A25 25 0 0 1 44 4Z" />
+        </svg>
+        {stars.map(([left, top], i) => (
+          <i key={left} className={styles.star} style={{ left: left + '%', top: top + '%', animationDelay: -i * 1.3 + 's' }} />
+        ))}
+        <span className={styles.shootingStar} />
+        <span className={styles.shootingStar} />
+      </div>
+      <div className={styles.flock}>
+        {[0, 1, 2, 3, 4].map(i => (
+          <svg key={i} viewBox="0 0 28 12">
+            <path d="M0 1Q9 1 14 7Q19 1 28 1Q19 4 14 11Q9 4 0 1" />
+          </svg>
+        ))}
+      </div>
+      <div className={styles.water}>
+        {Array.from({ length: 16 }, (_, i) => (
+          <i key={i} style={{
+            top: i * 6 + '%',
+            left: (42 + Math.sin(i * 3.8) * (6 + i)).toFixed(2) + '%',
+            width: 6 + i % 5 * 3 + '%',
+            animationDelay: -i * 0.71 + 's',
+          }} />
+        ))}
+      </div>
+      <div className={styles.fireflies}>
+        {Array.from({ length: 18 }, (_, i) => (
+          <i key={i} style={{
+            left: (i % 2 === 0 ? 3 : 75) + (i * 13 % 23) + '%',
+            bottom: 2 + (i * 7 % 24) + '%',
+            animationDuration: 6 + i % 5 + 's',
+            animationDelay: -i * 2.3 + 's',
+          }} />
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export default function Hero() {
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ""
-  const assetPath = (path: string) => `${basePath}${path}`
-  const resumeUrl = "/Resume.pdf"
-  const shouldReduceMotion = useReducedMotion()
+  const sectionRef = useRef<HTMLElement>(null)
+  const isInView = useInView(sectionRef)
+  const [paused, setPaused] = useState(false)
 
   return (
-    <section
-      id="home"
-      className="relative w-full min-h-screen overflow-hidden flex flex-col justify-between px-4 pt-16 pb-4 sm:px-12 sm:pt-24 sm:pb-8 bg-background"
-    >
-      <div aria-hidden="true" className={`${styles.backdrop} absolute inset-0 overflow-hidden pointer-events-none select-none z-0`}>
-        <div className={`${styles.poster} hero-poster`} />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/70 to-background" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,rgba(0,0,0,0.65)_100%)]" />
-        <div className="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-background to-transparent" />
-        <div className="absolute inset-0 hero-grid-overlay pointer-events-none" />
-      </div>
-
-      {!shouldReduceMotion && (
-        <div className="pointer-events-none absolute inset-0 motion-reduce:hidden">
-          <FloatingElements />
-        </div>
-      )}
-
-      <div className="relative z-10 mx-auto my-auto flex flex-col items-center justify-center text-center px-2 sm:px-4">
-        <p className={`${styles.location} font-sans text-[10px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.3em] text-foreground/70 font-semibold mb-1 sm:mb-2`}>
-          Thiruvalla, Kerala, India
-        </p>
-        <h1
-          aria-label="Sijomon P S"
-          className={`${styles.wordmark} font-display text-5xl xs:text-6xl sm:text-8xl md:text-9xl lg:text-[7rem] tracking-wider uppercase font-bold text-foreground leading-none drop-shadow-2xl`}
-        >
-          <span aria-hidden="true" className="inline-flex flex-wrap justify-center gap-x-[0.25em]">
-            {nameWords.map((word, wordIndex) => (
-              <span key={word} className={styles.nameWord}>
-                {Array.from(word, (letter, letterIndex) => (
-                  <span
-                    key={letterIndex}
-                    className={styles.letterMask}
-                    style={{ "--letter-order": nameWordOffsets[wordIndex] + letterIndex } as CSSProperties}
-                  >
-                    <span className={styles.letter}>{letter}</span>
-                  </span>
-                ))}
-              </span>
-            ))}
-          </span>
+    <section id="home" ref={sectionRef} className={styles.hero} data-paused={paused || !isInView}>
+      <Backwaters />
+      <div className={styles.intro}>
+        <p className={styles.greeting}>Hey, I’m</p>
+        <h1 className={styles.name} aria-label="Sijomon P S">
+          {nameEntrance.map(([letter, x, y, angle, order], index) => (
+            <span key={index} aria-hidden="true" style={{
+              '--from-x': x + 'vw',
+              '--from-y': y + 'svh',
+              '--angle': angle + 'deg',
+              '--delay': 90 + order * 52 + 'ms',
+              '--gleam-delay': 1210 + index * 54 + 'ms',
+            } as CSSProperties}>
+              {index > 6 && '\u00a0'}{letter}
+            </span>
+          ))}
         </h1>
-        <p className={`${styles.role} font-sans text-[10px] xs:text-xs sm:text-sm uppercase tracking-[0.18em] sm:tracking-[0.25em] text-foreground/80 font-medium mt-1 sm:mt-3`}>
-          Full-Stack Developer | Freelancer | Web • Cloud • DevOps
-        </p>
-      </div>
-
-      <div className={`${styles.dock} relative z-10 w-full max-w-4xl mx-auto pb-[max(0.5rem,env(safe-area-inset-bottom))]`}>
-        <HeroAvatar />
-        <div className={`${styles.contentBar} rounded-xl sm:rounded-2xl border border-white/10 bg-transparent p-3.5 sm:p-6 shadow-2xl space-y-3 sm:space-y-4`}>
-          <p className="text-center mx-auto font-sans text-xs sm:text-sm md:text-base leading-relaxed text-foreground/85 font-normal max-w-3xl">
-            Building modern web applications for freelance clients—from code to cloud.
-          </p>
-
-          <div className={`${styles.dockLinks} flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10`}>
-            {/* Social & Action Links */}
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-3">
-              <a
-                className="
-                  font-sans text-[11px] sm:text-xs tracking-wider uppercase font-medium
-                  rounded-full border border-white/20 bg-white/10
-                  transition-all flex items-center justify-center
-                  hover:bg-white/20 text-foreground
-                  h-8 sm:h-9 px-3 sm:px-4
-                "
-                href="https://github.com/sijomonps"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  className="invert dark:invert-0 mr-1.5 sm:mr-2"
-                  src={assetPath("/github.svg")}
-                  alt="GitHub"
-                  width={14}
-                  height={14}
-                />
-                GitHub
-              </a>
-
-              <a
-                className="
-                  font-sans text-[11px] sm:text-xs tracking-wider uppercase font-medium
-                  rounded-full border border-white/20 bg-white/10
-                  transition-all flex items-center justify-center
-                  hover:bg-white/20 text-foreground
-                  h-8 sm:h-9 px-3 sm:px-4
-                "
-                href="https://www.linkedin.com/in/sijomonps/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  className="dark:invert mr-1.5 sm:mr-2"
-                  src={assetPath("/linkedin.svg")}
-                  alt="LinkedIn"
-                  width={14}
-                  height={14}
-                />
-                LinkedIn
-              </a>
-
-              <EmailButton
-                className="
-                  font-sans text-[11px] sm:text-xs tracking-wider uppercase font-medium
-                  rounded-full border border-white/20 bg-white/10
-                  transition-all flex items-center justify-center
-                  hover:bg-white/20 text-foreground
-                  h-8 sm:h-9 px-3 sm:px-4
-                "
-              >
-                <Image
-                  className="dark:invert mr-1.5 sm:mr-2"
-                  src={assetPath("/mail.svg")}
-                  alt="Email"
-                  width={14}
-                  height={14}
-                />
-                Email
-              </EmailButton>
-
-              <a
-                className="
-                  font-sans text-[11px] sm:text-xs tracking-wider uppercase font-medium
-                  rounded-full border border-white/20 bg-white/10
-                  transition-all flex items-center justify-center
-                  hover:bg-white/20 text-foreground
-                  h-8 sm:h-9 px-3 sm:px-4
-                "
-                href={resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  className="dark:invert mr-1.5 sm:mr-2"
-                  src={assetPath("/resume.svg")}
-                  alt="Resume"
-                  width={14}
-                  height={14}
-                />
-                Resume
-              </a>
-            </div>
-
-            {/* Secondary Meta Information */}
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 text-[10px] sm:text-xs font-sans text-foreground/60">
-              <a className="hover:text-foreground transition-colors" href="tel:+916235719647">
-                +91 62357 19647
-              </a>
-              <a className="hover:text-foreground transition-colors" href="#contact">Let&apos;s connect</a>
-            </div>
-          </div>
+        <p className={styles.role}>Freelance full-stack developer <br className={styles.break} />based in Kerala, India.</p>
+        <div className={styles.actions}>
+          <a className={styles.primary} href="#works">View my work <FiArrowDown aria-hidden="true" /></a>
+          <a className={styles.secondary} href="/Resume.pdf" target="_blank" rel="noopener noreferrer">
+            Résumé <FiArrowUpRight aria-hidden="true" />
+          </a>
         </div>
       </div>
+      <div className={styles.corner}>
+        <nav className={styles.socials} aria-label="Contact and social profiles">
+          <a href="https://github.com/sijomonps" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FaGithub /></a>
+          <a href="https://www.linkedin.com/in/sijomonps/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FaLinkedinIn /></a>
+          <EmailButton aria-label="Email Sijomon"><FiMail /></EmailButton>
+          <a href="https://wa.me/916235719647" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><FaWhatsapp /></a>
+        </nav>
+        <button type="button" className={styles.motion} onClick={() => setPaused(!paused)}
+          aria-label={paused ? 'Resume decorative animation' : 'Pause decorative animation'}>
+          {paused ? <FiPlay /> : <FiPause />}
+        </button>
+      </div>
+      <HeroAvatar />
     </section>
   )
 }

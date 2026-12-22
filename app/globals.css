@@ -31,23 +31,25 @@ body::before {
   background-position: center top;
 }
 
-.hero-poster {
-  background-image: url('/optimized/hero/hero-poster.webp.mobile.webp');
+/* The opening scene has its own social links and work shortcut. */
+header[data-section=""] ~ [data-scroll-control] {
+  display: none;
 }
 
-@media (min-width: 640px) {
-  .hero-poster {
-    background-image: url('/hero/hero-poster.webp');
+/* Keep the jump button clear of the project details and the About story. */
+header[data-section="works"] ~ main:has([data-works-footer-visible="false"]) ~ div[data-scroll-control],
+main:has([data-about-reading="true"]) ~ div[data-scroll-control] {
+  display: none;
+}
+
+@media (max-width: 1099px) {
+  header:is([data-section="works"], [data-section="about"]) ~ aside[data-scroll-control] {
+    display: none;
   }
 }
 
-/* Hero-specific subtle grid overlay with lower opacity over static photo */
-.hero-grid-overlay {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 56px 56px;
-  background-position: center top;
+@media (prefers-reduced-motion: reduce) {
+  html:root { scroll-behavior: auto; }
 }
 
 h1, h2, h3, h4, .font-display {
@@ -99,3 +101,17 @@ html {
   }
 }
 
+
+body:has(#recommendations dialog[open]) { overflow: hidden; }
+
+@media (max-width: 1199px) {
+  header:is([data-section="recommendations"], [data-section="skills"], [data-section="education"], [data-section="contact"]) ~ aside[data-scroll-control] {
+    display: none;
+  }
+}
+
+/* The gallery's edge-to-edge photos need the full viewport for swiping. */
+header[data-section="highlights"] ~ aside[data-scroll-control],
+header[data-section="highlights"] ~ main:has([data-gallery-end="false"]) ~ div[data-scroll-control] {
+  display: none;
+}

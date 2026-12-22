@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bebas_Neue, Plus_Jakarta_Sans } from "next/font/google";
+import { Bebas_Neue, Caveat, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
@@ -7,6 +7,13 @@ const displayFont = Bebas_Neue({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-display",
+  display: "swap",
+});
+
+const handFont = Caveat({
+  weight: "600",
+  subsets: ["latin"],
+  variable: "--font-hand",
   display: "swap",
 });
 
@@ -88,7 +95,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark" data-theme="dark">
-      <body className={`${displayFont.variable} ${bodyFont.variable} font-sans antialiased`}>
+      <body className={`${displayFont.variable} ${handFont.variable} ${bodyFont.variable} font-sans antialiased`}>
         <Script id="scroll-restoration" strategy="beforeInteractive">
           {`(() => {
   window.history.scrollRestoration = "manual";
