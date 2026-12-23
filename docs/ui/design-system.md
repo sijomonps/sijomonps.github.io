@@ -2,7 +2,15 @@
 
 [Section map](../../PROJECT_CONTEXT.md) · [Desktop opening](references/home-desktop.jpg) · [Mobile opening](references/home-mobile.jpg)
 
-The illustrated Kerala sunset opens and closes the page. Between those scenes, black backgrounds keep the project colors, photographs and quotes prominent. Use the existing section’s CSS Module for local changes. The header and floating controls also use Tailwind utilities.
+The Kerala backwaters open and close the page at dusk or in daylight. Use the existing section’s CSS Module for local changes. The header and floating controls also use Tailwind utilities.
+
+## Themes
+
+Dark is the default. The inline script in [layout.tsx](../../app/layout.tsx) reads `portfolio-theme` before paint. [ThemeToggle](../../app/components/common/ThemeToggle.tsx) updates the root `data-theme`, the Tailwind `dark` class, the browser theme color and storage. The switch still works for this page when storage is blocked. Use `useLightTheme()` for artwork that changes with the theme. For styling, scope overrides to `:global([data-theme="light"]) .localClass` in the owning module.
+
+In [daylight](references/home-light-desktop.jpg), use the warm background `#faf9f3`, ink `#103641`, muted text `#49636b` and terracotta `#a54421` from [globals.css](../../app/globals.css). Local `--paper` and `--gold` map to `--foreground` and `--accent` for text and strokes. Verify text on filled buttons separately, including hover, focus and disabled states. Match the [phone composition](references/home-light-mobile.jpg) and keep the same content, order and controls in both themes.
+
+The switch reveals the new view from its center where the View Transition API is available. Reduced motion uses an instant change. Check both directions while scrolled, reload with light selected and verify that the [personal area](../../app/f/README.md) shares the preference.
 
 ## Type, color and spacing
 
@@ -15,7 +23,7 @@ The illustrated Kerala sunset opens and closes the page. Between those scenes, b
 | Controls | Rounded links and circular icon buttons, fine translucent borders, visible focus and accessible names. Match the local hover treatment. |
 | Alignment | Works, Gallery and Skills share the wide-screen inset `max(7.5vw, 104px, (100vw - 1350px) / 2)`. The hero uses `clamp(24px, 5vw, 100px)`. Keep section-specific mobile overrides. |
 
-Most sections define `--gold` and `--paper` locally. Paper is typically `#fffaf1`, with `#fffaf0` in the hero. A change to one section’s accent belongs in that module. Preserve `clamp()`, `svh`, safe-area spacing and local breakpoints. The fixed header occupies 80px from 1024px up and 64px below.
+Dark mode sets the baseline. Most sections define `--gold` and `--paper` locally. Paper is typically `#fffaf1`, with `#fffaf0` in the hero. A change to one section’s accent belongs in that module. Preserve `clamp()`, `svh`, safe-area spacing and local breakpoints. The fixed header occupies 80px from 1024px up and 64px below.
 
 ## Motion and structure
 

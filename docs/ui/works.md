@@ -1,6 +1,6 @@
 # My Works · #works
 
-[Section map](../../PROJECT_CONTEXT.md) · [Desktop](references/works-desktop.jpg) · [Mobile](references/works-mobile.jpg) · [Shared styles](design-system.md)
+[Section map](../../PROJECT_CONTEXT.md) · [Desktop](references/works-desktop.jpg) · [Mobile](references/works-mobile.jpg) · [Shared styles](design-system.md) · [Light desktop](references/works-light-desktop.jpg) · [Light mobile](references/works-light-mobile.jpg)
 
 [project.ts](../../app/data/project.ts) supplies the ordered records. [Projects.tsx](../../app/components/sections/Projects.tsx) renders the heading, controls, horizontal rail and footer. [Projects.module.css](../../app/components/sections/Projects.module.css) controls the full-card colors, preview window and entrance.
 
@@ -8,7 +8,7 @@
 
 1. For a new project, add the original preview to [public/projects](../../public/projects). Use a sharp, centered screenshot with a safe 16:10 crop. Match the exact filename in `image`, starting with `/projects/`.
 2. Insert a record at the requested array position with a stable unique `id`, two-digit `number`, `title`, `category`, `description`, ordered `technologies`, `image` and `liveUrl`. Include `githubUrl` only for a public source link. Renumber later entries when reordering. Keep at least one card.
-3. For a tint, add `.card[data-project="the-id"] { --tone: #388064; }` beside the other overrides and choose a color from that project. The gradient runs behind both image and text. The fallback is `#46577b`.
+3. For a tint, add `.card[data-project="the-id"] { --tone: #388064; }` beside the other overrides and choose a color from that project. The gradient runs behind both image and text. Light mode mixes the same tone with white at the image and warm paper near the details. The fallback is `#46577b`.
 4. Restart dev or build. [ResponsiveImage](../../app/components/common/ResponsiveImage.tsx) serves WebP previews up to 1200px wide. MarianResearch keeps its natural proportions. The card ID also anchors its search record. [Profile data](../../app/page.tsx) and the [image sitemap](../../app/sitemap.ts) read the same project records. Check both live links and the expanded technology list.
 
 ## Keep the rail stable

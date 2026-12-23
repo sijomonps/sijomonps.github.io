@@ -151,3 +151,20 @@
   .actions .play { display: none; }
   .section * { transition: none; }
 }
+
+:global([data-theme="light"]) .section {
+  --gold: var(--accent);
+  --paper: var(--foreground);
+  background: radial-gradient(ellipse at center, #fcead8, var(--background) 73%);
+  & .feature figcaption span, & .actions .play, & .dialog p { color: var(--muted); }
+  & .actions button:hover { color: var(--paper); }
+  & .play::before { background: var(--rule); }
+  & .controls > button:not(.portrait), & .dialog button {
+    border-color: var(--rule);
+    &:hover { color: white; background: var(--paper); }
+  }
+  & .portrait[aria-pressed="true"] { box-shadow: 0 0 0 2px #a5442154; }
+  & .dialog { background: var(--background); border-color: var(--rule); box-shadow: var(--lift); }
+  & .dialog::backdrop { background: #0d313a61; }
+  & .dialog button { background: white; }
+}

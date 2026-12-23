@@ -47,6 +47,14 @@ function Backwaters({ paused }: { paused: boolean }) {
         <svg className={styles.moon} viewBox="0 0 60 60">
           <path fill="currentColor" d="M44 4a26 26 0 1 0 12 37A25 25 0 0 1 44 4Z" />
         </svg>
+        <svg className={styles.sun} viewBox="-56 -56 112 112">
+          <circle r="32" fill="#ffca54" stroke="#fff2ad" strokeWidth="3" />
+          <g stroke="#f2a135" strokeWidth="3" strokeLinecap="round">
+            {Array.from({ length: 16 }, (_, i) => (
+              <path key={i} transform={`rotate(${i * 22.5})`} d={i % 2 ? 'M0 -41v-5' : 'M0 -41v-12'} />
+            ))}
+          </g>
+        </svg>
         {stars.map(([left, top], i) => (
           <i key={left} className={styles.star} style={{ left: left + '%', top: top + '%', animationDelay: -i * 1.3 + 's' }} />
         ))}

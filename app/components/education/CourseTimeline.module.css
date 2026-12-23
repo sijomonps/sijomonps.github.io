@@ -135,3 +135,12 @@
 @keyframes reveal { from { translate: 0 28px; opacity: 0; } }
 @keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+
+:global([data-theme="light"]) .section {
+  --gold: var(--accent);
+  --paper: var(--foreground);
+  & .flight { stroke: var(--rule); }
+  & .route li:not(:last-child)::after { background: #a5442166; }
+  & .subject { color: var(--foreground); }
+  & .institution { color: var(--muted); }
+}

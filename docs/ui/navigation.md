@@ -1,6 +1,6 @@
 # Navigation and avatar guide
 
-[Section map](../../PROJECT_CONTEXT.md) · [Desktop](references/works-desktop.jpg) · [Mobile](references/highlights-mobile.jpg) · [Mobile picker](references/picker-mobile.jpg) · [Desktop picker](references/picker-desktop.jpg) · [Shared styles](design-system.md)
+[Section map](../../PROJECT_CONTEXT.md) · [Desktop](references/works-desktop.jpg) · [Mobile](references/highlights-mobile.jpg) · [Mobile picker](references/picker-mobile.jpg) · [Desktop picker](references/picker-desktop.jpg) · [Shared styles](design-system.md) · [Light desktop](references/picker-light-desktop.jpg) · [Light mobile](references/picker-light-mobile.jpg)
 
 ## Where to edit
 
@@ -9,6 +9,12 @@
 - Scroll and resize events schedule one measurement per animation frame. A ResizeObserver watches section heights, including changes from filters, project details and the full photo grid. Both the underline and the navigator use that same index. Keep one tracker so a short section like Skills stays in sequence on tall displays.
 - [SectionJumpToggle.tsx](../../app/components/common/SectionJumpToggle.tsx) displays the **current** section’s avatar and the **next** destination. Contact returns to Home. The hero keeps its original [interactive beanbag avatar](hero.md). The guide steps aside for the mobile header menu and full-screen readers.
 - [The navigation CSS](../../app/components/common/SectionJumpToggle.module.css) sets the bottom safe area, stable button width, progress ring, picker and animations. The fade separates the guide from moving content. [Global CSS](../../app/globals.css) leaves scroll padding for keyboard focus and controls the separate [social rail](../../app/components/common/FixedSocialRail.tsx).
+
+## Header and theme switch
+
+The header stays transparent over Home until its lower edge meets the bottom of the hero. Measure the hero rectangle against the current header height in the existing scroll tracker. The active link changes slightly earlier because its reading position is lower. Keep these two decisions separate. An open mobile menu always uses a solid surface. Check the return trip and a resize while scrolled.
+
+[ThemeToggle](../../app/components/common/ThemeToggle.tsx) sits beside Let’s talk. [Its CSS](../../app/components/common/ThemeToggle.module.css) animates the small landscape. Keep the 44px hit area, keyboard switch semantics and the compact contact arrow at widths up to 350px. The [shared rules](design-system.md#themes) cover persistence and motion.
 
 ## Avatar interactions
 

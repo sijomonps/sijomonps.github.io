@@ -1,5 +1,6 @@
 'use client';
 
+import ThemeToggle from "../../components/common/ThemeToggle";
 import React, { useState } from 'react';
 import { Brand, Planet } from './Orbit';
 import Link from 'next/link';
@@ -59,7 +60,7 @@ export default function PasswordScreen() {
         <Planet />
       </div>
       <div className="lock-content">
-        <Brand />
+        <div className="lock-heading"><Brand /><ThemeToggle /></div>
         <h1>Welcome back.</h1>
         {isSupabaseConfigured ? (
           <form onSubmit={handleSubmit}>

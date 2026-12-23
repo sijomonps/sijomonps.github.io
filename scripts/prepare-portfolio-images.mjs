@@ -40,6 +40,8 @@ async function prepare(src, widths, { crop = false, scenery = false, quality = 7
 await prepare("/avatar.jpg", [256, 448, 640, 800], { quality: 84 });
 await prepare("/hero/backwaters.webp", [768, 1152, 1440, 1672], { scenery: true, quality: 84 });
 await prepare("/hero/backwaters-portrait.webp", [480, 720, 863], { scenery: true, quality: 84 });
+await prepare("/hero/daybreak.webp", [768, 1152, 1440, 1672], { scenery: true, quality: 84 });
+await prepare("/hero/daybreak-portrait.webp", [480, 720, 863], { scenery: true, quality: 84 });
 await prepare("/hero/beanbag-avatar.webp", [96, 160, 240, 320, 440], { quality: 85 });
 await prepare("/hero/avatar-rise.webp", [288], { quality: 86 });
 await prepare("/hero/avatar-walk.webp", [576], { quality: 86 });

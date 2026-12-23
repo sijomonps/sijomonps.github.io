@@ -1,6 +1,6 @@
 # Gallery · #highlights
 
-[Section map](../../PROJECT_CONTEXT.md) · [Desktop](references/highlights-desktop.jpg) · [Mobile](references/highlights-mobile.jpg) · [Shared styles](design-system.md)
+[Section map](../../PROJECT_CONTEXT.md) · [Desktop](references/highlights-desktop.jpg) · [Mobile](references/highlights-mobile.jpg) · [Shared styles](design-system.md) · [Light desktop](references/highlights-light-desktop.jpg) · [Light mobile](references/highlights-light-mobile.jpg)
 
 [Experience.tsx](../../app/components/sections/Experience.tsx) owns the photo wall and grid. [Gallery.module.css](../../app/components/sections/Gallery.module.css) styles both and the [HighlightModal viewer](../../app/components/sections/HighlightModal.tsx). Keep the `#experience` alias for older links.
 

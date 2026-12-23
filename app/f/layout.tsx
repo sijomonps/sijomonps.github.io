@@ -1,5 +1,6 @@
 import './personal.css';
 import './finance.css';
+import './light.css';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {

@@ -353,3 +353,16 @@
 @media (prefers-reduced-motion: reduce) {
   .gallery *, .gallery *::before { transition: none; }
 }
+
+:global([data-theme="light"]) .section {
+  --gold: var(--accent);
+  --paper: var(--foreground);
+  & .header p, & .toolbar span { color: var(--muted); }
+  & .controls button, & .toolbar button, & .navigation > button {
+    border-color: var(--rule);
+    &:hover { color: white; background: var(--paper); }
+  }
+  & .photo { background: #e4e8e4; }
+  & .viewer { background: #faf9f3fa; }
+  & .viewer::backdrop { background: #e4efebde; }
+}

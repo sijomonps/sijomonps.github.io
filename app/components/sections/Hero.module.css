@@ -254,7 +254,6 @@
 .motion { position: relative; margin-left: 20px; font-size: 17px; }
 .motion::before { content: ''; position: absolute; left: -10px; width: 1px; height: 16px; background: #ffffff59; }
 .hero :is(a, button):focus-visible { outline: 2px solid #ffdb9f; outline-offset: 3px; }
-.hero[data-paused='true'] :is(.scene, .orbit) * { animation-play-state: paused; }
 
 @keyframes settle { from { transform: scale(1.055); } }
 @keyframes moonrise { from { opacity: 0; translate: 0 40px; } }
@@ -303,7 +302,7 @@
 }
 @keyframes gleam {
   45% {
-    color: #ffdda5;
+    color: var(--gleam, #ffdda5);
     text-shadow: 0 0 .14em #ffce7c99;
   }
 }
@@ -394,3 +393,48 @@
     scale: .6;
   }
 }
+
+/* Morning on the backwaters. The rays share the sky's pause and motion rules. */
+.sun { display: none; }
+@keyframes sunshine { to { transform: rotate(360deg); } }
+:global([data-theme="light"]) .hero {
+  color: #0a3743;
+  background: #c9eff6;
+  --gleam: #aa4419;
+  & .scene::after { background: linear-gradient(#fafff882, transparent 21%, transparent 86%, #003a4142); }
+  & :is(.moon, .star, .shootingStar, .fireflies) { display: none; }
+  & .sun {
+    display: block;
+    position: absolute;
+    top: 15%;
+    right: 15%;
+    width: clamp(56px, 7vw, 120px);
+    filter: drop-shadow(0 0 20px #fff6b3);
+    animation: sunshine 100s linear infinite;
+  }
+  & .greeting, & .name span:hover b { color: var(--accent); }
+  & .name { text-shadow: 0 3px 0 #ffffff91; }
+  & .role { text-shadow: 0 1px 4px white; }
+  & .orbit { color: #db692b; }
+  & .orbit use + use { color: #ed932b; }
+  & .orbit g path { fill: #e77125; }
+  & .primary { background: #0a3743; color: white; }
+  & .primary:hover { background: #15605c; }
+  & .secondary { background: #fffcf5a8; border-color: #0a374363; }
+  & .secondary:hover { background: #fffdf5; }
+  & .corner {
+    background: #fffff0eb;
+    border-radius: 100px;
+    box-shadow: 0 3px 20px #00403429;
+    backdrop-filter: blur(10px);
+  }
+  & .motion::before { background: var(--rule); }
+  & .socials > :hover, & .motion:hover { color: var(--accent); }
+  & .water i { background: white; box-shadow: 0 0 5px white; }
+  & :is(a, button):focus-visible { outline-color: #a54421; }
+}
+@media (max-aspect-ratio: 4/5) {
+  :global([data-theme="light"]) .hero .sun { right: 10%; top: 13%; }
+}
+
+.hero[data-paused='true'] :is(.scene, .orbit) * { animation-play-state: paused; }

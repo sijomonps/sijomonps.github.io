@@ -1,6 +1,6 @@
 # What people say · #recommendations
 
-[Section map](../../PROJECT_CONTEXT.md) · [Desktop](references/recommendations-desktop.jpg) · [Mobile](references/recommendations-mobile.jpg) · [Shared styles](design-system.md)
+[Section map](../../PROJECT_CONTEXT.md) · [Desktop](references/recommendations-desktop.jpg) · [Mobile](references/recommendations-mobile.jpg) · [Shared styles](design-system.md) · [Light desktop](references/recommendations-light-desktop.jpg) · [Light mobile](references/recommendations-light-mobile.jpg)
 
 [Recommendations.tsx](../../app/components/sections/Recommendations.tsx) presents one quote at a time with a portrait selector and full-text dialog. [Recommendations.module.css](../../app/components/sections/Recommendations.module.css) provides the centered composition, dark violet light, gold underline and progress ring.
 

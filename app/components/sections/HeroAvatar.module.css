@@ -247,3 +247,11 @@
     transition: none;
   }
 }
+
+:global([data-theme="light"]) .avatarButton {
+  & .clickCue, & .returnAvatar {
+    color: #082e37;
+    text-shadow: 0 0 3px white, 0 0 6px white, 0 0 10px white;
+  }
+  & .cueArrow { stroke: #082e37; filter: drop-shadow(0 1px 2px white); }
+}

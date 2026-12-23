@@ -224,3 +224,18 @@ body:has(main dialog[open]) .navigator { visibility: hidden; }
 @keyframes float { 20%, 65% { opacity: 1; } to { transform: translate(9px,-24px) rotate(14deg); } }
 @keyframes turn { 20%, 75% { opacity: 1; } to { transform: rotate(220deg); } }
 @keyframes fly { 20%, 56% { opacity: 1; } to { transform: translate(42px,-26px) rotate(16deg); } }
+
+:global([data-theme="light"]) .navigator {
+  --gold: var(--accent);
+  --paper: var(--foreground);
+  &:not(:has([data-current="contact"]))::before {
+    background: linear-gradient(transparent, #faf9f3ef 35%, var(--background) 60%);
+  }
+  & .dock, & .picker { background: #fffef9f5; border-color: var(--rule); box-shadow: 0 6px 28px #17384821; }
+  & .grid { background: white; border-color: var(--rule); }
+  & .arrow, & .guide:hover .grid { color: white; }
+  & .picker::backdrop { background: #0d313a61; }
+  & .entry svg { color: var(--muted); }
+  & .entry[aria-current] { background: #ffe8d7; }
+  & .entry:hover, & .heading button:hover { background: var(--wash); }
+}

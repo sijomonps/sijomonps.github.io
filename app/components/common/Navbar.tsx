@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react"
 import { sections } from "../../data/sections"
+import ThemeToggle from "./ThemeToggle"
 import SectionJumpToggle from "./SectionJumpToggle"
 import Link from "next/link"
 import { FiArrowUpRight, FiLock, FiMenu, FiX } from "react-icons/fi"
@@ -9,7 +10,7 @@ import { FiArrowUpRight, FiLock, FiMenu, FiX } from "react-icons/fi"
 const navItems = sections.slice(1)
 
 export default function Navbar() {
-  const [atTop, setAtTop] = useState(true)
+  const [overHero, setOverHero] = useState(true)
   const [currentIndex, setCurrentIndex] = useState(0)
   const activeSection = currentIndex === 0 ? "" : sections[currentIndex].id
   const headerRef = useRef<HTMLElement>(null)
@@ -37,13 +38,14 @@ export default function Navbar() {
     let frame = 0
     const measure = () => {
       frame = 0
-      const probe = (headerRef.current?.offsetHeight ?? 0) + Math.min(100, window.innerHeight * .12)
+      const headerHeight = headerRef.current?.offsetHeight ?? 0
+      const probe = headerHeight + Math.min(100, window.innerHeight * .12)
       const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
       let index = sections.length - 1
       if (!bottom) {
         while (index > 0 && (elements[index]?.getBoundingClientRect().top ?? Infinity) > probe) index--
       }
-      setAtTop(window.scrollY < 32)
+      setOverHero((elements[0]?.getBoundingClientRect().bottom ?? 0) > headerHeight + 0.5)
       setCurrentIndex(index)
     }
     const schedule = () => {
@@ -134,7 +136,8 @@ export default function Navbar() {
     <header
       ref={headerRef}
       data-section={activeSection}
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${atTop && !isMobileMenuOpen ? "bg-transparent" : "bg-zinc-950/95 backdrop-blur-md"}`}
+      data-overlay={overHero && !isMobileMenuOpen}
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${overHero && !isMobileMenuOpen ? "bg-transparent" : "bg-zinc-950/95 backdrop-blur-md"}`}
     >
       <div className="mx-auto px-[clamp(24px,5vw,100px)] h-16 lg:h-20 flex items-center justify-between relative">
         <a
@@ -152,10 +155,10 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Navigation (>= 1024px) */}
-        <nav aria-label="Main Navigation" className="hidden lg:flex absolute left-1/2 -translate-x-1/2 justify-center">
+        <nav aria-label="Main Navigation" className="hidden lg:flex xl:absolute xl:left-1/2 xl:-translate-x-1/2 justify-center">
           <ul
             ref={navRef}
-            className="flex items-center gap-5 lg:gap-6 xl:gap-10 relative text-center py-2"
+            className="flex items-center gap-5 xl:gap-8 relative text-center py-2"
           >
             <li aria-hidden="true"
               ref={underlineRef}
@@ -166,6 +169,7 @@ export default function Navbar() {
               <li key={item.name}>
                 <a
                   href={`#${item.id}`}
+                  aria-current={activeSection === item.id ? "location" : undefined}
                   aria-label={`Navigate to ${item.name} section`}
                   className={`
                     font-sans text-[13px] lg:text-sm
@@ -188,10 +192,11 @@ export default function Navbar() {
           </ul>
         </nav>
 
-        {/* Right controls: Personal Area Icon + Mobile Menu Toggle */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          <a href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="inline-flex gap-2 items-center justify-center text-xs lg:text-sm font-semibold rounded-full px-4 lg:px-5 h-10 border border-white/40 bg-white/5 hover:bg-white/15 transition-colors">
-            Let’s talk <FiArrowUpRight aria-hidden="true" />
+        {/* Theme, contact, personal area and mobile menu */}
+        <div className="nav-actions flex items-center gap-2 sm:gap-3">
+          <ThemeToggle />
+          <a href="#contact" aria-label="Let’s talk" onClick={() => setIsMobileMenuOpen(false)} className="inline-flex gap-2 items-center justify-center text-xs lg:text-sm font-semibold rounded-full px-4 lg:px-5 h-10 border border-white/40 bg-white/5 hover:bg-white/15 transition-colors">
+            <span>Let’s talk</span> <FiArrowUpRight aria-hidden="true" />
           </a>
           <Link
             href="/f/"
@@ -244,6 +249,7 @@ export default function Navbar() {
                 <li key={item.name}>
                   <a
                     href={`#${item.id}`}
+                    aria-current={isActive ? "location" : undefined}
                     aria-label={`Navigate to ${item.name} section`}
                     className={`
                       flex items-center justify-between px-4 py-3 rounded-xl
@@ -262,7 +268,7 @@ export default function Navbar() {
                   >
                     <span>{item.name}</span>
                     {isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-current" />
                     )}
                   </a>
                 </li>

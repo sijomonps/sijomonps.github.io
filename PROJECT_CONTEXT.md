@@ -1,11 +1,12 @@
 # Portfolio UI map
 
-The public site is a single scrolling page. Start with the row that matches the request. Each guide links to the component, styles, data and two visual references. A text or URL change usually needs just one source file.
+The public site is a single scrolling page. Start with the row that matches the request. Each guide links to the component, styles, data and desktop and phone references for both themes. A text or URL change usually needs just one source file.
 
 | Section in page order | Guide | First place to edit |
 | --- | --- | --- |
+| Light and dark modes | [Theme rules](docs/ui/design-system.md#themes) | [ThemeToggle.tsx](app/components/common/ThemeToggle.tsx) |
 | Header, mobile menu, Next and avatar | [Navigation](docs/ui/navigation.md) | [sections.ts](app/data/sections.ts) |
-| Hero · `#home` | [Backwaters, name, lanterns and avatar](docs/ui/hero.md) | [Hero.tsx](app/components/sections/Hero.tsx) |
+| Hero · `#home` | [Backwaters, name, lanterns, kites and avatar](docs/ui/hero.md) | [Hero.tsx](app/components/sections/Hero.tsx) |
 | My Works · `#works` | [Project cards and swipe rail](docs/ui/works.md) | [project.ts](app/data/project.ts) |
 | About me · `#about` | [Story and photos](docs/ui/about.md) | [About.tsx](app/components/sections/About.tsx) |
 | Gallery · `#highlights` | [Photo wall and viewer](docs/ui/gallery.md) | [highlights.ts](app/data/highlights.ts) |

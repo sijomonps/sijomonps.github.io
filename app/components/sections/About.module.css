@@ -172,3 +172,11 @@
   40%, 60% { translate: 0 0; }
   to { translate: 0 calc(-1 * var(--distance)); }
 }
+
+:global([data-theme="light"]) .about {
+  --gold: var(--accent);
+  --paper: var(--foreground);
+  background: radial-gradient(ellipse at 26% 50%, #f7e8cf, transparent 55%), var(--background);
+  & .story { color: var(--muted); }
+  & .stack > div { box-shadow: 0 18px 40px #573d2026, 0 2px 6px #573d2029; }
+}

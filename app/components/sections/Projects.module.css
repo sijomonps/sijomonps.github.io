@@ -330,3 +330,24 @@
 @media (prefers-reduced-motion: reduce) {
   .works *, .works *::before { transition: none !important; }
 }
+
+:global([data-theme="light"]) .works {
+  --gold: var(--accent);
+  background: linear-gradient(#e6f5ef, var(--background) 320px);
+  color: var(--foreground);
+  & .heading p, & .position span { color: var(--muted); }
+  & .controls button { border-color: var(--rule); }
+  & .controls button:enabled:hover { background: var(--foreground); color: white; }
+  & .card {
+    background: linear-gradient(165deg, color-mix(in srgb, var(--tone) 36%, white),
+      color-mix(in srgb, var(--tone) 11%, #fffef9) 85%);
+    border-color: color-mix(in srgb, var(--tone) 28%, transparent);
+  }
+  & .card:is(:hover, :focus-within) { border-color: var(--tone); }
+  & .window { box-shadow: 0 8px 20px #17354117; }
+  & .category, & .description, & .source { color: var(--foreground); }
+  & .track, & .category span::after { background: var(--rule); }
+  & .stack :is(span, button) { color: var(--foreground); background: #ffffff70; border-color: var(--rule); }
+  & .stack button, & .source:hover { color: var(--gold); }
+  & .stack button:hover { background: white; }
+}

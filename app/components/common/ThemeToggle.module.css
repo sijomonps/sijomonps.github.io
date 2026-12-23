@@ -1,0 +1,39 @@
+button.switcher {
+  --sky: #20365f;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+}
+.switcher svg {
+  width: 100%;
+  border-radius: 99px;
+  background: var(--sky);
+  box-shadow: 0 0 0 1px #ffffff66, 0 2px 6px #0d244423;
+  overflow: hidden;
+}
+.switcher:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.orb { fill: #fff3cf; }
+.eclipse { fill: var(--sky); }
+.cloud { opacity: 0; transform: translateX(-16px); }
+.ridge { fill: #54749c; }
+.bank { fill: #0c213f; }
+:global([data-theme="light"]) .switcher {
+  --sky: #81d5ee;
+  & svg { box-shadow: 0 0 0 1px #10415347, 0 2px 6px #0d244415; }
+  & .orb { transform: translate(26px, -1px); fill: #ffcd50; stroke: #fff0a8; }
+  & .stars, & .eclipse { opacity: 0; }
+  & .cloud { opacity: 1; transform: none; }
+  & .ridge { fill: #4ca590; }
+  & .bank { fill: #126361; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .switcher svg, .switcher svg * { transition: transform .45s cubic-bezier(.2,.9,.25,1.16), fill .32s, background .32s, opacity .25s; }
+  .switcher:hover svg { transform: translateY(-2px); }
+  .switcher:active svg { transform: scale(.94); }
+}

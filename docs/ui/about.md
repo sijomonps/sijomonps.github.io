@@ -1,6 +1,6 @@
 # About me · #about
 
-[Section map](../../PROJECT_CONTEXT.md) · [Desktop](references/about-desktop.jpg) · [Mobile](references/about-mobile.jpg) · [Shared styles](design-system.md)
+[Section map](../../PROJECT_CONTEXT.md) · [Desktop](references/about-desktop.jpg) · [Mobile](references/about-mobile.jpg) · [Shared styles](design-system.md) · [Light desktop](references/about-light-desktop.jpg) · [Light mobile](references/about-light-mobile.jpg)
 
 [About.tsx](../../app/components/sections/About.tsx) contains the three story paragraphs, the contact link and `PhotoStack`. [About.module.css](../../app/components/sections/About.module.css) builds the taped photo collage with layered frames, rotations, paper borders and gold SVG strokes.
 

@@ -1,5 +1,6 @@
 'use client';
 
+import ThemeToggle from "../components/common/ThemeToggle";
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import { type Session } from '@supabase/supabase-js';
@@ -220,6 +221,7 @@ export default function PersonalAreaPage() {
           ))}
         </nav>
         <div className="account">
+          <ThemeToggle />
           <Link href="/" aria-label="Back to portfolio">
             <FiArrowUpRight />
             <span>Portfolio</span>

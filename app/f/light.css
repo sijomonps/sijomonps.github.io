@@ -1,0 +1,42 @@
+.personal .lock-heading { display: flex; align-items: center; justify-content: space-between; }
+.personal .account button[role="switch"] {
+  width: 56px;
+  padding: 0;
+  margin-inline: 14px;
+  background: none;
+  svg { width: 100%; height: auto; }
+}
+@media (max-width: 900px) {
+  .personal .account button[role="switch"] { margin-inline: 0 6px; }
+}
+@media (max-width: 350px) {
+  .personal .side .brand { font-size: 14px; gap: 5px; }
+  .personal .account button[role="switch"] { width: 48px; }
+}
+
+[data-theme="light"] .personal {
+  --muted: #49636b;
+  --bg: #f6f6f1;
+  --ink: var(--foreground);
+  --panel: #fff;
+  --line: #dce3e1;
+  --gold: #955018;
+  --mint: #106b53;
+  --coral: #b3352b;
+  input, .secondary { background: var(--panel); border-color: #b5c5c7; }
+  input::placeholder, label, .side :is(button, a), .welcome p, .workspaces small { color: var(--muted); }
+  .primary, .task-form .primary, [data-completed=true] .check { color: white; }
+  .lock-scene, .welcome { background: radial-gradient(ellipse at center, #fff6ce, #d4edf7); }
+  .lock-scene::before { background: #c1dae0; }
+  .lock-scene::after { background: #a3c9d3; }
+  .side, .side nav { background: var(--panel); border-color: var(--line); }
+  .side [aria-current], .side [aria-current]:hover { color: var(--gold); background: #fff0d8; }
+  .icon-btn:hover, .side :is(a,button):hover, .switch button:hover, .filters button:hover,
+  .switch [aria-pressed=true], .filters [aria-pressed=true] { color: var(--ink); background-color: #e4eeed; }
+  .workspaces button, .progress-panel { background: linear-gradient(145deg, white, #d7f1e7); }
+  .workspaces [data-tool=finance], .earnings { background: linear-gradient(145deg, white, #fff0d4); }
+  .age-line > div, .breakdown thead, .candles button[aria-pressed=true],
+  .entry:hover, .breakdown tbody tr:hover, .task-row:hover { background: var(--wash); }
+  .sheet { border-color: var(--line); box-shadow: var(--lift); }
+  .sheet::backdrop { background: #0d313a61; }
+}

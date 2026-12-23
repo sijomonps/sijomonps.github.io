@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { useLightTheme } from '../common/ThemeToggle'
 import styles from './Hero.module.css'
 
 // Horizontal anchor, starting height along the flight, duration and relative size.
@@ -43,10 +44,38 @@ function lanternSprite() {
   return sprite
 }
 
+// Two folded panels and a flexible ribbon, in units of one kite width.
+function drawKite(ctx: CanvasRenderingContext2D, size: number, time: number) {
+  ctx.scale(size, size)
+  ctx.rotate(.34)
+  ctx.fillStyle = '#e85530'
+  ctx.fill(new Path2D('M0 -.5 L-.48 -.1 L0 .68 Z'))
+  ctx.fillStyle = '#ffad39'
+  ctx.fill(new Path2D('M0 -.5 L.48 -.1 L0 .68 Z'))
+  ctx.strokeStyle = '#913b24'
+  ctx.lineWidth = .032
+  ctx.beginPath()
+  ctx.moveTo(0, .68)
+  for (let i = 1; i <= 20; i++) {
+    const x = Math.sin(time * 3 - i * .36) * i * .016
+    const y = .68 + i * .073
+    ctx.lineTo(x, y)
+    if (i % 8 === 0) {
+      ctx.save()
+      ctx.translate(x, y)
+      ctx.fillStyle = '#db492b'
+      ctx.fill(new Path2D('M-.12 -.1 L.12 .1 V-.1 L-.12 .1 Z'))
+      ctx.restore()
+    }
+  }
+  ctx.stroke()
+}
+
 type Release = { x: number, y: number, start: number }
 const clamp = (value: number) => Math.max(0, Math.min(1, value))
 
 export default function NightSky({ paused }: { paused: boolean }) {
+  const day = useLightTheme()
   const ref = useRef<HTMLCanvasElement>(null)
   const elapsed = useRef(0)
   const releases = useRef<Release[]>([])
@@ -57,7 +86,7 @@ export default function NightSky({ paused }: { paused: boolean }) {
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx || !hero || paused) return
 
-    const sprite = lanternSprite()
+    const sprite = day ? null : lanternSprite()
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
     const portrait = matchMedia('(max-aspect-ratio: 4/5)')
     let width = 0, height = 0, frame = 0, last = 0
@@ -82,6 +111,11 @@ export default function NightSky({ paused }: { paused: boolean }) {
         ctx.globalAlpha = light
         ctx.translate(x, y)
         ctx.rotate(.16 * Math.sin(t * .94 + phase) + wind * .09)
+        if (!sprite) {
+          drawKite(ctx, size, t + phase)
+          ctx.restore()
+          return
+        }
         ctx.drawImage(sprite, -size * 1.8, -size * 1.8, size * 3.6, size * 3.6)
         ctx.fillStyle = '#ffe5a1'
         for (let j = 0; j < 5; j++) {
@@ -104,6 +138,7 @@ export default function NightSky({ paused }: { paused: boolean }) {
       }
 
       flights.forEach(([anchor, offset, seconds, depth], i) => {
+        if (day && i !== 0 && i !== 2 && i !== 8) return
         const progress = (offset + t / seconds) % 1
         const y = water - .04 - progress * .72
         const side = anchor < .5 ? -1 : 1
@@ -125,7 +160,7 @@ export default function NightSky({ paused }: { paused: boolean }) {
         const age = t - start
         const px = x * width, py = y * height
         if (age < 1.5) {
-          ctx.strokeStyle = '#ffe4a2'
+          ctx.strokeStyle = day ? '#137886' : '#ffe4a2'
           for (const delay of [0, .25]) {
             const p = clamp((age - delay) / 1.25)
             const radius = scale * 2 * Math.sqrt(p)
@@ -185,7 +220,7 @@ export default function NightSky({ paused }: { paused: boolean }) {
       document.removeEventListener('visibilitychange', sync)
       reduce.removeEventListener('change', sync)
     }
-  }, [paused])
+  }, [paused, day])
 
-  return <canvas className={styles.lanterns} ref={ref} aria-hidden="true" />
+  return <canvas key={day ? 'day' : 'night'} className={styles.lanterns} ref={ref} aria-hidden="true" />
 }

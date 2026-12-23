@@ -13,6 +13,10 @@ The private `/f/` route has its own design and stays out of the public sitemap. 
 | Finance summary | [SummaryView](components/SummaryView.tsx) displays monthly candles, earnings and six-month pages of monthly totals. Each candle is a button. Only the plot scrolls horizontally. Earnings by age depend on the date of birth. Preserve the calculations in [financeUtils](../../lib/financeUtils.ts). |
 | Finance dialogs | [Sheet](components/Sheet.tsx) manages modal focus and dismissal. [TransactionModal](components/TransactionModal.tsx) handles both adding and editing with the same [AmountInput](components/AmountInput.tsx). [DeleteConfirmModal](components/DeleteConfirmModal.tsx) asks for confirmation before deletion. |
 
+## Theme
+
+The sign-in form and account controls use the shared [theme switch](../components/common/ThemeToggle.tsx). [light.css](light.css) follows both private stylesheets. Keep light colors under the themed `.personal` selector and retain the gold balance chart. Verify the switch on the narrow header as well as the desktop sidebar. Test with synthetic records.
+
 ## Layout and motion
 
 Keep rules under `.personal`. [personal.css](personal.css) owns the shared dark surfaces, navigation, lock screen, home and tasks. [finance.css](finance.css) owns charts, transactions, dialogs and reduced motion. Gold highlights balances and primary actions, mint indicates incoming money or completion, and coral marks outgoing money or deletion. Amounts use Indian rupee formatting.

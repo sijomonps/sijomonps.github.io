@@ -168,3 +168,9 @@
   75% { transform: translateX(2%) rotate(2deg); }
 }
 @keyframes wake { 50% { opacity: .34; transform: translateX(-4%) scaleX(1.18); } }
+
+:global([data-theme="light"]) .anchor {
+  color: var(--accent);
+  &.skills .accent { stroke: #cc6a18; }
+  &.thanks .accent { stroke: #c54135; }
+}

@@ -112,3 +112,85 @@ body:has(#recommendations dialog[open]) { overflow: hidden; }
 header[data-section="highlights"] ~ aside[data-scroll-control] {
   display: none;
 }
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #faf9f3;
+  --foreground: #103641;
+  --muted: #49636b;
+  --accent: #a54421;
+  --rule: #123d492e;
+  --wash: #1451640d;
+  --lift: 0 12px 36px #193d4614;
+}
+[data-theme="light"] body::before {
+  background-image: linear-gradient(to right, #133b4809 1px, transparent 1px),
+    linear-gradient(to bottom, #133b4809 1px, transparent 1px);
+}
+[data-theme="light"] picture[data-scene="backwaters"] { visibility: hidden; }
+[data-theme="light"] :is(button, a, summary, input, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-changing-theme]::view-transition-old(root),
+  html[data-changing-theme]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  html[data-changing-theme]::view-transition-new(root) {
+    animation: daylight .54s cubic-bezier(.5,0,.2,1) both;
+  }
+}
+@keyframes daylight {
+  from { clip-path: circle(0 at var(--dawn-origin)); }
+  to { clip-path: circle(150vmax at var(--dawn-origin)); }
+}
+
+/* Keep the artwork visible until Works reaches the fixed header. */
+header[data-overlay="true"] { text-shadow: 0 1px 5px #04173899; }
+[data-theme="light"] header[data-overlay] {
+  color: var(--foreground);
+  text-shadow: none;
+  & a, & button, & button svg { color: inherit; }
+  & a:hover, & a[href="#home"] span, & a[aria-current] { color: var(--accent); }
+  & nav li[aria-hidden] { background: var(--accent); }
+  & .nav-actions a[href="#contact"] { background: #ffffff69; border-color: #16455361; }
+  & .nav-actions a[href="#contact"]:hover { background: white; }
+  & #mobile-navigation-menu, & [role="tooltip"] {
+    background: #faf9f3fa; color: var(--foreground); border-color: var(--rule); box-shadow: var(--lift);
+  }
+  & #mobile-navigation-menu a:is(:hover, [aria-current]) { background: var(--wash); }
+}
+[data-theme="light"] header[data-overlay="false"] { background: #faf9f3f5; box-shadow: 0 1px var(--rule); }
+[data-theme="light"] .fixed-social-rail-grid {
+  background: #fffef9ed;
+  border-color: var(--rule);
+  box-shadow: var(--lift);
+  & a { color: var(--muted); border-color: var(--rule); }
+  & a:hover { color: var(--accent); }
+}
+@media (max-width: 420px) {
+  header[data-overlay] > div:first-child { padding-inline: 16px; }
+  .nav-actions { gap: 4px; }
+  .nav-actions [role="switch"] { margin-right: 5px; }
+  .nav-actions a[href="#contact"] { padding-inline: 12px; }
+}
+@media (max-width: 350px) {
+  .nav-actions a[href="#contact"] span { display: none; }
+  .nav-actions a[href="#contact"] svg { font-size: 16px; }
+}
+header[data-overlay="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -28px;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+  mask-image: linear-gradient(black, #0009 60%, transparent);
+  background: linear-gradient(#04194152, transparent);
+}
+[data-theme="light"] header[data-overlay="true"]::before { background: linear-gradient(#edffff9c, transparent); }
+[data-theme="light"] header[data-overlay="true"] a[href="#home"] {
+  text-shadow: 0 0 4px white, 0 0 10px white;
+}

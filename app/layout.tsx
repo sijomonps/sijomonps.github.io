@@ -26,7 +26,7 @@ const bodyFont = Plus_Jakarta_Sans({
 
 export const viewport: Viewport = {
   themeColor: "#09090b",
-  colorScheme: "dark",
+  colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
 };
@@ -72,7 +72,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" className="dark" data-theme="dark">
+    <html lang="en-IN" className="dark" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try {
+          if (localStorage.getItem('portfolio-theme') === 'light') {
+            document.documentElement.dataset.theme = 'light';
+            document.documentElement.classList.remove('dark');
+            document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#faf9f3');
+          }
+        } catch {}` }} />
+      </head>
       <body className={`${displayFont.variable} ${handFont.variable} ${bodyFont.variable} font-sans antialiased`}>
         <Script id="scroll-restoration" strategy="beforeInteractive">
           {`(() => {
