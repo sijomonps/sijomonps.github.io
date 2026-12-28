@@ -31,24 +31,14 @@ export const metadata: Metadata = {
 
 const person = { "@id": absoluteUrl("#person") }
 const website = { "@id": absoluteUrl("#website") }
-const portrait = { "@id": absoluteUrl("#portrait") }
-const portraitUrl = absoluteUrl(site.portrait.url)
+const preview = { "@id": absoluteUrl("#preview") }
 const previewUrl = absoluteUrl(site.preview.url)
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "ImageObject",
-      ...portrait,
-      url: portraitUrl,
-      contentUrl: portraitUrl,
-      width: site.portrait.width,
-      height: site.portrait.height,
-      caption: site.portrait.alt,
-    },
-    {
-      "@type": "ImageObject",
-      "@id": absoluteUrl("#preview"),
+      ...preview,
       url: previewUrl,
       contentUrl: previewUrl,
       width: site.preview.width,
@@ -64,7 +54,7 @@ const jsonLd = {
       description:
         "Full-Stack Developer from Thiruvalla, Kerala, India specializing in web applications, cloud technologies, and DevOps.",
       url: site.url,
-      image: portrait,
+      image: preview,
       telephone: "+916235719647",
       address: {
         "@type": "PostalAddress",
@@ -109,7 +99,7 @@ const jsonLd = {
       description: site.description,
       isPartOf: website,
       mainEntity: person,
-      primaryImageOfPage: portrait,
+      primaryImageOfPage: preview,
       inLanguage: "en-IN",
       hasPart: projects.map(project => ({
         "@type": "CreativeWork",
