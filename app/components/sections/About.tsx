@@ -15,7 +15,7 @@ function PhotoStack() {
   return (
     <div className={styles.stack} ref={ref} data-visible={visible}>
       <div className={styles.portrait}>
-        <ResponsiveImage src="/avatar.jpg" sizes="(max-width: 800px) min(53vw, 248px), min(30vw, 368px)" alt="Sijomon P S" />
+        <ResponsiveImage src="/avatar.jpg" sizes="(max-width: 800px) min(53vw, 248px), min(30vw, 368px)" alt="Sijomon P S, freelance full-stack developer in Thiruvalla, Kerala" />
         <span aria-hidden="true">Sijomon P S</span>
       </div>
       <div className={styles.edit}>

@@ -7,7 +7,7 @@ for (const [name, size] of [['favicon-96', 96], ['apple-touch-icon', 180], ['ico
 }
 
 // ICO directory with embedded PNGs. No platform-specific icon converter needed.
-const sizes = [16, 32, 48, 64]
+const sizes = [16, 32, 48, 96]
 const header = Buffer.alloc(6 + sizes.length * 16)
 header.writeUInt16LE(1, 2)
 header.writeUInt16LE(sizes.length, 4)
@@ -22,4 +22,4 @@ layers.forEach((png, i) => {
   header.writeUInt32LE(offset, index + 12)
   offset += png.length
 })
-await writeFile('app/favicon.ico', Buffer.concat([header, ...layers]))
+await writeFile('public/favicon.ico', Buffer.concat([header, ...layers]))

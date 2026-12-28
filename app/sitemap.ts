@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [{
     url: site.url,
     images: [
-      portfolioImage('/avatar.jpg'),
+      absoluteUrl(site.portrait.url),
       absoluteUrl(site.preview.url),
       ...projects.map(project => portfolioImage(project.image)),
     ],
