@@ -3,14 +3,14 @@ import { imageVariant } from '../../lib/portfolioImages'
 export const site = {
   url: 'https://sijomonps.github.io/',
   name: 'Sijomon P S',
-  title: 'Sijomon P S | Freelance Full-Stack Developer in Kerala',
-  description: 'Sijomon P S is a freelance full-stack developer in Thiruvalla, Kerala. Explore MarianResearch, Axess, HOMline Market and more web projects built with Next.js and React.',
+  title: 'Sijomon P S | Website Designer & Developer in Kerala',
+  description: 'Sijomon P S is a website designer and developer in Thiruvalla, Kerala, building fast websites and web apps for businesses, institutes, and creators.',
   preview: {
     url: '/sijomon-ps.jpg',
     width: 960,
     height: 1280,
     type: 'image/jpeg',
-    alt: 'Sijomon P S, freelance full-stack developer in Thiruvalla, Kerala',
+    alt: 'Sijomon P S, website designer and developer in Thiruvalla, Kerala',
   },
 }
 

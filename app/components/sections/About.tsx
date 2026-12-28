@@ -15,7 +15,7 @@ function PhotoStack() {
   return (
     <div className={styles.stack} ref={ref} data-visible={visible}>
       <div className={styles.portrait}>
-        <ResponsiveImage src="/avatar.jpg" sizes="(max-width: 800px) min(53vw, 248px), min(30vw, 368px)" alt="Sijomon P S, freelance full-stack developer in Thiruvalla, Kerala" />
+        <ResponsiveImage src="/avatar.jpg" sizes="(max-width: 800px) min(53vw, 248px), min(30vw, 368px)" alt="Sijomon P S, website designer and developer in Thiruvalla, Kerala" />
         <span aria-hidden="true">Sijomon P S</span>
       </div>
       <div className={styles.edit}>
@@ -54,7 +54,7 @@ export default function About() {
             <p>I started out <strong>editing videos and drawing portraits.</strong> Both taught me to notice the small details that make a story feel real.</p>
           </AnimatedText>
           <AnimatedText variant="right">
-            <p>I taught myself to build and publish websites, starting with small businesses run by friends. Today, I work with clients as a <strong>freelance full-stack developer.</strong></p>
+            <p>I taught myself to build and publish websites, starting with small businesses run by friends. Today, I work with clients as a <strong>website designer and developer.</strong></p>
           </AnimatedText>
           <AnimatedText variant="right">
             <p>I’m based in <strong>Thiruvalla, Kerala</strong> and looking for a full-stack role where I can keep exploring cloud infrastructure and DevOps.</p>

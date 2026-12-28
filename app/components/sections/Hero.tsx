@@ -127,7 +127,7 @@ export default function Hero() {
             </span>
           ))}
         </h1>
-        <p className={styles.role}>Freelance full-stack developer <br className={styles.break} />based in Kerala, India.</p>
+        <p className={styles.role}>Website designer &amp; developer <br className={styles.break} />based in Kerala, India.</p>
         <div className={styles.actions}>
           <a className={styles.primary} href="#works">View my work <FiArrowDown aria-hidden="true" /></a>
           <a className={styles.secondary} href="/Resume.pdf" target="_blank" rel="noopener noreferrer">

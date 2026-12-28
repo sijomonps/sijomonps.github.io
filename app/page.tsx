@@ -50,9 +50,9 @@ const jsonLd = {
       ...person,
       name: site.name,
       alternateName: ["Sijomon PS", "Sijomon", "sijomonps"],
-      jobTitle: "Freelance Full-Stack Developer",
+      jobTitle: "Website Designer & Developer",
       description:
-        "Full-Stack Developer from Thiruvalla, Kerala, India specializing in web applications, cloud technologies, and DevOps.",
+        "Website designer and developer from Thiruvalla, Kerala, India building fast websites, web applications, and cloud-backed digital products.",
       url: site.url,
       image: preview,
       telephone: "+916235719647",
