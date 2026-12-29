@@ -46,13 +46,84 @@
   transform: rotate(-10deg);
   margin-right: .04em;
 }
-.heading p {
+.heading .intro {
   grid-row: 2;
   grid-column: 1 / -1;
   max-width: calc(100% - var(--size) - var(--avatar-right) - 8px);
   color: #b8b8bf;
   font-size: clamp(14px, 1.1vw, 17px);
   line-height: 1.6;
+}
+.intro strong {
+  display: inline-block;
+  position: relative;
+  color: var(--gold);
+  font-size: clamp(20px, 1.75vw, 28px);
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+}
+.intro strong span { display: inline-block; }
+.intro strong svg {
+  position: absolute;
+  pointer-events: none;
+  inset: -8% auto auto -2%;
+  width: 116%;
+  height: 148%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  margin-left: 2.6em;
+  font-weight: 550;
+  color: inherit;
+  --signal: #65e6ae;
+}
+.live::before {
+  content: '';
+  width: .55em;
+  height: .55em;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 .24em color-mix(in srgb, var(--signal) 15%, transparent);
+}
+.story {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: -8px 0 -8px auto;
+  padding-block: 8px;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--gold);
+}
+.story:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .heading[data-visible="true"] .intro {
+    & strong span { animation: popWord .62s .18s cubic-bezier(.2,.85,.26,1.35) backwards; }
+    & strong span:nth-child(2) { animation-delay: .29s; }
+    & strong span:nth-child(3) { animation-delay: .40s; }
+    & path { stroke-dasharray: 1; animation: sketch .6s .67s ease-out backwards; }
+    & path + path { animation-delay: 1.12s; animation-duration: .35s; }
+    & .live { animation: lightUp .55s .97s ease-out backwards; }
+    & .live::before { animation: beacon 1.6s 1.2s ease-out 3; }
+  }
+  .story svg { transition: transform .22s; }
+  .story:hover svg { transform: translateX(3px); }
+}
+@keyframes popWord { from { opacity: 0; transform: translateY(.65em) rotate(-9deg) scale(.84); } }
+@keyframes sketch { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes lightUp { from { opacity: 0; transform: translateX(14px); } }
+@keyframes beacon {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 75%, transparent); }
+  to { box-shadow: 0 0 0 .68em transparent; }
 }
 .controls {
   grid-area: 1 / 2 / 3;
@@ -260,10 +331,12 @@
     row-gap: 12px;
   }
   .heading h2 { font-size: clamp(54px, 15vw, 74px); }
-  .heading p {
+  .heading .intro {
     font-size: 14px;
     min-height: calc(var(--size) - var(--space) + 4px);
   }
+  .intro strong { font-size: clamp(17px, 5.15vw, 23px); }
+  .live { display: flex; margin: 11px 0 0 .25em; }
   .controls { grid-area: 1 / 2; align-self: center; gap: 8px; }
   .controls button { width: 44px; height: 44px; font-size: 20px; }
   .rail { margin-right: 0; padding-right: max(13vw, 100vw - var(--gutter) - 430px); }
@@ -288,7 +361,6 @@
   /* A direct project link must land at its final position below the header. */
   .card:target { --start: none; }
   .heading[data-visible="true"] h2 { animation: sweep .76s cubic-bezier(.16,.82,.24,1); }
-  .heading[data-visible="true"] p { animation: sweep .72s .12s cubic-bezier(.16,.82,.24,1) backwards; }
   .heading[data-visible="true"] .controls { animation: spinIn .7s .1s cubic-bezier(.2,.85,.28,1.2) backwards; }
 
   /* Vertical motion keeps native snap positions and button distances stable. */
@@ -335,7 +407,8 @@
   --gold: var(--accent);
   background: linear-gradient(#e6f5ef, var(--background) 320px);
   color: var(--foreground);
-  & .heading p, & .position span { color: var(--muted); }
+  & .heading .intro, & .position span { color: var(--muted); }
+  & .live { --signal: #137452; }
   & .controls button { border-color: var(--rule); }
   & .controls button:enabled:hover { background: var(--foreground); color: white; }
   & .card {

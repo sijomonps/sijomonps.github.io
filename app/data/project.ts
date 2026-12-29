@@ -6,7 +6,9 @@ export type Project = {
   description: string
   technologies: string[]
   image: string
+  imageAlt: string
   liveUrl: string
+  storyUrl?: string
   githubUrl?: string
 }
 
@@ -15,11 +17,13 @@ export const projects: Project[] = [
     id: 'marian-research',
     number: '01',
     title: 'MarianResearch',
-    category: 'FOR A COLLEGE',
+    category: 'COLLEGE',
+    storyUrl: '/marian-college-kuttikkanam/',
     description:
-      'Full-stack institutional research management platform streamlining paper submission, review, approval, and administration for 100+ faculty and scholars.',
+      'A research portal for Marian College Kuttikkanam where 100+ faculty and scholars submit, review and approve papers.',
     technologies: ['Next.js', 'Node.js', 'Express.js', 'MongoDB', 'Docker', 'Google Drive API'],
     image: '/projects/marianresearch.webp',
+    imageAlt: 'Marian College Kuttikkanam announcement for the Marian Research Portal',
     liveUrl: 'https://research.mariancollege.org/',
   },
   {
@@ -47,6 +51,7 @@ export const projects: Project[] = [
       'GitHub',
     ],
     image: '/projects/axess.png',
+    imageAlt: 'Axess rental platform',
     liveUrl: 'https://axessrental.in/',
   },
   {
@@ -58,6 +63,7 @@ export const projects: Project[] = [
       'An online marketplace connecting shoppers with products from entrepreneurs with disabilities and other sellers.',
     technologies: ['Next.js App Router', 'TypeScript', 'Cloudflare Pages', 'Supabase Auth'],
     image: '/projects/homline-market.png',
+    imageAlt: 'HOMline Market online marketplace',
     liveUrl: 'https://market.homline.in/',
   },
   {
@@ -69,6 +75,7 @@ export const projects: Project[] = [
       'A personal portfolio showcasing Dr. Jobi Babu’s research, teaching, and community work.',
     technologies: ['Next.js App Router', 'React', 'TypeScript', 'CSS', 'Responsive Design'],
     image: '/projects/jobi-babu-portfolio.png',
+    imageAlt: 'Dr. Jobi Babu’s research and teaching portfolio',
     liveUrl: 'https://joby-babu-portfolio-lilac.vercel.app/',
   },
   {
@@ -80,6 +87,7 @@ export const projects: Project[] = [
       'A modern institutional website built to showcase academic programmes, counselling services and institutional information.',
     technologies: ['Next.js', 'Tailwind CSS'],
     image: '/projects/pope-john-paul-institute.webp',
+    imageAlt: 'Pope John Paul II Institute website',
     liveUrl: 'https://www.popejohnpaulinstitute.com/',
   },
   {
@@ -91,6 +99,7 @@ export const projects: Project[] = [
       'A freelance website developed for a non-profit organization.',
     technologies: ['Next.js', 'Tailwind CSS', 'Google Drive API'],
     image: '/projects/gsrt-kerala.webp',
+    imageAlt: 'GSRT Kerala non-profit website',
     liveUrl: 'https://www.gsrtckerala.org/',
   },
   {
@@ -102,6 +111,7 @@ export const projects: Project[] = [
       'Modern corporate business website engineered with responsive architecture and clean interface design for a client.',
     technologies: ['Next.js', 'Tailwind CSS'],
     image: '/projects/zelenz.webp',
+    imageAlt: 'ZELENZ business website',
     liveUrl: 'https://www.zelenz.in/',
   },
   {
@@ -113,6 +123,7 @@ export const projects: Project[] = [
       'Boutique commercial brand website designed and developed for a small business client with clean aesthetics.',
     technologies: ['Next.js', 'Tailwind CSS'],
     image: '/projects/chezmoi.webp',
+    imageAlt: 'CHEZ MOI boutique website',
     liveUrl: 'https://chezmoi-livid.vercel.app/',
   },
   {
@@ -124,6 +135,7 @@ export const projects: Project[] = [
       'Chrome extension that helps 120+ users bookmark and organize important conversations across ChatGPT, Claude, and Gemini.',
     technologies: ['JavaScript', 'Chrome API', 'HTML5', 'CSS3'],
     image: '/projects/markgpt.webp',
+    imageAlt: 'MARKGPT extension for bookmarking conversations',
     liveUrl: 'https://chromewebstore.google.com/detail/eimdlmdbonaemjmfnnnknjejlijpmcij?utm_source=item-share-cb',
     githubUrl: 'https://github.com/sijomonps/MarkGPT',
   },
@@ -136,6 +148,7 @@ export const projects: Project[] = [
       'First freelance business website built for a friend who sells handmade crafts, featuring responsive product showcases.',
     technologies: ['HTML5', 'CSS3', 'JavaScript'],
     image: '/projects/hpcrafts.webp',
+    imageAlt: 'HP CRAFTS handmade products website',
     liveUrl: 'https://hpcrafts.in/',
     githubUrl: 'https://github.com/sijomonps/HpCrafts',
   },
@@ -148,6 +161,7 @@ export const projects: Project[] = [
       'Official TEDx event landing website built to communicate event details and streamline attendee ticket registrations.',
     technologies: ['HTML5', 'CSS3'],
     image: '/projects/tedxkcmt.webp',
+    imageAlt: 'TEDxKCMT event and registration website',
     liveUrl: 'https://sijomonps.github.io/Tedxkcmt/',
     githubUrl: 'https://github.com/sijomonps/Tedxkcmt',
   },
@@ -160,6 +174,7 @@ export const projects: Project[] = [
       'Simple business website developed as freelance work for a small business.',
     technologies: ['Next.js', 'Tailwind CSS'],
     image: '/projects/havens.webp',
+    imageAlt: 'Havens business website',
     liveUrl: 'https://havenscom.vercel.app/',
     githubUrl: 'https://github.com/sijomonps/Havens',
   },
@@ -172,6 +187,7 @@ export const projects: Project[] = [
       'Interactive farewell voting application with real-time poll results and live data synchronization using Firebase.',
     technologies: ['JavaScript', 'Firebase', 'HTML5', 'CSS3'],
     image: '/projects/farewell.webp',
+    imageAlt: 'Farewell voting web application',
     liveUrl: 'https://sijomonps.github.io/FareWell-Seniors/',
     githubUrl: 'https://github.com/sijomonps/FareWell-Seniors',
   },
@@ -184,6 +200,7 @@ export const projects: Project[] = [
       'Competitive browser arcade game engineered with custom audio, smooth physics, and real-time cloud leaderboards.',
     technologies: ['HTML5', 'CSS3', 'JavaScript', 'Firebase'],
     image: '/projects/flappy-aljo.webp',
+    imageAlt: 'Flappy Aljo browser game',
     liveUrl: 'https://sijomonps.github.io/My-Flappy-Aljo/',
     githubUrl: 'https://github.com/sijomonps/My-Flappy-Aljo',
   },

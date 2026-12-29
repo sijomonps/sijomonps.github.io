@@ -1,6 +1,6 @@
 # Portfolio UI map
 
-The public site is a single scrolling page. Start with the row that matches the request. Each guide links to the component, styles, data and desktop and phone references for both themes. A text or URL change usually needs just one source file.
+The portfolio has a scrolling homepage and a [Marian Research Portal story](docs/ui/works.md#marian-research-portal-story). Start with the row that matches the request. Each guide links to the component, styles, data and desktop and phone references for both themes. A text or URL change usually needs just one source file.
 
 | Section in page order | Guide | First place to edit |
 | --- | --- | --- |

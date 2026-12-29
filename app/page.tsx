@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { highlights } from './data/highlights'
+import { college } from './data/marian'
 import { projects } from './data/project'
 import { absoluteUrl, portfolioImage, site } from './data/site'
 import ImageCache from './components/common/ImageCache'
@@ -68,6 +69,7 @@ const jsonLd = {
       description:
         "Website designer and developer from Thiruvalla, Kerala, India building fast websites, web applications, and cloud-backed digital products.",
       url: site.url,
+      affiliation: { "@type": "CollegeOrUniversity", name: college },
       image: preview,
       telephone: "+916235719647",
       address: {
@@ -124,7 +126,12 @@ const jsonLd = {
           description: project.description,
           creator: person,
           url: project.liveUrl,
-          image: portfolioImage(project.image),
+          ...(project.storyUrl && { subjectOf: { "@type": "Article", url: absoluteUrl(project.storyUrl) } }),
+          image: {
+            "@type": "ImageObject",
+            contentUrl: portfolioImage(project.image),
+            caption: project.imageAlt,
+          },
           keywords: project.technologies,
           ...(project.githubUrl && { sameAs: project.githubUrl }),
         })),

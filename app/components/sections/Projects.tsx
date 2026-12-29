@@ -21,7 +21,7 @@ function ProjectCard({ project }: { project: Project }) {
       <a className={styles.cover} href={liveUrl} target="_blank" rel="noopener noreferrer"
         aria-label={`View ${title} live`}>
         <div className={styles.window}>
-          <ResponsiveImage src={project.image} alt={title + ' project preview'}
+          <ResponsiveImage src={project.image} alt={project.imageAlt}
             sizes="(min-width: 1520px) 368px, (min-width: 1100px) 24vw, (min-width: 760px) 34vw, 74vw"
             draggable={false} />
         </div>
@@ -29,6 +29,11 @@ function ProjectCard({ project }: { project: Project }) {
       <div className={styles.details}>
         <p className={styles.category}>
           <span>{project.number}</span> {project.category}
+          {project.storyUrl && (
+            <a className={styles.story} href={project.storyUrl} aria-label={`Read the ${title} project story`}>
+              Project story <FiArrowRight aria-hidden="true" />
+            </a>
+          )}
         </p>
         <div className={styles.titleRow}>
           <h3>
@@ -114,7 +119,16 @@ export default function Projects() {
       aria-labelledby="works-heading">
       <div className={styles.heading} ref={headingRef} data-visible={headingVisible}>
         <h2 id="works-heading"><span>My</span> Works</h2>
-        <p>Real client work, built and launched for people to use.</p>
+        <p className={styles.intro}>
+          <strong>
+            <span>Real</span>{' '}<span>client</span>{' '}<span>work.</span>
+            <svg viewBox="0 0 220 36" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M3 30 Q74 20 190 26 Q187 27 132 32" />
+              <path pathLength="1" d="M201 11l4-8m2 13 10-6m-9 12 8 1" />
+            </svg>
+          </strong>{' '}
+          <span className={styles.live}>Every site here is live.</span>
+        </p>
         <SceneAvatar scene="works" className={styles.presenter} reaction={first} />
         <div className={styles.controls}>
           <button type="button" aria-label="Previous project" aria-controls="project-rail"
