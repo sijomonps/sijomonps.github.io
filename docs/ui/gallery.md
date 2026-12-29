@@ -11,6 +11,10 @@
 3. Restart dev or rebuild. The wall, filmstrip and viewer share responsive WebP files up to 1200px wide. The strip crops with CSS. Only the active viewer photo loads eagerly. Verify a portrait and a landscape in each layout.
 4. Check the new photo in both layouts and the viewer. The count and navigation come from the array. Moving a tuple affects its row and viewer position.
 
+## Google Images
+
+The [sitemap](../../app/sitemap.ts) and [homepage structured data](../../app/page.tsx) read the same photo list. Keep the wall’s image elements in the initial HTML so crawlers can find them without opening the grid or viewer. The largest WebP in each photo’s `srcset` should also appear in `out/sitemap.xml` and the `ImageGallery` data after a build. The description supplies the image caption. Keep the profile portrait as the primary image and social preview.
+
 ## Interaction
 
 The default wall interleaves photos across two rows. It switches to three at 700px or below and on portrait screens up to 1100px wide. Keep the component query and CSS row heights aligned. Alternating directions use real horizontal scroll containers. The animation pauses offscreen, during viewing and under reduced motion. Preserve mouse drag, native touch scrolling, pause and the All photos grid.

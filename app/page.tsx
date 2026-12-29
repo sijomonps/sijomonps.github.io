@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { highlights } from './data/highlights'
 import { projects } from './data/project'
 import { absoluteUrl, portfolioImage, site } from './data/site'
 import ImageCache from './components/common/ImageCache'
@@ -33,6 +34,19 @@ const person = { "@id": absoluteUrl("#person") }
 const website = { "@id": absoluteUrl("#website") }
 const preview = { "@id": absoluteUrl("#preview") }
 const previewUrl = absoluteUrl(site.preview.url)
+// Describe the public gallery separately from the profile's primary portrait.
+const gallery = {
+  "@type": "ImageGallery",
+  "@id": absoluteUrl("#highlights"),
+  name: "Gallery",
+  url: absoluteUrl("#highlights"),
+  about: person,
+  image: highlights.map(photo => ({
+    "@type": "ImageObject",
+    contentUrl: portfolioImage(photo.image),
+    caption: photo.name,
+  })),
+}
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -101,17 +115,20 @@ const jsonLd = {
       mainEntity: person,
       primaryImageOfPage: preview,
       inLanguage: "en-IN",
-      hasPart: projects.map(project => ({
-        "@type": "CreativeWork",
-        "@id": absoluteUrl('#' + project.id),
-        name: project.title,
-        description: project.description,
-        creator: person,
-        url: project.liveUrl,
-        image: portfolioImage(project.image),
-        keywords: project.technologies,
-        ...(project.githubUrl && { sameAs: project.githubUrl }),
-      })),
+      hasPart: [
+        gallery,
+        ...projects.map(project => ({
+          "@type": "CreativeWork",
+          "@id": absoluteUrl('#' + project.id),
+          name: project.title,
+          description: project.description,
+          creator: person,
+          url: project.liveUrl,
+          image: portfolioImage(project.image),
+          keywords: project.technologies,
+          ...(project.githubUrl && { sameAs: project.githubUrl }),
+        })),
+      ],
     },
   ],
 };

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { highlights } from './data/highlights'
 import { projects } from './data/project'
 import { absoluteUrl, portfolioImage, site } from './data/site'
 
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     images: [
       absoluteUrl(site.preview.url),
       ...projects.map(project => portfolioImage(project.image)),
+      ...highlights.map(photo => portfolioImage(photo.image)),
     ],
   }]
 }
