@@ -39,10 +39,10 @@ jobs:
           node-version: "20"
           cache: ${{ steps.detect-package-manager.outputs.manager }}
 
+      # next.config.ts already defines the static export and trailing-slash routes.
+      # Avoid generating a second Next config that takes precedence in CI.
       - name: Setup Pages
         uses: actions/configure-pages@v5
-        with:
-          static_site_generator: next
 
       - name: Restore cache
         uses: actions/cache@v4
@@ -64,6 +64,12 @@ jobs:
           NEXT_PUBLIC_FINANCE_LOGIN_EMAIL: ${{ vars.NEXT_PUBLIC_FINANCE_LOGIN_EMAIL }}
           NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ vars.NEXT_PUBLIC_GA_MEASUREMENT_ID }}
         run: npm run build
+
+      - name: Check directory routes before publishing
+        run: |
+          test -s out/marian-college-kuttikkanam/index.html
+          test -s out/f/index.html
+          grep -q 'noindex' out/f/index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
