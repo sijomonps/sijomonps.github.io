@@ -4,7 +4,7 @@ import ThemeToggle from "../../components/common/ThemeToggle";
 import React, { useState } from 'react';
 import { Brand, Planet } from './Orbit';
 import Link from 'next/link';
-import { FiLock, FiArrowRight, FiArrowLeft, FiEye, FiEyeOff } from 'react-icons/fi';
+import { FiLock, FiArrowRight, FiArrowLeft } from 'react-icons/fi';
 import { supabase, financeLoginEmail, isSupabaseConfigured } from '@/lib/supabaseClient';
 
 export default function PasswordScreen() {
@@ -53,7 +53,6 @@ export default function PasswordScreen() {
     }
   };
 
-  const [visible, setVisible] = useState(false);
   return (
     <main className="lock-screen">
       <div className="lock-scene">
@@ -80,7 +79,7 @@ export default function PasswordScreen() {
             <div className="password-input">
               <FiLock />
               <input
-                type={visible ? 'text' : 'password'}
+                type="password"
                 id="personal-area-password"
                 name="password"
                 placeholder="Enter your password"
@@ -89,14 +88,6 @@ export default function PasswordScreen() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
               />
-              <button
-                type="button"
-                className="icon-btn"
-                aria-label={visible ? 'Hide password' : 'Show password'}
-                onClick={() => setVisible(!visible)}
-              >
-                {visible ? <FiEyeOff /> : <FiEye />}
-              </button>
             </div>
             {errorMessage && <p role="alert">{errorMessage}</p>}
             <button className="primary" disabled={isLoading}>

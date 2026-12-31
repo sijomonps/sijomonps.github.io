@@ -141,8 +141,7 @@
   .password-input, .search {
     position: relative; display: flex; align-items: center;
     > svg { position: absolute; left: 15px; color: var(--muted); width: 17px; height: 17px; }
-    input { padding-inline: 42px 48px; }
-    button { position: absolute; right: 4px; }
+    input { padding-inline: 42px 15px; }
   }
   .home-view { display: grid; gap: 22px; }
   .welcome {
